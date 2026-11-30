@@ -177,38 +177,48 @@ def update_ratings(prior, hist, pg, st, games, cfg):
     return r, det
 
 
-def team_adjusted_pa(st, b, team_margin, lam):
-    """Season points added with the team adjustment split by on/off (display only, 2026-11-29).
+def team_adjusted_pa(st, b, team_margin, lam, home_of_game=None):
+    """Season points added with the team adjustment split by opponent-adjusted on/off (display only; 2026-11-29).
     b: Series player -> season box rating (per 100, centred). team_margin: Series team id -> actual total margin.
-    Each stint-side's residual = actual margin - box points of its five (b x poss / 100). Per team, ridge of the stint
-    residual (per 100, weight poss) on its players + an unpenalised team intercept: beta = how much better the team's
-    unexplained margin is with him on than with his teammates, pulled toward 0 with lam (the in-season RAPM penalty).
-    Credit = box + beta x his poss / 100; whatever is left of the team's leftover (actual - box sum) is shared by poss,
-    so every roster still sums to its real margin. lam -> inf gives the old even split by possessions."""
-    rows = []
-    for me, op in (("A", "B"), ("B", "A")):
-        po = st[f"fg2a{me}"] + st[f"fg3a{me}"] - st[f"oreb{me}"] + st[f"tov{me}"] + 0.44 * st[f"fta{me}"]
-        pd_ = st[f"fg2a{op}"] + st[f"fg3a{op}"] - st[f"oreb{op}"] + st[f"tov{op}"] + 0.44 * st[f"fta{op}"]
-        rows.append(pd.DataFrame({"team": st[f"team{me}"].values, "lu": st[f"lineup{me}"].values,
-                                  "p": ((po + pd_) / 2).values, "m": (st[f"pts{me}"] - st[f"pts{op}"]).values}))
-    S = pd.concat(rows, ignore_index=True)
-    S["pl"] = S.lu.str.split("-").apply(lambda L: [int(x) for x in L if x])
-    S = S[S.pl.str.len() > 0]
-    S["r"] = S.m - S.pl.apply(lambda L: sum(b.get(i, 0.0) for i in L)) * S.p / 100
+    home_of_game: Series game -> home team id (optional home-court term).
+    One league-wide ridge over stints: y = 100 x (A margin - (box points of A's five - box points of B's five)) / poss,
+    on +1 for A's players, -1 for B's players, unpenalised team intercepts (+A, -B) and home court, weight poss,
+    lam = the in-season RAPM penalty. So beta = how much better a team's unexplained margin is with him on than with
+    his teammates, controlling for who is on the floor for the other side. Credit = box + beta x his poss / 100;
+    whatever is left of the team's leftover (actual - box sum) is shared by poss, so every roster still sums to its
+    real margin. lam -> inf gives the old even split by possessions."""
+    pa_ = st.fg2aA + st.fg3aA - st.orebA + st.tovA + 0.44 * st.ftaA
+    pb_ = st.fg2aB + st.fg3aB - st.orebB + st.tovB + 0.44 * st.ftaB
+    p = ((pa_ + pb_) / 2).to_numpy(float)
+    LA = st.lineupA.str.split("-").apply(lambda L: [int(x) for x in L if x])
+    LB = st.lineupB.str.split("-").apply(lambda L: [int(x) for x in L if x])
+    bs = lambda L: sum(b.get(i, 0.0) for i in L)
+    r = (st.ptsA - st.ptsB).to_numpy(float) - (LA.apply(bs) - LB.apply(bs)).to_numpy(float) * p / 100
+    tA, tB = st.teamA.to_numpy(), st.teamB.to_numpy()
+    # possessions per (player, team), both sides
+    long = pd.concat([pd.DataFrame({"pl": LA, "team": tA, "p": p}), pd.DataFrame({"pl": LB, "team": tB, "p": p})]).explode("pl")
+    long = long[long.pl.notna()]; long["pl"] = long.pl.astype(np.int64)
+    pt = long.groupby(["pl", "team"]).p.sum()
+    players = pd.Index(np.unique(long.pl)); teams = pd.Index(np.unique(np.r_[tA, tB])); P, T, n = len(players), len(teams), len(st)
+    nA, nB = LA.str.len().to_numpy(), LB.str.len().to_numpy()
+    rA, rB = np.repeat(np.arange(n), nA), np.repeat(np.arange(n), nB)
+    cA = players.get_indexer(np.concatenate(LA.to_numpy()).astype(np.int64)); cB = players.get_indexer(np.concatenate(LB.to_numpy()).astype(np.int64))
+    hm = np.zeros(n)
+    if home_of_game is not None:
+        hm = np.where(tA == st.game.map(home_of_game).to_numpy(), 1.0, -1.0)
+    X = sp.csr_matrix((np.r_[np.ones(len(rA)), -np.ones(len(rB)), np.ones(n), -np.ones(n), hm],
+                       (np.r_[rA, rB, np.arange(n), np.arange(n), np.arange(n)],
+                        np.r_[cA, cB, P + teams.get_indexer(tA), P + teams.get_indexer(tB), np.full(n, P + T)])), shape=(n, P + T + 1))
+    k = p > 0.5; w = np.where(k, p, 0.0); y = np.where(k, 100 * r / np.where(k, p, 1), 0.0)
+    Xw = X.multiply(w[:, None]).tocsr()
+    pen = np.r_[np.full(P, lam), np.full(T, 1e-6), 1e-6]
+    pen[P] = 1.0   # team intercepts are only identified up to a constant: pin the first lightly
+    beta = pd.Series(spsolve(sp.csc_matrix(X.T @ Xw + sp.diags(pen)), Xw.T @ y)[:P], index=players)
     out = {}
-    for t, g in S.groupby("team"):
-        pt = g[["pl", "p"]].explode("pl").groupby("pl").p.sum()
-        pt.index = pt.index.astype(np.int64)
-        bx = b.reindex(pt.index).fillna(0.0) * pt / 100
-        ix = pt.index; n = len(g)
-        rr = np.repeat(np.arange(n), g.pl.str.len().values); cc = ix.get_indexer(np.concatenate(g.pl.values))
-        X = sp.hstack([sp.csr_matrix((np.ones(len(rr)), (rr, cc)), shape=(n, len(ix))), sp.csr_matrix(np.ones((n, 1)))]).tocsr()
-        w = g.p.to_numpy(float); k = w > 0.5
-        y = np.where(k, 100 * g.r.to_numpy(float) / np.where(k, w, 1), 0.0); w = np.where(k, w, 0.0)
-        Xw = X.multiply(w[:, None]).tocsr()
-        beta = spsolve(sp.csc_matrix(X.T @ Xw + sp.diags(np.r_[np.full(len(ix), lam), 1e-6])), Xw.T @ y)
-        cr = pd.Series(beta[:-1], index=ix) * pt / 100
+    for t in teams:
+        ptt = pt.xs(t, level=1)
+        bx = b.reindex(ptt.index).fillna(0.0) * ptt / 100
+        cr = beta.reindex(ptt.index).fillna(0.0) * ptt / 100
         left = float(team_margin.get(t, 0.0)) - bx.sum() - cr.sum()
-        tot = bx + cr + left * pt / pt.sum()
-        for p_, v in tot.items(): out[p_] = out.get(p_, 0.0) + float(v)
+        for p_, v in (bx + cr + left * ptt / ptt.sum()).items(): out[p_] = out.get(p_, 0.0) + float(v)
     return out

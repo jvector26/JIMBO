@@ -540,13 +540,13 @@ try:
         # Team-adjusted points added (2026-11-16, user: "a more realistic wins added"). The box score explains only ~60% of
         # team margins; each team's leftover (actual total margin minus its players' box points added) is shared out so every
         # roster sums to its real margin. Since 2026-11-29 (user: split it by on/off) the leftover follows each player's
-        # on/off in the stint residuals (ridge, lam = in-season RAPM penalty, team intercept spread by possessions), not
-        # possessions alone. Traded players: credited per team from that team's stints.
+        # on/off in the stint residuals (one league-wide ridge, opponents on the floor controlled, team intercepts + home
+        # court, lam = in-season RAPM penalty), not possessions alone. Traded players: credited per team from that team's stints.
         _PA = {}
         try:
             _tm = pd.concat([pd.Series(gm.home_pts.values - gm.away_pts.values, index=gm.home_team.values),
                              pd.Series(gm.away_pts.values - gm.home_pts.values, index=gm.away_team.values)]).groupby(level=0).sum()
-            _PA = U.team_adjusted_pa(st, _b, _tm, float(cfg["lam"]))
+            _PA = U.team_adjusted_pa(st, _b, _tm, float(cfg["lam"]), gm.set_index("game").home_team)
         except Exception as e:
             print(f"WARNING team-adjusted points added skipped: {e!r}")
         for _p in _b.index:

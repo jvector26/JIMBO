@@ -21,6 +21,11 @@ Hyland -17.1 on/off, 33.3 -> 26.4. Top: Wemby 121.7 -> 137.0, Luka 84.8, McDanie
 Sengun 47.9 -> 46.1, SGA 49.2 -> 44.5, Tatum 47.3 -> 40.5. corr old/new .98, sd change 3.5 pts. lam 2000 moves much more (Caruso,
 Dyson Daniels, P. George up). Not tested vs outcomes (display only). Opponent quality is not adjusted in the stint residuals.
 
+SAME NIGHT (user: "adjust for opponent on/off"): team_adjusted_pa is now ONE league-wide ridge: stint y = 100 x (A margin - (A box
+- B box) x poss/100) / poss, +1 A players, -1 B players, unpenalised team intercepts (+A/-B) + home court, lam 6000. Barely moves:
+corr .999 with the own-team version, sd 0.7 pts. McDaniels 57.9 (#3), Wemby 138.8, Luka 84.4, Towns 54.1, Tatum 43.3. sw.js
+jimbo-0091c876156, footnote "Build 11-29b".
+
 ## SESSION 59 (2026-11-24, user request, display only) -- BOX SCORE PAGE: tap a final on a past Tonight day
 Tonight tab > step back to a past day > tap any final ("Box score ›") -> both teams' box scores, away then home: MIN PTS REB AST STL BLK
 TO FG 3P FT PF +/- GS (GS = box game score, session 58). Default sort minutes, most first; tapping a header sorts BOTH tables, tap again
