@@ -175,3 +175,40 @@ def update_ratings(prior, hist, pg, st, games, cfg):
     r = r.add(dl, fill_value=0); det = det.reindex(r.index).fillna(0.0); det.loc[dl.index, "rapm_delta"] = dl
     det["poss"] = ((fnow.poss_off + fnow.poss_def) / 2).reindex(det.index).fillna(0)
     return r, det
+
+
+def team_adjusted_pa(st, b, team_margin, lam):
+    """Season points added with the team adjustment split by on/off (display only, 2026-11-29).
+    b: Series player -> season box rating (per 100, centred). team_margin: Series team id -> actual total margin.
+    Each stint-side's residual = actual margin - box points of its five (b x poss / 100). Per team, ridge of the stint
+    residual (per 100, weight poss) on its players + an unpenalised team intercept: beta = how much better the team's
+    unexplained margin is with him on than with his teammates, pulled toward 0 with lam (the in-season RAPM penalty).
+    Credit = box + beta x his poss / 100; whatever is left of the team's leftover (actual - box sum) is shared by poss,
+    so every roster still sums to its real margin. lam -> inf gives the old even split by possessions."""
+    rows = []
+    for me, op in (("A", "B"), ("B", "A")):
+        po = st[f"fg2a{me}"] + st[f"fg3a{me}"] - st[f"oreb{me}"] + st[f"tov{me}"] + 0.44 * st[f"fta{me}"]
+        pd_ = st[f"fg2a{op}"] + st[f"fg3a{op}"] - st[f"oreb{op}"] + st[f"tov{op}"] + 0.44 * st[f"fta{op}"]
+        rows.append(pd.DataFrame({"team": st[f"team{me}"].values, "lu": st[f"lineup{me}"].values,
+                                  "p": ((po + pd_) / 2).values, "m": (st[f"pts{me}"] - st[f"pts{op}"]).values}))
+    S = pd.concat(rows, ignore_index=True)
+    S["pl"] = S.lu.str.split("-").apply(lambda L: [int(x) for x in L if x])
+    S = S[S.pl.str.len() > 0]
+    S["r"] = S.m - S.pl.apply(lambda L: sum(b.get(i, 0.0) for i in L)) * S.p / 100
+    out = {}
+    for t, g in S.groupby("team"):
+        pt = g[["pl", "p"]].explode("pl").groupby("pl").p.sum()
+        pt.index = pt.index.astype(np.int64)
+        bx = b.reindex(pt.index).fillna(0.0) * pt / 100
+        ix = pt.index; n = len(g)
+        rr = np.repeat(np.arange(n), g.pl.str.len().values); cc = ix.get_indexer(np.concatenate(g.pl.values))
+        X = sp.hstack([sp.csr_matrix((np.ones(len(rr)), (rr, cc)), shape=(n, len(ix))), sp.csr_matrix(np.ones((n, 1)))]).tocsr()
+        w = g.p.to_numpy(float); k = w > 0.5
+        y = np.where(k, 100 * g.r.to_numpy(float) / np.where(k, w, 1), 0.0); w = np.where(k, w, 0.0)
+        Xw = X.multiply(w[:, None]).tocsr()
+        beta = spsolve(sp.csc_matrix(X.T @ Xw + sp.diags(np.r_[np.full(len(ix), lam), 1e-6])), Xw.T @ y)
+        cr = pd.Series(beta[:-1], index=ix) * pt / 100
+        left = float(team_margin.get(t, 0.0)) - bx.sum() - cr.sum()
+        tot = bx + cr + left * pt / pt.sum()
+        for p_, v in tot.items(): out[p_] = out.get(p_, 0.0) + float(v)
+    return out
