@@ -1,11 +1,25 @@
 # JIMBO handoff: current state (read this first)
 JIMBO = judgment-induced model for basketball outcomes. NBA 2026-27 player ratings, minutes, team win totals, playoff odds,
-game odds, nightly in-season updates. Updated 2026-11-24 (session 59: box score page; session 58: box game score; session 57: five ratings; session 56: sliders-moved notice; session 55: Box wins vs proj column; session 54: DTD what-if toggles on the game page; session 50: four fundamentals tests, all fail; session 48: learning-speed check; session 47: historical lines test; session 38: consistent availability; session 35: matchups tab removed, injury box; session 34: NO MORE ZIP; everything lives in the repo, sandbox tree in work/). 
+game odds, nightly in-season updates. Updated 2026-11-29 (session 60: wins added team share by on/off; session 59: box score page; session 58: box game score; session 57: five ratings; session 56: sliders-moved notice; session 55: Box wins vs proj column; session 54: DTD what-if toggles on the game page; session 50: four fundamentals tests, all fail; session 48: learning-speed check; session 47: historical lines test; session 38: consistent availability; session 35: matchups tab removed, injury box; session 34: NO MORE ZIP; everything lives in the repo, sandbox tree in work/). 
 Full history of every test and decision: RESEARCH_LOG.md (1,650 lines; don't read it whole:
 `grep -n "^## " RESEARCH_LOG.md`, then read the section you need).
 Design spec (Claude Doc): https://claude.ai/code/artifact/e5eebcf8-5649-4c33-b974-23aa18e5c675
 To start a chat: say "continue JIMBO". Claude attaches jvector26/JIMBO, runs work/setup.sh, reads this file (repo CLAUDE.md says the same).
 The claude.ai project doc HANDOFF-3.md only points here; this file is the one source.
+
+## SESSION 60 (2026-11-29, user: "How is Jaden McDaniels third in wins added?") -- TEAM SHARE BY ON/OFF, gh 027c5dc
+Diagnosis: not a bug. McDaniels 51.3 pts = box 32.5 (season box +2.39; his 0.18 is the overall rating with preseason lineup parts)
++ 18.8 team share (MIN leftover +1.38 per 100 player-poss, 3rd; he has the 4th-most poss, Edwards 271). Box-only he was 14th.
+Change (user picked "split the residual by on/off"): model/jimbo_update.team_adjusted_pa(st, b, team_margin, lam). Stint-side residual
+= actual margin - own five's box points (b x poss / 100); per team, ridge of residual per 100 (weight poss) on its players + an
+unpenalised team intercept, lam = cfg lam (6000, the in-season RAPM penalty). Credit = box + beta x poss/100, rest of the team's
+leftover by poss -> rosters still sum to real margin (max team diff vs old 0.4 = rounding). Traded players credited per team from
+that team's stints (old code split by seconds). lam -> inf = old even split. nightly.py calls it; sNote text updated in site/index.html
++ work/code/dash_v2.html; sw.js jimbo-0091c876155, footnote "Build 11-29". wx_test clean.
+RESULT (11-29 data): McDaniels does NOT drop: 51.3 -> 56.5, still #3. MIN is +8.6/100 better (residual) with him on than off; Bones
+Hyland -17.1 on/off, 33.3 -> 26.4. Top: Wemby 121.7 -> 137.0, Luka 84.8, McDaniels 56.5, Towns 47.0 -> 55.1, Flagg 44.0 -> 53.5;
+Sengun 47.9 -> 46.1, SGA 49.2 -> 44.5, Tatum 47.3 -> 40.5. corr old/new .98, sd change 3.5 pts. lam 2000 moves much more (Caruso,
+Dyson Daniels, P. George up). Not tested vs outcomes (display only). Opponent quality is not adjusted in the stint residuals.
 
 ## SESSION 59 (2026-11-24, user request, display only) -- BOX SCORE PAGE: tap a final on a past Tonight day
 Tonight tab > step back to a past day > tap any final ("Box score ›") -> both teams' box scores, away then home: MIN PTS REB AST STL BLK
