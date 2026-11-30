@@ -7,6 +7,17 @@ Design spec (Claude Doc): https://claude.ai/code/artifact/e5eebcf8-5649-4c33-b97
 To start a chat: say "continue JIMBO". Claude attaches jvector26/JIMBO, runs work/setup.sh, reads this file (repo CLAUDE.md says the same).
 The claude.ai project doc HANDOFF-3.md only points here; this file is the one source.
 
+## SESSION 61 (2026-11-29, user: "under This Season, add all the box and counting stats that contribute to the season rating") -- DISPLAY ONLY
+Player page > This season gets two sections after "Season rating, night by night": "What's in his season rating" (all 18 box features
+grouped by skill, Offense/Defense subtotals: his season number + count, league number, points per 100; rows sum to sr give or take
+rounding, max 0.03) and "Season totals" (G/GS, MIN, PTS, TS%, FG, 3P, rim, non-rim 2s, FT, unassisted makes, AST, TOV, OREB, DREB, STL,
+BLK, PF, +/-, possessions). Data: nightly.py writes players[].sc (SL x W x raw centred feature, model order) + .sx (counts, sxl.cols
+order; totals over the SAME games as sr) + top-level sxl {cols, feats, k (league re-centring, ~0.002), lg (league per-100 + pcts)}.
+latest.json 205 -> 290 KB. Found: gamelog.json can run one night ahead of sr (gamelog includes games ON the asof date, the rating
+uses date < asof), so totals come from sx, not the game log; the note says so when they differ. Code: tools/season_breakdown_patch.py
+(applied to site/index.html AND work/code/dash_v2.html; do not reapply; classes sbx/sbf/sbh/sb1/stot -- NOT skf, which is the skill-bar
+fill). sw.js jimbo-0091c876157, footnote "Build 11-29c". Test work/code/tests/season_breakdown_test.py SITE_DIR (needs a latest.json with sc).
+
 ## SESSION 60 (2026-11-29, user: "How is Jaden McDaniels third in wins added?") -- TEAM SHARE BY ON/OFF, gh 027c5dc
 Diagnosis: not a bug. McDaniels 51.3 pts = box 32.5 (season box +2.39; his 0.18 is the overall rating with preseason lineup parts)
 + 18.8 team share (MIN leftover +1.38 per 100 player-poss, 3rd; he has the 4th-most poss, Edwards 271). Box-only he was 14th.

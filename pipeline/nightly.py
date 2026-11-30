@@ -528,7 +528,7 @@ for i, t in enumerate(SIM.TEAMS):
 # score alone, RAW (user call 2026-10-26: pure 2026-27, no pull toward league average or any prior), through the model's
 # feature weights x slope, centered so the possession-weighted league average is 0. Lineup results are not in it.
 # Points added (page) = season rating x possessions / 100. sb = season totals [pts, reb, ast].
-SR = {}
+SR, SXL = {}, None
 try:
     if pg is not None and st is not None and len(pg):
         _q = pg[pg["min"] > 0]
@@ -549,9 +549,29 @@ try:
             _PA = U.team_adjusted_pa(st, _b, _tm, float(cfg["lam"]), gm.set_index("game").home_team)
         except Exception as e:
             print(f"WARNING team-adjusted points added skipped: {e!r}")
+        # season rating breakdown (display only, 2026-11-29: player page "This season" > What's in his season rating).
+        # sc = each feature's points per 100 (SL x W x raw centred feature, model feature order); they sum to sr + SXL.k
+        # (the league re-centring of _b above, the same for everyone). sx = season counts in SX_COLS order (on-court
+        # opponent rim / shot-quality as the centred feature values). SXL = league per-100 rates + percentages.
+        _W = {**cfg["Wo"], **cfg["Wd"]}
+        _FE = ["o_3eff", "o_3vol", "o_rimeff", "o_rimvol", "o_mideff", "o_midvol", "o_fteff", "o_ftvol", "o_unast", "o_ast",
+               "o_tov", "o_oreb", "d_dreb", "d_blk", "d_opprim", "d_stl", "d_pf", "d_oppxq"]
+        _SC = pd.DataFrame({c: SL * _W[c] * _f[c] for c in _FE})
+        SX_COLS = ["fg3m", "fg3a", "rim_fgm", "rim_fga", "mid_fgm", "mid_fga", "ftm", "fta", "fgm", "astd_fgm", "ast", "tov",
+                   "oreb", "dreb", "blk", "stl", "pf", "poss_off", "poss_def", "d_opprim", "d_oppxq", "fga", "pts", "min", "pm", "gp", "gs"]
+        _xt = _q.groupby("player").agg(pts=("pts", "sum"), min=("min", "sum"), pm=("pm", "sum"), gp=("game", "nunique"), gs=("started", "sum"))
+        _fx = _f.join(_xt, how="left")   # totals for the same games as the rating (the app's game log can run one night ahead)
+        _lo, _ld = _f.poss_off.sum() / 100, _f.poss_def.sum() / 100
+        SXL = {"cols": SX_COLS, "feats": _FE, "k": round(float((_b - SL * U.box_of(_f, pd.Series(cfg["Wo"]), pd.Series(cfg["Wd"]))).iloc[0]), 3),
+               "lg": {**{c: round(float(_f[c].sum() / (_ld if c in ("dreb", "blk", "stl", "pf") else _lo)), 3)
+                         for c in SX_COLS[:17]},
+                      "p3": round(float(_f.fg3m.sum() / _f.fg3a.sum()), 4), "prim": round(float(_f.rim_fgm.sum() / _f.rim_fga.sum()), 4),
+                      "pmid": round(float(_f.mid_fgm.sum() / _f.mid_fga.sum()), 4), "pft": round(float(_f.ftm.sum() / _f.fta.sum()), 4)}}
         for _p in _b.index:
             _tt = _t.loc[_p] if _p in _t.index else None
             SR[int(_p)] = {"sr": round(float(_b[_p]), 2), "sp": round(float(_ps[_p])),
+                           "sc": [round(float(v), 2) for v in _SC.loc[_p].values],
+                           "sx": [round(float(_fx.at[_p, c]), 1) if c in ("d_opprim", "d_oppxq") else int(round(float(_fx.at[_p, c]))) for c in SX_COLS],
                            **({"pa": round(float(_PA[_p]), 1)} if _p in _PA else {}),
                            **({"sb": [int(_tt.pts), int(_tt.oreb + _tt.dreb), int(_tt.ast)]} if _tt is not None else {})}
 except Exception as e:
@@ -577,7 +597,7 @@ players = [{"k": row.key, "n": row["name"], "t": row.team, "pos": round(float(ro
            for _, row in pl.sort_values("rating", ascending=False).iterrows() if row.team != "FA" or row.gp > 0]   # every rostered player (injured ones carry their status to the app)
 latest = {"asof": asof, "season": S, "games_final": n_done, "games_parsed": n_parsed, "pace": round(pace, 1), "tau": round(float(tau), 2),
           "teams": teams, "players": players, "tonight": tonight, "upcoming": upcoming, "sims": a.sims,
-          "game_day": f"{str(game_day)[:4]}-{str(game_day)[4:6]}-{str(game_day)[6:]}", "depth": DEPTH,
+          **({"sxl": SXL} if SXL else {}), "game_day": f"{str(game_day)[:4]}-{str(game_day)[4:6]}-{str(game_day)[6:]}", "depth": DEPTH,
           "cfg": {"gap_k": cfg["gap_k"], "sig": SIG, "hca": HCA, "hca_po": SIM.PO["hca_po"], "b2b": SIM.B2B["beta"]},
           "rem": [f"{h}-{w}" for h, w in zip(rem.home, rem.away)],   # remaining schedule (TBD Cup slots not included)
           "rem_rs": [round(float(x), 2) for x in remB],                # back-to-back adjustment per remaining game (home side)
