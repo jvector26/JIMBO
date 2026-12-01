@@ -38,7 +38,7 @@ for i, (z, a, pid) in enumerate(zip(Zt, T.age_next.to_numpy(), T.player.to_numpy
     neff = kw.sum() ** 2 / (kw ** 2).sum()
     cp = float(np.average(pr2[j], weights=kw) * neff / (neff + SHR))
     top, seen = [], set()
-    for jj in j[np.argsort(-kw)]:
+    for jj in j:   # display order = profile distance (NOT kernel weight, which includes next-season minutes and favours risers; fixed 2026-12-01)
         if pp[jj] in seen or pp[jj] == pid: continue   # display: other players only (own past seasons still count in cp/fut)
         seen.add(pp[jj]); top.append([str(pn[jj]), int(ps_[jj]), round(float(pa[jj]), 1), round(float(pwin[jj]), 2), round(float(pact[jj]), 2)])
         if len(top) == 5: break

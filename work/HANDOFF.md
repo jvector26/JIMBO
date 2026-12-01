@@ -35,6 +35,9 @@ fut): grey dashed outlook bars '28-'30 in All / Offense-vs-defense modes = today
 comps per year get no bars. Rebuilt chain pinned DEPTH_DATE=20261020, state/2026, app (sw jimbo-<payload hash>). Tests: code/tests/
 comps_view_test.py URL OUTDIR (new; phone + desktop clean), season_breakdown_test, skill_drill_test, test_dashboard.js, ui_edit_test_db all clean.
 Artifact (claude.ai preseason dashboard) NOT republished. Rebuild comps each summer (pool +1 season).
+FIX same day (user asked why Kel'el Ware's 5 shown comps all rose ~2): the top 5 were ordered by kernel weight, which includes the comp's
+NEXT-season minutes, so risers were shown first (mean shown change +0.29 -> 0.00 after fix). Now ordered by profile distance; cp/fut unchanged.
+Ware: 50 comps changed +0.79 on average vs +0.62 expected from age group + pull to average -> +0.17 extra, shrunk x0.47 (n_eff 44) -> cp +0.08.
 
 ## SESSION 61 (2026-11-29, user: "under This Season, add all the box and counting stats that contribute to the season rating") -- DISPLAY ONLY
 Player page > This season gets two sections after "Season rating, night by night": "What's in his season rating" (all 18 box features
