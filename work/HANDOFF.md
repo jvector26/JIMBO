@@ -7,6 +7,16 @@ Design spec (Claude Doc): https://claude.ai/code/artifact/e5eebcf8-5649-4c33-b97
 To start a chat: say "continue JIMBO". Claude attaches jvector26/JIMBO, runs work/setup.sh, reads this file (repo CLAUDE.md says the same).
 The claude.ai project doc HANDOFF-3.md only points here; this file is the one source.
 
+## SESSION 63 (2026-12-01, user: "What's in his season rating" is unwieldy; collapse it like strengths and weaknesses, drill-down for detail) -- DISPLAY ONLY
+This season > "What's in his season rating" is now: Offense / Defense (+ league re-centering if >= 0.005) totals line, then one bar per skill
+(11, best to worst, same .skr/.skf look as Strengths and weaknesses), tap a bar -> per-stat table (His season per 100 + count, League, Pts) +
+only the notes that apply to that skill (accuracy / non-rim volume / on-court rows). Short section note. Drawers are pre-rendered <li class="skd sbx"
+data-sskd hidden>; skToggle handles data-ssk (just flips hidden); open set pvSeaSkOpen (cleared on player change, survives re-renders).
+Code: tools/season_collapse_patch.py (applied to site/index.html AND work/code/dash_v2.html; do not reapply). sw.js hand-bumped jimbo-7b85f3a555,
+footnote "Build 12-01". Tests: work/code/tests/season_collapse_test.py SITE_DIR (new; bars sum to sr, open/close, no overflow phone+desktop);
+skill_drill_test.py now uses .sk:visible / .skd[data-skd] (the season pane's hidden .sk came first). Both clean. season_breakdown_test.py is
+obsolete (looks for the old .sbx table).
+
 ## SESSION 62 (2026-12-01, user: comps question -> "start investigating" -> "executive call to ship this anyway" + comps in player view + 3-season outlook in Career) -- MODEL CHANGE SHIPPED (user call, fails the bar)
 PLAYER COMPS added to the 2026-27 projection on top of the age curve. Test (RESEARCH_LOG "PLAYER COMPS"): preseason backtest 8.614 -> 8.581,
 both halves, 7/11 seasons, t -1.5/-1.7 (< 2.5 bar); user shipped it anyway as a judgment call. Mean reversion / comps-alone / ridge variants all WORSE.

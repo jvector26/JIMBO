@@ -29,13 +29,13 @@ async def main(path, out):
                     if await li.count() == 0: print(dev, name, c, "not tappable/absent"); continue
                     await li.click(); await pg.wait_for_timeout(120)
                     print(dev, name, await pg.evaluate(CHECK, c))
-                el = pg.locator(".sk").first
+                el = pg.locator(".sk:visible").first
                 await el.scroll_into_view_if_needed(); await el.screenshot(path=f"{out}/{dev}_{name.split()[-1]}.png")
                 # toggle closed + persistence across a re-render
                 await pg.locator('.skr[data-sk="playmaking"]').click(); await pg.wait_for_timeout(100)
                 if await pg.locator('[data-pvtab="career"]').count(): await pg.locator('[data-pvtab="career"]').click(); await pg.wait_for_timeout(200)
                 await pg.locator("#pvMode").select_option(index=1); await pg.wait_for_timeout(300)  # change event -> renderPV()
-                print(dev, name, "after close+rerender open:", await pg.evaluate("[...document.querySelectorAll('.skd')].map(d=>d.dataset.skd)"))
+                print(dev, name, "after close+rerender open:", await pg.evaluate("[...document.querySelectorAll('.skd[data-skd]')].map(d=>d.dataset.skd)"))
                 await pg.locator("#pvBack").click(); await pg.wait_for_timeout(300)
             print(dev, "page errors:", errs[:3]); await ctx.close()
         await b.close()
