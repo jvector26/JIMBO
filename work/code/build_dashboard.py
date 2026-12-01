@@ -52,7 +52,9 @@ for _, r in P.iterrows():
         x = rt.loc[r.player]
         rec["f"] = [r4(x[f"f:{f}"]) for f in F]
         rec["lo"], rec["ld"] = r4(x.res_o), r4(x.res_d)
-        rec["ag"] = r4(r.aging / SLOPE)                          # raw aging adj (pre-slope)
+        cpv = float(r.get("comp", 0) or 0)
+        rec["ag"] = r4((r.aging - cpv) / SLOPE)                  # raw aging adj (pre-slope), age curve only
+        if cpv: rec["cp"] = r4(cpv / SLOPE)                      # player-comps type term (pre-slope; comp_prod.py, 2026-12-01)
         if r.returner: rec["rt"] = r4(r.returner)                # returner adj (post-slope, returner.json)
         if pd.notna(r.get("hustle")) and r.hustle: rec["hu"] = r4(r.hustle)  # hustle.py (post-slope)
         if pd.notna(r.get("hustle")) and r.hustle and r.player in HUB.index:  # skill drill-down: loose balls / 3PT contests split
@@ -143,7 +145,10 @@ meta["raw"] = {"y": LASTS, "cols": RAWC + ["poss_off", "poss_def", "d_opprim", "
 meta["po"] = SIM.PO_META  # playoff-strength curve + series home court (session 21); the page's poDelta() reads it
 meta["rv"] = RV; meta["decay"] = [0.3, 0.6, 1.0]; meta["box_decay"] = [0.1, 0.4, 1.0]
 meta["aging_bins"] = {str(k): round(float(v), 3) for k, v in aging.items()}
-data = {"meta": meta, "players": players, "teams": teams, "bt": BT, "sched": sched.ravel().tolist(), "hist": HIST, "rook": ROOK}
+# player comps (2026-12-01): top 5 other-player comps + 3-season outlook, keyed like players[].k
+_CJ = json.load(open(f"{D}/comps_2026.json")) if os.path.exists(f"{D}/comps_2026.json") else {}
+CMP = {f"p{k}": {"top": v["top"], "fut": v["fut"]} for k, v in _CJ.items() if f"p{k}" in {p["k"] for p in players}}
+data = {"meta": meta, "players": players, "teams": teams, "bt": BT, "sched": sched.ravel().tolist(), "hist": HIST, "rook": ROOK, "cmp": CMP}
 js = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
 html = open("code/dash_v2.html").read().replace("__DATA__", js)
 open("dashboard.html", "w").write(html)

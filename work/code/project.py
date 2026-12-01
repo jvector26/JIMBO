@@ -14,6 +14,8 @@ ps = pd.read_parquet(f"{D}/player_seasons.parquet")
 cal = pd.read_csv(f"{D}/calib.csv", index_col=0).iloc[:, 0]
 aging = pd.read_csv(f"{D}/aging.csv").set_index("bin").adj
 import json
+import os as _os  # player comps (code/comps/comp_prod.py, shipped 2026-12-01): type term on top of the age curve, rating units
+COMPS = json.load(open(f"{D}/comps_2026.json")) if _os.environ.get("COMPS", "1") == "1" and _os.path.exists(f"{D}/comps_2026.json") else {}
 MIN_AGE = json.load(open(f"{D}/blend.json"))["min_age_mult"]  # actual/projected minutes by age, preseason backtest
 SLOPE, UNRATED = cal["slope"], cal["unrated"]
 RET = json.load(open(f"{D}/returner.json"))  # return from (nearly) full missed season
@@ -49,8 +51,9 @@ for _, r in R.iterrows():
         ag = aging.get(age_bin(age), 0.0) if pd.notna(age) else 0.0
         for c in comps: rec[c] = SLOPE * x[c]
         rec["lineup_impact"] = SLOPE * (LW_O * x.res_o + LW_D * x.res_d)
-        rec["aging"] = SLOPE * ag
-        rec["off"] = SLOPE * (x["off"] - (1 - LW_O) * x.res_o + ag / 2); rec["def"] = SLOPE * (x["def"] - (1 - LW_D) * x.res_d + ag / 2)
+        cp = float(COMPS.get(str(int(p)), {}).get("cp", 0.0)); rec["comp"] = cp
+        rec["aging"] = SLOPE * ag + cp
+        rec["off"] = SLOPE * (x["off"] - (1 - LW_O) * x.res_o + ag / 2) + cp / 2; rec["def"] = SLOPE * (x["def"] - (1 - LW_D) * x.res_d + ag / 2) + cp / 2
         rec["age"] = age
         g24, g25 = gp_by.loc[p].get(2024, 0), gp_by.loc[p].get(2025, 0)
         is_ret = g24 >= RET["min_gp"] and m_by.loc[p].get(2024, 0) / max(g24, 1) >= RET["min_mpg"] and g25 / 82 < RET["max_avail"]
@@ -89,7 +92,7 @@ for _, r in R.iterrows():
         if is_ret: rec["note"] = (rec["note"] + "; " if rec["note"] else "") + f"returner ({int(g25)} gp in 2025-26)"
     else:
         for c in comps: rec[c] = 0.0
-        rec["lineup_impact"] = SLOPE * UNRATED; rec["aging"] = 0.0; rec["returner"] = 0.0; rec["hustle"] = 0.0
+        rec["lineup_impact"] = SLOPE * UNRATED; rec["aging"] = 0.0; rec["comp"] = 0.0; rec["returner"] = 0.0; rec["hustle"] = 0.0
         rec["off"] = SLOPE * UNRATED / 2; rec["def"] = SLOPE * UNRATED / 2
         rec["age"] = np.nan
         pid = name2draft.get(r["name"])

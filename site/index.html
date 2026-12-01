@@ -816,7 +816,7 @@ function makeEngine(D){
     if(p.fx!=null) return {off:p.fx/2, def:p.fx/2, parts:{base:p.fx}, dreb:null, dstop:null, bo:null, bd:null};
     const parts={}; let off=0, def=0;
     for(let i=0;i<NF;i++){const v=SL*p.f[i]*m[i]; const c=compOf[F[i]]; parts[c]=(parts[c]||0)+v; if(isO[i]) off+=v; else def+=v;}
-    const lo=SL*S.lineup_o*p.lo, ld=SL*S.lineup_d*p.ld, ag=SL*p.ag*(S.age==null?1:S.age);
+    const lo=SL*S.lineup_o*p.lo, ld=SL*S.lineup_d*p.ld, ag=SL*(p.ag*(S.age==null?1:S.age)+(p.cp||0));
     const rt=p.rt||0; parts.lineup_o=lo; parts.lineup_d=ld; parts.aging=ag; if(rt) parts.returner=rt;
     const hu=p.hu||0, hc=(p.hb&&p.hb[1])||0; if(hu) parts.hustle=hu-hc;  // hustle stats (defense #7): post-slope, fixed. Display: the 3PT-contest part is shown under perimeter defense, loose balls stay 'hustle'
     if(hc) parts.perimeter_def=(parts.perimeter_def||0)+hc;
@@ -1355,7 +1355,7 @@ const PA=z=>z.pa!=null?z.pa:z.sr*z.sp/100;  // team-adjusted points added (night
 // (the season rating has neither). Re-centred so the possession-weighted gap over everyone with a value is 0 (the season rating is
 // centred over all players incl. rookies). Rookies / players without a box projection (p.fx or no p.f): null.
 let WXC=null;
-function preBox(p){ if(!p||p.fx!=null||!p.f) return null; let s=0; for(const v of p.f) s+=v; return M.slope*(s+(p.ag||0))+(p.rt||0); }
+function preBox(p){ if(!p||p.fx!=null||!p.f) return null; let s=0; for(const v of p.f) s+=v; return M.slope*(s+(p.ag||0)+(p.cp||0))+(p.rt||0); }
 function wxOf(r){
   if(!WXC){ WXC=new Map(); let a=0,b=0,w=0; const L=[];
     P.rows.forEach(x=>{ const z=x.z, pb=preBox(x.p); if(!z||z.sr==null||!(z.sp>0)||pb==null) return; L.push([x.p.k,z,pb]); a+=z.sr*z.sp; b+=pb*z.sp; w+=z.sp; });
@@ -1883,7 +1883,12 @@ function histSeasons(p,m){ // per-season box contributions under current weights
     return {y, tm:h.tm[i], a:h.a[i], g:h.g[i], mn:h.mn[i], parts, off, def, tot:off+def, l1, lw, l1o, l1d, lwo, lwd, ag, bin}; });
 }
 function ageBin(a){ if(a==null) return ''; const k=Object.keys(M.aging_bins); for(const b of k){ if(b.startsWith('<=')){ if(a<+b.slice(2)+1) return b; } else if(b.endsWith('+')){ if(a>=+b.slice(0,-1)) return b; } else { const [lo,hi]=b.split('-').map(Number); if(a>=lo&&a<hi+1) return b; } } return ''; }
-function chartSVG(rows, proj, mode){
+function compsHTML(k,p){ const c=D.cmp&&D.cmp[k]; if(!c||p.fx!=null) return '';
+  const cpv=M.slope*(p.cp||0);
+  const rows=c.top.map(([n,s,a,w,x])=>`<tr><td class="l"><span class="lg">${esc(n)}</span><span class="sh">${esc(n.includes(' ')?n[0]+'. '+n.split(' ').slice(1).join(' '):n)}</span></td><td class="l"><span class="lg">${seasonLbl(s+1)}</span><span class="sh">'${String((s+2)%100).padStart(2,'0')}</span></td><td class="num">${Math.floor(a)}</td><td class="num ${cls(w)}">${fmt(w,1)}</td><td class="num ${cls(x)}">${fmt(x,1)}</td><td class="num ${cls(x-w)}">${fmt(x-w,1)}</td></tr>`).join('');
+  return `<div class="pvsec"><h3>Closest comps</h3><p class="note">The past players most like him at the same age (within a year): rating level, skill mix, size, usage, minutes and recent trend. <b>Before</b> = their 3-season rating going into that season, <b>That season</b> (Then) = what they actually did. Most players slip from Before to That season (luck evens out); the model already expects that. The comps part of his projection is only the extra beyond age and that pull toward average, across his 50 closest comps: <b class="${cls(cpv)}">${fmt(cpv,2)}</b>.</p>
+  <div class="tbl"><table class="ctab"><thead><tr><th class="l">Player</th><th class="l"><span class="lg">Season</span><span class="sh">Yr</span></th><th>Age</th><th><span class="lg">Before</span><span class="sh">Bef.</span></th><th><span class="lg">That season</span><span class="sh">Then</span></th><th><span class="lg">Change</span><span class="sh">Chg</span></th></tr></thead><tbody>${rows}</tbody></table></div></div>`; }
+function chartSVG(rows, proj, mode, fut){
   const OFFC=M.components.filter(c=>M.feats.some(f=>M.comp_of[f]===c&&f[0]==='o')), DEFC=M.components.filter(c=>!OFFC.includes(c));
   const segsOf=(parts,isProj)=>{
     if(mode==='all'){ const cs=M.components.concat(isProj?['hustle','lineup_o','lineup_d','aging','returner']:[]); return cs.map(c=>[parts[c]||0,`var(--c-${c})`,LABEL[c]]); }
@@ -1898,6 +1903,8 @@ function chartSVG(rows, proj, mode){
     low:r.mn<250, net:val(r), line:mode==='lineup'?r.lw:null}));
   if(proj) all.push({lab:'Proj', tip:'2026-27 projection', segs:mode==='lineup'?[[proj.parts.lineup_o||0,'var(--c-lineup_o)','Lineup offense, 3-season'],[proj.parts.lineup_d||0,'var(--c-lineup_d)','Lineup defense, 3-season']]:mode==='aging'?[[proj.parts[mode]||0,`var(--c-${mode})`,LABEL[mode]]]:segsOf(proj.parts,true), proj:true,
     net:mode==='lineup'?(proj.parts.lineup_o||0)+(proj.parts.lineup_d||0):mode==='aging'?(proj.parts[mode]||0):mode==='all'||mode==='od'?proj.net:(proj.parts[mode]||0)});
+  if(proj&&fut&&(mode==='all'||mode==='od')) fut.forEach(f=>{ if(!f) return; const yy=2025+f[0], v=proj.net+f[1];
+    all.push({lab:"'"+String((yy+1)%100).padStart(2,'0'), tip:`${seasonLbl(yy)} outlook from comps (${Math.round(f[2]*100)}% still in the league)`, segs:[[v,'var(--muted)','Comps outlook']], fut:true, net:v}); });
   let hi=1, lo=-1; all.forEach(b=>{ if(b.line!=null){ hi=Math.max(hi,b.line); lo=Math.min(lo,b.line); } if(b.low) return; let p=0,n=0; b.segs.forEach(([v])=>{ if(v>0)p+=v; else n+=v; }); hi=Math.max(hi,p,b.net); lo=Math.min(lo,n,b.net); });
   const step=(hi-lo)>12?4:(hi-lo)>6?2:1; hi=Math.ceil(hi/step)*step; lo=Math.floor(lo/step)*step;
   const CW=Math.max(300,($('pv').clientWidth||600)-30), L=34, n=Math.max(all.length,1);
@@ -1908,10 +1915,11 @@ function chartSVG(rows, proj, mode){
   all.forEach((b,i)=>{ const x=L+gap/2+i*(bw+gap); let p=0,n=0, bars='';
     b.segs.forEach(([v,col,lab])=>{ if(Math.abs(v)<0.01) return; let y0,y1; if(v>0){ y0=y(p+v); y1=y(p); p+=v; } else { y0=y(n); y1=y(n+v); n+=v; }
       bars+=`<rect x="${x}" y="${y0}" width="${bw}" height="${Math.max(0.5,y1-y0)}" fill="${col}"><title>${esc(b.tip)}: ${esc(lab)} ${fmt(v,2)}</title></rect>`; });
-    g+=`<g opacity="${b.low?0.35:1}">${bars}</g>`;
+    g+=`<g opacity="${b.low?0.35:b.fut?0.3:1}">${bars}</g>`;
+    if(b.fut) g+=`<rect x="${x-2}" y="${T-2}" width="${bw+4}" height="${H-T-B+4}" fill="none" stroke="var(--muted)" stroke-dasharray="2 3" rx="3"/>`;
     if(b.proj) g+=`<rect x="${x-2}" y="${T-2}" width="${bw+4}" height="${H-T-B+4}" fill="none" stroke="var(--ink)" stroke-dasharray="3 3" rx="3"/>`;
-    if(mode!=='aging') g+=`<circle cx="${x+bw/2}" cy="${y(b.net)}" r="${Math.min(4.5,bw/3.2)}" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.5" opacity="${b.low?0.5:1}"><title>${esc(b.tip)}: ${fmt(b.net,2)}</title></circle>`;
-    if(slot>=26||i%2===(all.length-1)%2||b.proj) g+=`<text x="${x+bw/2}" y="${H-7}" text-anchor="middle"${b.proj?' style="font-weight:700;fill:var(--ink)"':''}>${b.lab}</text>`; });
+    if(mode!=='aging') g+=`<circle cx="${x+bw/2}" cy="${y(b.net)}" r="${Math.min(4.5,bw/3.2)}" fill="${b.fut?'var(--surface)':'var(--ink)'}" stroke="${b.fut?'var(--muted)':'var(--surface)'}" stroke-width="${b.fut?2:1.5}" opacity="${b.low?0.5:1}"><title>${esc(b.tip)}: ${fmt(b.net,2)}</title></circle>`;
+    if(slot>=26||i%2===(all.length-1)%2||b.proj) g+=`<text x="${x+bw/2}" y="${H-7}" text-anchor="middle"${b.proj?' style="font-weight:700;fill:var(--ink)"':b.fut?' style="fill:var(--muted)"':''}>${b.lab}</text>`; });
   if(mode==='lineup'){ const pts=all.map((b,i)=>b.line!=null?[L+gap/2+i*(bw+gap)+bw/2, y(b.line), b]:null).filter(Boolean);
     if(pts.length){ g+=`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/>`;
       pts.forEach(p=>{ g+=`<rect x="${p[0]-3.5}" y="${p[1]-3.5}" width="7" height="7" fill="var(--gold)" stroke="var(--surface)" stroke-width="1"><title>${esc(p[2].tip)}: 3-season weighted ${fmt(p[2].line,2)}</title></rect>`; }); } }
@@ -2008,7 +2016,9 @@ function renderPV(){
     rowsB+=`<tr><td>Box score, recent seasons${yrs?` (${yrs}; newest counts most)`:''}</td><td class="num ${cls(box)}">${fmt(box,2)}</td></tr>
       <tr><td>Lineup results beyond the box score, offense (×${(S.lineup_o/M.lw_o).toFixed(2)})</td><td class="num ${cls(pa.lineup_o)}">${fmt(pa.lineup_o||0,2)}</td></tr>
       <tr><td>Lineup results beyond the box score, defense (×${(S.lineup_d/M.lw_d).toFixed(2)})</td><td class="num ${cls(pa.lineup_d)}">${fmt(pa.lineup_d||0,2)}</td></tr>
-      <tr><td>Age adjustment (age ${nextAge}, group ${ageBin(p.a)}${S.age!==1?`, scaled ×${S.age.toFixed(2)}`:''})</td><td class="num ${cls(pa.aging)}">${fmt(pa.aging||0,2)}</td></tr>
+      ${(()=>{ const cpv=M.slope*(p.cp||0), agv=(pa.aging||0)-cpv;
+        return `<tr><td>Age adjustment (age ${nextAge}, group ${ageBin(p.a)}${S.age!==1?`, scaled ×${S.age.toFixed(2)}`:''})</td><td class="num ${cls(agv)}">${fmt(agv,2)}</td></tr>`+
+          (p.cp?`<tr><td>Player comps (how players like him did beyond age alone)</td><td class="num ${cls(cpv)}">${fmt(cpv,2)}</td></tr>`:''); })()}
       ${pa.returner?`<tr><td>Return from a missed season</td><td class="num neg">${fmt(pa.returner,2)}</td></tr>`:''}`;
   }
   if(pa.season!=null) rowsB+=`<tr><td>This season's games so far (${r.gp} played; nightly update)</td><td class="num ${cls(pa.season)}">${fmt(pa.season,2)}</td></tr>`;
@@ -2018,6 +2028,7 @@ function renderPV(){
   h+=`<div class="pvsec"><h3>How the 2026-27 rating is built</h3><p class="note">Points per 100 possessions over an average player.${p.fx==null?` Box-score, lineup and age parts include the ×${M.slope.toFixed(3)} calibration.`:''}</p><table class="build"><tbody>${rowsB}</tbody></table>`;
   if(p.fx==null) h+=skillBars(pa,p);
   h+=`</div>`;
+  h+=compsHTML(k,p);
   // rookie college profile
   if(rook){ const RV=M.rv;
     if(rook.college){ const st=rook.st, v=RV.col_a+RV.col_b*Math.max(-RV.col_cap,Math.min(RV.col_cap,rook.cs-RV.col_mean));
@@ -2049,8 +2060,9 @@ function renderPV(){
       pvMode==='aging'?nc(x.tot)+`<td class="num">${x.bin||'–'}</td>`+nc(x.ag,2):nc(x.tot)+nc(x.parts[pvMode]||0,2);
     h+=`<div class="pvsec"><h3>Career by season</h3><p class="note">${pvMode==='lineup'?'Lineup effect by season, offense and defense; dots are the season total.':pvMode==='aging'?'Age adjustment by season.':"Each season on its own, vs that season's league average, at your slider weights: box-score skills plus that season's own lineup effect. Dots are the season total."} Faded bars: under 250 minutes. The dashed bar is the 2026-27 projection${pvMode==='all'||pvMode==='od'?', which uses the 3-season lineup average and adds age':''}.</p>
       <div class="chartbar"><label for="pvMode" class="note" style="margin:0">Show</label><select id="pvMode">${opts.map(([v,l])=>`<option value="${v}"${v===pvMode?' selected':''}>${l}</option>`).join('')}</select></div>
-      <div class="cchart">${chartSVG(hist,proj,pvMode)}</div><div class="cleg">${legC}${pvMode!=='aging'?'<span><i style="background:var(--ink);border-radius:50%"></i>Net</span>':''}</div>
+      <div class="cchart">${chartSVG(hist,proj,pvMode,p.fx==null&&D.cmp&&D.cmp[k]?D.cmp[k].fut:null)}</div><div class="cleg">${legC}${pvMode!=='aging'?'<span><i style="background:var(--ink);border-radius:50%"></i>Net</span>':''}</div>
       ${pvMode==='lineup'?`<p class="note" style="margin-top:4px">How his lineups did beyond what his box score predicts, at your lineup weights (offense ×${(S.lineup_o/M.lw_o).toFixed(2)}, defense ×${(S.lineup_d/M.lw_d).toFixed(2)}) and the ×${M.slope.toFixed(3)} calibration. Single seasons are noisy; the projection uses the 3-season weighted average (newest season counts most), shrunk toward 0. No trend is extrapolated.</p>`:''}
+      ${(pvMode==='all'||pvMode==='od')&&p.fx==null&&D.cmp&&D.cmp[k]&&D.cmp[k].fut.some(Boolean)?`<p class="note" style="margin-top:4px"><b>Grey bars: next three seasons, from his comps.</b> ${D.cmp[k].fut.filter(Boolean).map(f=>`${seasonLbl(2025+f[0])} ${fmt(proj.net+f[1],1)}`).join(' · ')}. Starts from today's model rating and adds how his 50 closest comps changed from their first season to their second, third and fourth (comps who dropped out of the league don't count, so older players' outlooks lean optimistic: ${D.cmp[k].fut.filter(Boolean).map(f=>Math.round(f[2]*100)+'%').join(' / ')} were still playing). A rough outlook, not part of the model.</p>`:''}
       ${pvMode==='aging'?`<p class="note" style="margin-top:4px">The league-wide age curve, not measured for him: the average extra change players of that age showed beyond their recent ratings. The projection uses his age group for 2026-27.</p>`:''}
       <div class="tbl" style="margin:10px 0 4px"><table class="ctab"><thead><tr><th class="l"><span class="lg">Season</span><span class="sh">Yr</span></th><th class="l">Team</th><th class="hide-s">Age</th><th class="hide-s">Games</th><th class="hide-s">Min/g</th>${headCols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>
       ${p.fx==null?`<tr class="proj"><td class="l"><span class="lg">2026-27 proj.</span><span class="sh">Proj</span></td><td class="l">${r.t}</td><td class="num hide-s">${nextAge??'–'}</td><td class="num hide-s">${Math.round(g)}</td><td class="num hide-s">${mpg.toFixed(1)}</td>${projCells()}</tr>`:''}
@@ -2359,7 +2371,7 @@ if(window.claude&&window.claude.use){
   const hdr=t=>({Authorization:`Bearer ${t}`, Accept:'application/vnd.github+json'});
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
   let D, SZ, hist=null, remote=null;
-  try{ say('Loading the model…'); [D,SZ]=await Promise.all([getJSON('data/dash.json?v=0091c87613',{}), getJSON('data/latest.json')]); }
+  try{ say('Loading the model…'); [D,SZ]=await Promise.all([getJSON('data/dash.json?v=7b85f3a554',{}), getJSON('data/latest.json')]); }
   catch(e){ say('Could not load data. Check your connection and reopen.'); return; }
   try{ hist=await getJSON('data/history.json'); }catch(e){}
   let vg=null; try{ vg=await getJSON('data/vegas.json'); }catch(e){}

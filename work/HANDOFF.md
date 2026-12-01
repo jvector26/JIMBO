@@ -1,11 +1,30 @@
 # JIMBO handoff: current state (read this first)
 JIMBO = judgment-induced model for basketball outcomes. NBA 2026-27 player ratings, minutes, team win totals, playoff odds,
-game odds, nightly in-season updates. Updated 2026-11-29 (session 60: wins added team share by on/off; session 59: box score page; session 58: box game score; session 57: five ratings; session 56: sliders-moved notice; session 55: Box wins vs proj column; session 54: DTD what-if toggles on the game page; session 50: four fundamentals tests, all fail; session 48: learning-speed check; session 47: historical lines test; session 38: consistent availability; session 35: matchups tab removed, injury box; session 34: NO MORE ZIP; everything lives in the repo, sandbox tree in work/). 
+game odds, nightly in-season updates. Updated 2026-12-01 (session 62: player comps shipped + comps/outlook display; session 60: wins added team share by on/off; session 59: box score page; session 58: box game score; session 57: five ratings; session 56: sliders-moved notice; session 55: Box wins vs proj column; session 54: DTD what-if toggles on the game page; session 50: four fundamentals tests, all fail; session 48: learning-speed check; session 47: historical lines test; session 38: consistent availability; session 35: matchups tab removed, injury box; session 34: NO MORE ZIP; everything lives in the repo, sandbox tree in work/). 
 Full history of every test and decision: RESEARCH_LOG.md (1,650 lines; don't read it whole:
 `grep -n "^## " RESEARCH_LOG.md`, then read the section you need).
 Design spec (Claude Doc): https://claude.ai/code/artifact/e5eebcf8-5649-4c33-b974-23aa18e5c675
 To start a chat: say "continue JIMBO". Claude attaches jvector26/JIMBO, runs work/setup.sh, reads this file (repo CLAUDE.md says the same).
 The claude.ai project doc HANDOFF-3.md only points here; this file is the one source.
+
+## SESSION 62 (2026-12-01, user: comps question -> "start investigating" -> "executive call to ship this anyway" + comps in player view + 3-season outlook in Career) -- MODEL CHANGE SHIPPED (user call, fails the bar)
+PLAYER COMPS added to the 2026-27 projection on top of the age curve. Test (RESEARCH_LOG "PLAYER COMPS"): preseason backtest 8.614 -> 8.581,
+both halves, 7/11 seasons, t -1.5/-1.7 (< 2.5 bar); user shipped it anyway as a judgment call. Mean reversion / comps-alone / ridge variants all WORSE.
+Code: code/comps/comp_frame.py (-> data/comps_frame.parquet + comps_meas.parquet, not tracked, ~5 s from features) -> code/comps/comp_prod.py
+(-> data/comps_2026.json, TRACKED, git add -f). Per player with 500+ min in 2025-26: 50 nearest past player-seasons at age +-1 (profile: window
+rating, box o/d, lineup, 11 skill groups, height, usage, 3PA rate, mpg, minutes, trend, seasons; pool seasons <= 2024); cp = shrunk kernel mean
+of comps' residual vs a per-age-group a + b x window fit (n_eff/(n_eff+50)); rating units (post-slope). project.py: rec["comp"] = cp, aging =
+SLOPE x bin + cp, off/def +cp/2 (env COMPS=0 = off). cp sd 0.15, range -0.39..+0.50 (Luka +0.50, SGA +0.43, K. George +0.35; Fleming -0.39,
+Coward -0.36, Eason -0.35). Preseason team wins moved <= 0.8 (NYK -0.8, PHI/LAL +0.6); nightly forecasts moved <= 0.3.
+Payload: players[].ag = age bin only (pre-slope), players[].cp = comp term (pre-slope); top-level cmp {k: {top: [[name, season s, age next,
+window then, measured s+1] x5 OTHER players], fut: [[k, change vs year 1, share still playing 250+ min, n] for 2027-28..2029-30]}}.
+Page (code/dash_v2.html + site): engine ag = SL x (p.ag x S.age + p.cp) (age slider does NOT scale cp); preBox adds cp; Projection tab build
+table splits "Age adjustment" and "Player comps" rows; new "Closest comps" section (compsHTML; phone short names/labels); Career chart chartSVG(...,
+fut): grey dashed outlook bars '28-'30 in All / Offense-vs-defense modes = today's model rating (r.mtot) + comps' measured change from their year 1
+(survivors only, shrunk n_eff/(n_eff+10)) + note listing values and survival shares. Display only, not part of the model. LeBron etc. with <5
+comps per year get no bars. Rebuilt chain pinned DEPTH_DATE=20261020, state/2026, app (sw jimbo-<payload hash>). Tests: code/tests/
+comps_view_test.py URL OUTDIR (new; phone + desktop clean), season_breakdown_test, skill_drill_test, test_dashboard.js, ui_edit_test_db all clean.
+Artifact (claude.ai preseason dashboard) NOT republished. Rebuild comps each summer (pool +1 season).
 
 ## SESSION 61 (2026-11-29, user: "under This Season, add all the box and counting stats that contribute to the season rating") -- DISPLAY ONLY
 Player page > This season gets two sections after "Season rating, night by night": "What's in his season rating" (all 18 box features
@@ -463,7 +482,7 @@ by ~0.03 wins between runs. The dashboard pins its schedule in data/dash_sched_2
   3PT accuracy uses a career-to-date + FT% talent prior (shooting.py, 1.5x). Hustle term (loose balls + 3PT contests,
   hustle_2026.csv) added to defense. d_oppxq / d_opprim are RAW on-court opponent shot profile (team-context heavy,
   kept on purpose: teammate-adjusted versions and mover discounts both predicted worse).
-- Projection: slope 1.0501 x rating + age curve (data/aging.csv: <=21 +0.88 ... 36+ -0.83) + returner -0.35 for players
+- Projection: slope 1.0501 x rating + age curve (data/aging.csv: <=21 +0.88 ... 36+ -0.83) + player comps term (data/comps_2026.json, session 62) + returner -0.35 for players
   back from a missed season; rookies from college stats (rookie_value.json, ncaa_scores.parquet, capped) or pick+age;
   other newcomers -4.31 (calib.csv).
 - Minutes: learned model + age multipliers + recalibration (min_recal.json) + RealGM depth-chart tiers (depth_tier.json);

@@ -2156,3 +2156,15 @@ Issue: d_opprim credits per rim miss below league rate, so it scales with rim at
 small mix credit (weight SL x 0.134 = 0.14 per expected point). Test idea: on-court opponent rim-attempt rate vs those opponents'
 usual rate (deterrence), and/or split d_oppxq into mix vs volume terms; game backtest + research bar. User: "JIMBO is valuing Wemby
 plenty", backlog only.
+
+
+## PLAYER COMPS (PECOTA-style)  [2026-12-01, session 62] -> FAILS BAR (t ~-1.7), SHIPPED ANYWAY (user executive call)
+Code: code/comps/comp_frame.py, comp_test.py (player level), comp_inspect.py, comp_apply.py (backtest variants from pre_P/pre_T; tags cmp*_),
+comps/age_eval_dump.py (paired), comp_prod.py (production). Frame = age_check.py construction, 500+ min both seasons, targets 2004-2025,
+comps from seasons before the predicted one only. K = 50, same age +-1, kernel weights.
+Player level, next-season rating RMSE: no aging 1.525 | bins 1.462 | bins + mean reversion refit 1.347 | comps alone 1.327 | bins+MR+comps 1.324 |
+ridge on profile 1.274. next = a + 0.69 x window at EVERY age; age x profile interactions tiny (<= 0.05/sd). K 20/100/200 similar.
+Team level (age_eval, current 8.614): MR 8.870 (slope 1.27, too compressed: game calibration already shrinks), comps alone 8.707, ridge 8.802,
+bins + comps type term (m4 - m2) 8.581 (halves -0.039/-0.025, 7/11 seasons, season t -1.46, team t -1.71), half weight 8.596 (t -1.9).
+Comp spread predicts |error| (t 4.0 net of minutes/age/history) but weakly (RMS 1.29 tightest fifth vs 1.42 widest).
+Pattern: high-usage creators beat the age curve, role / 3-and-D wings fall short. Shipped full weight (see HANDOFF session 62).
