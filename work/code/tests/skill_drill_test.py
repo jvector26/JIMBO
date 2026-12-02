@@ -23,7 +23,7 @@ async def main(path, out):
                 await (pg.locator('[data-go="t-pl"]') if await pg.locator('[data-go="t-pl"]').is_visible() else pg.locator("#t-pl")).click(); await pg.wait_for_timeout(400)
                 await pg.locator("#q").fill(name); await pg.wait_for_timeout(400)
                 await pg.locator(f'#rows tr[data-k="{k}"] .pvlink').first.click(); await pg.wait_for_timeout(600)
-                if await pg.locator('[data-pvtab="proj"]').count(): await pg.locator('[data-pvtab="proj"]').click(); await pg.wait_for_timeout(200)
+                if await pg.locator('[data-pvtab="rating"]').count(): await pg.locator('[data-pvtab="rating"]').click(); await pg.wait_for_timeout(200)
                 for c in ["playmaking", "three_pt", "rim_protection", "perimeter_def", "hustle"]:
                     li = pg.locator(f'.skr[data-sk="{c}"]')
                     if await li.count() == 0: print(dev, name, c, "not tappable/absent"); continue
@@ -33,7 +33,7 @@ async def main(path, out):
                 await el.scroll_into_view_if_needed(); await el.screenshot(path=f"{out}/{dev}_{name.split()[-1]}.png")
                 # toggle closed + persistence across a re-render
                 await pg.locator('.skr[data-sk="playmaking"]').click(); await pg.wait_for_timeout(100)
-                if await pg.locator('[data-pvtab="career"]').count(): await pg.locator('[data-pvtab="career"]').click(); await pg.wait_for_timeout(200)
+                if await pg.locator('[data-pvtab="rating"]').count(): await pg.locator('[data-pvtab="rating"]').click(); await pg.wait_for_timeout(200)
                 await pg.locator("#pvMode").select_option(index=1); await pg.wait_for_timeout(300)  # change event -> renderPV()
                 print(dev, name, "after close+rerender open:", await pg.evaluate("[...document.querySelectorAll('.skd[data-skd]')].map(d=>d.dataset.skd)"))
                 await pg.locator("#pvBack").click(); await pg.wait_for_timeout(300)

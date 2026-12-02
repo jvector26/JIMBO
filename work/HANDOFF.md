@@ -1,11 +1,26 @@
 # JIMBO handoff: current state (read this first)
 JIMBO = judgment-induced model for basketball outcomes. NBA 2026-27 player ratings, minutes, team win totals, playoff odds,
-game odds, nightly in-season updates. Updated 2026-12-01 (session 62: player comps shipped + comps/outlook display; session 60: wins added team share by on/off; session 59: box score page; session 58: box game score; session 57: five ratings; session 56: sliders-moved notice; session 55: Box wins vs proj column; session 54: DTD what-if toggles on the game page; session 50: four fundamentals tests, all fail; session 48: learning-speed check; session 47: historical lines test; session 38: consistent availability; session 35: matchups tab removed, injury box; session 34: NO MORE ZIP; everything lives in the repo, sandbox tree in work/). 
+game odds, nightly in-season updates. Updated 2026-12-02 (session 64: player page -> This season | Rating; session 62: player comps shipped + comps/outlook display; session 60: wins added team share by on/off; session 59: box score page; session 58: box game score; session 57: five ratings; session 56: sliders-moved notice; session 55: Box wins vs proj column; session 54: DTD what-if toggles on the game page; session 50: four fundamentals tests, all fail; session 48: learning-speed check; session 47: historical lines test; session 38: consistent availability; session 35: matchups tab removed, injury box; session 34: NO MORE ZIP; everything lives in the repo, sandbox tree in work/). 
 Full history of every test and decision: RESEARCH_LOG.md (1,650 lines; don't read it whole:
 `grep -n "^## " RESEARCH_LOG.md`, then read the section you need).
 Design spec (Claude Doc): https://claude.ai/code/artifact/e5eebcf8-5649-4c33-b974-23aa18e5c675
 To start a chat: say "continue JIMBO". Claude attaches jvector26/JIMBO, runs work/setup.sh, reads this file (repo CLAUDE.md says the same).
 The claude.ai project doc HANDOFF-3.md only points here; this file is the one source.
+
+## SESSION 64 (2026-12-02, user: Projection and Career tabs "all jumbled up"; approved plan "ship it") -- DISPLAY ONLY, SHIPPED
+Player page tabs This season | Projection | Career -> **This season | Rating** (pvTab 'season' | 'rating'; default season if gp>0).
+Header (all tabs): Overall (rank), Season rating (in season, ZP sr; sub = rank by points added), Adds to team (.cards.pvhc).
+Rating tab order: cards (box off/def, lineup off/def, minutes left) + fivenote -> Strengths and weaknesses (own section .pvsk) ->
+Rating by season chart (#pvChart; Show = Total / Offense vs defense / Lineup effect, plus the picked skill; Age adjustment and the
+11 per-skill options removed from the menu; pvMode resets to 'all' on a new player) -> Comps (one section: Closest comps + Next three
+seasons, .cmpblk h4s; outlook now always shown when data exists, not tied to the chart mode) -> folded <details class="pvsec pvfold">:
+How the 2026-27 rating is built, Season by season (table, columns follow Show), Where the rookie baseline comes from.
+Fold state pvFold (cleared per player, survives re-renders; capture 'toggle' listener). Skill drill-down (projection bars) has
+"See <skill> by season" (data-pvmode) -> sets pvMode, re-renders, scrolls to #pvChart. Claude.ai dashboard (SEASON false) = header + Rating, no tabs.
+Code: tools/player_page_restructure_patch.py (applied to site/index.html AND work/code/dash_v2.html; do not reapply). sw.js jimbo-7ca3e2fe63,
+footnote "Build 12-02". Tests: work/code/tests/player_page_test.py URL OUTDIR (new; tabs, section order, fold survives re-render,
+see-by-season, phone + desktop, no errors/overflow); comps_view_test + skill_drill_test updated to the Rating tab / h4 comps headers.
+All clean, plus season_collapse, box_score, wx tests. Claude.ai artifact NOT republished.
 
 ## SESSION 63 (2026-12-01, user: "What's in his season rating" is unwieldy; collapse it like strengths and weaknesses, drill-down for detail) -- DISPLAY ONLY
 This season > "What's in his season rating" is now: Offense / Defense (+ league re-centering if >= 0.005) totals line, then one bar per skill

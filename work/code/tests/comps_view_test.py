@@ -16,21 +16,21 @@ async def main(url, out):
                 await pg.evaluate("document.getElementById('t-pl').click()"); await pg.wait_for_timeout(400)
                 await pg.fill("#q", name); await pg.wait_for_timeout(500)
                 await pg.locator(f'tr.p[data-k="{k}"]').first.click(); await pg.wait_for_timeout(1500)
-                if await pg.locator('[data-pvtab="proj"]').count(): await pg.locator('[data-pvtab="proj"]').click(); await pg.wait_for_timeout(300)
-                info = await pg.evaluate("""()=>{ const h=[...document.querySelectorAll('#pv h3')].find(x=>x.textContent==='Closest comps');
+                if await pg.locator('[data-pvtab="rating"]').count(): await pg.locator('[data-pvtab="rating"]').click(); await pg.wait_for_timeout(300)
+                info = await pg.evaluate("""()=>{ const h=[...document.querySelectorAll('#pv h4')].find(x=>x.textContent==='Closest comps');
                   const rows=h?[...h.parentElement.querySelectorAll('tbody tr')].map(t=>t.innerText.replace(/\\s+/g,' ')):[];
                   const cr=[...document.querySelectorAll('#pv table.build tr')].map(t=>t.innerText.replace(/\\s+/g,' ')).filter(t=>/Age adj|comps/.test(t));
                   return {rows, cr, over:document.documentElement.scrollWidth>window.innerWidth+1}; }""")
                 print(dev, name, info)
-                h3 = pg.locator("#pv h3", has_text="Closest comps")
+                h3 = pg.locator("#pv h4", has_text="Closest comps")
                 if await h3.count():
                     sec = h3.locator("xpath=.."); await sec.scroll_into_view_if_needed(); await sec.screenshot(path=f"{out}/{dev}_{name.split()[-1]}_comps.png")
-                if await pg.locator('[data-pvtab="career"]').count(): await pg.locator('[data-pvtab="career"]').click(); await pg.wait_for_timeout(400)
-                cc = pg.locator("#pvp-career .cchart, #pv > .pvsec .cchart").first
+                if await pg.locator('[data-pvtab="rating"]').count(): await pg.locator('[data-pvtab="rating"]').click(); await pg.wait_for_timeout(400)
+                cc = pg.locator("#pvp-rating .cchart, #pv > .pvsec .cchart").first
                 if await cc.count():
                     sec = cc.locator("xpath=.."); await sec.scroll_into_view_if_needed(); await sec.screenshot(path=f"{out}/{dev}_{name.split()[-1]}_career.png")
-                    print(dev, name, "outlook:", await pg.evaluate("(()=>{const h=[...document.querySelectorAll('#pv h3')].find(x=>/Next three/.test(x.textContent)); return h?[...h.parentElement.querySelectorAll('tbody tr')].map(t=>t.innerText.replace(/\\s+/g,' ')):null})()"),
-                          "bands:", await pg.evaluate("[...document.querySelectorAll('#pvp-career .cchart rect title')].filter(t=>/outlook/.test(t.textContent)).length"),
+                    print(dev, name, "outlook:", await pg.evaluate("(()=>{const h=[...document.querySelectorAll('#pv h4')].find(x=>/Next three/.test(x.textContent)); return h?[...h.parentElement.querySelectorAll('tbody tr')].map(t=>t.innerText.replace(/\\s+/g,' ')):null})()"),
+                          "bands:", await pg.evaluate("[...document.querySelectorAll('#pvp-rating .cchart rect title')].filter(t=>/outlook/.test(t.textContent)).length"),
                           "over:", await pg.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
                 await pg.click("#pvBack"); await pg.wait_for_timeout(400); await pg.fill("#q", "")
             print(dev, "page errors:", errs[:3]); await ctx.close()
