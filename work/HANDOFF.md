@@ -38,6 +38,17 @@ Artifact (claude.ai preseason dashboard) NOT republished. Rebuild comps each sum
 FIX same day (user asked why Kel'el Ware's 5 shown comps all rose ~2): the top 5 were ordered by kernel weight, which includes the comp's
 NEXT-season minutes, so risers were shown first (mean shown change +0.29 -> 0.00 after fix). Now ordered by profile distance; cp/fut unchanged.
 Ware: 50 comps changed +0.79 on average vs +0.62 expected from age group + pull to average -> +0.17 extra, shrunk x0.47 (n_eff 44) -> cp +0.08.
+SESSION 62b (2026-12-02, user: "show the three-year projection as more of a probabilistic analysis") -- DISPLAY ONLY, model unchanged.
+code/comps/comp_fut.py outlook(): per player and horizon k = 2..4, comps' year-1 -> year-k change distribution (weighted q10/25/50/75/90
+among comps still playing 250+ min, shifted so the mean = the shipped shrunk center) + share still playing. comp_prod.py now writes
+fut = [k, center, alive_raw, n, q10, q25, q50, q75, q90, p_out]; p_out = recalibrated chance of <250 min (logit: 0.077 + 0.829 logit(p)
++ 0.156 [k=3] + 0.271 [k=4]; comps under-predict dropouts ~5 pts). cp/top/center verified identical to the 12-01 file.
+Calibration (comp_fut_check.py, N 2008-21, no look-ahead, 11,661 rows): survivors below q10/q25/q50/q75/q90 = .09-.11/.24-.27/.50/.74-.75/.90
+at every horizon; in 10-90 band 77-80% at every age group; still .79-.80 when year 1 is a preseason estimate instead of actual.
+Out-of-rotation recal beats raw out-of-sample both directions (Brier .1490 -> .1438, .1396 -> .1374).
+Page: Career chart future slots = light band q10-q90 + dark band q25-q75 + hollow dot at median (base = r.mtot); new outlookHTML table
+"Next three seasons, from his comps" (Bad 10% / Below 25% / Typical / Above 75% / Great 90% / Out; 25/75 hidden on phones).
+Year-4 percentiles rest on fewer comps and can be lumpy (e.g. Eason's 2029-30 low end above 2028-29's).
 
 ## SESSION 61 (2026-11-29, user: "under This Season, add all the box and counting stats that contribute to the season rating") -- DISPLAY ONLY
 Player page > This season gets two sections after "Season rating, night by night": "What's in his season rating" (all 18 box features

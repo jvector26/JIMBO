@@ -2168,3 +2168,8 @@ Team level (age_eval, current 8.614): MR 8.870 (slope 1.27, too compressed: game
 bins + comps type term (m4 - m2) 8.581 (halves -0.039/-0.025, 7/11 seasons, season t -1.46, team t -1.71), half weight 8.596 (t -1.9).
 Comp spread predicts |error| (t 4.0 net of minutes/age/history) but weakly (RMS 1.29 tightest fifth vs 1.42 widest).
 Pattern: high-usage creators beat the age curve, role / 3-and-D wings fall short. Shipped full weight (see HANDOFF session 62).
+
+## COMP OUTLOOK RANGES (calibration)  [2026-12-02, session 62b] -> DISPLAY ONLY
+code/comps/comp_fut.py + comp_fut_check.py. Survivor change percentiles from 50 comps are well calibrated at 2-4 seasons ahead (PIT at
+q10..q90 within .02 of ideal; 10-90 coverage 77-80% across ages; holds with a preseason year-1 estimate). Comps' share falling under 250 min
+under-predicts actual dropouts (pred .08/.16/.23 vs actual .12/.23/.31 at k = 2/3/4); logit recalibration validated across 2008-14/2015-21 halves.

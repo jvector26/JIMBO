@@ -42,19 +42,18 @@ for i, (z, a, pid) in enumerate(zip(Zt, T.age_next.to_numpy(), T.player.to_numpy
         if pp[jj] in seen or pp[jj] == pid: continue   # display: other players only (own past seasons still count in cp/fut)
         seen.add(pp[jj]); top.append([str(pn[jj]), int(ps_[jj]), round(float(pa[jj]), 1), round(float(pwin[jj]), 2), round(float(pact[jj]), 2)])
         if len(top) == 5: break
-    fut = []
-    for k in (2, 3, 4):
-        ch, cw, alive, tot = [], [], 0.0, 0.0
-        for jj, w_ in zip(j, kw):
-            s = ps_[jj] + k
-            if s > 2025: continue
-            tot += w_; m = mins.get((pp[jj], s), 0)
-            if m >= 250:
-                alive += w_; ch.append(meas[(pp[jj], s)] - pact[jj]); cw.append(w_)
-        if len(ch) < 5: fut.append(None); continue
-        cw = np.array(cw); ne = cw.sum() ** 2 / (cw ** 2).sum()
-        fut.append([k, round(float(np.average(ch, weights=cw) * ne / (ne + 10)), 2), round(alive / tot, 2), len(ch)])
-    out[str(int(pid))] = {"cp": round(cp, 3), "top": top, "fut": fut}
+    out[str(int(pid))] = {"cp": round(cp, 3), "top": top, "fut": []}
+# 3-season outlook with outcome ranges (comp_fut.py, 2026-12-02; calibration in comp_fut_check.py): fut = [k, center, alive_raw, n,
+# q10, q25, q50, q75, q90 (change vs year 1, among comps still playing), p_out (chance <250 min that season, recalibrated)]
+import sys; sys.path.insert(0, "/home/claude/code/comps"); from comp_fut import load, outlook
+_A, _me, _mi = load(); FUT = outlook(_A, _me, _mi, N, upto=2025)
+RECAL = dict(const=0.077, lp=0.829, k3=0.156, k4=0.271)   # logit(p_out) recalibration, fit 2008-21 (comps under-predict dropouts ~5 pts)
+def p_adj(p, k):
+    p = min(max(p, .01), .99); x = RECAL["const"] + RECAL["lp"] * np.log(p / (1 - p)) + (RECAL["k3"] if k == 3 else 0) + (RECAL["k4"] if k == 4 else 0)
+    return 1 / (1 + np.exp(-x))
+for pid, v in out.items():
+    v["fut"] = [None if f is None else [f["k"], round(float(f["c"]), 2), round(float(f["alive"]), 2), f["n"]] + [round(float(q), 2) for q in f["q"]]
+                + [round(float(p_adj(1 - f["alive"], f["k"])), 3)] for f in FUT.get(int(pid), FUT.get(float(pid), []))] or [None, None, None]
 json.dump(out, open(f"{D}/comps_2026.json", "w"), separators=(",", ":"))
 cps = pd.Series({k: v["cp"] for k, v in out.items()})
 print(len(out), "players; cp sd %.3f range %.2f..%.2f" % (cps.std(), cps.min(), cps.max()))

@@ -29,7 +29,8 @@ async def main(url, out):
                 cc = pg.locator("#pvp-career .cchart, #pv > .pvsec .cchart").first
                 if await cc.count():
                     sec = cc.locator("xpath=.."); await sec.scroll_into_view_if_needed(); await sec.screenshot(path=f"{out}/{dev}_{name.split()[-1]}_career.png")
-                    print(dev, name, "fut bars:", await pg.evaluate("[...document.querySelectorAll('#pvp-career .cchart title')].filter(t=>/outlook/.test(t.textContent)).map(t=>t.textContent)"),
+                    print(dev, name, "outlook:", await pg.evaluate("(()=>{const h=[...document.querySelectorAll('#pv h3')].find(x=>/Next three/.test(x.textContent)); return h?[...h.parentElement.querySelectorAll('tbody tr')].map(t=>t.innerText.replace(/\\s+/g,' ')):null})()"),
+                          "bands:", await pg.evaluate("[...document.querySelectorAll('#pvp-career .cchart rect title')].filter(t=>/outlook/.test(t.textContent)).length"),
                           "over:", await pg.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"))
                 await pg.click("#pvBack"); await pg.wait_for_timeout(400); await pg.fill("#q", "")
             print(dev, "page errors:", errs[:3]); await ctx.close()
