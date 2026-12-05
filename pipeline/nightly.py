@@ -271,7 +271,8 @@ def inj_part(c):   # '(knee)' right after the name, else the first known word in
     import re
     if not isinstance(c, str): return ""
     mm = re.match(r"[^(]{0,60}?\(([^)]{2,30})\)", c)
-    if mm: return mm.group(1).split("/")[0].strip()
+    # body part only: skip stat lines like '(4-9 FG, 3-7 3Pt)' from game-recap notes (2026-12-05); 'ankle, elbow' -> 'ankle'
+    if mm and re.fullmatch(r"[A-Za-z][A-Za-z '/,-]*", mm.group(1)): return re.split(r"[/,]", mm.group(1))[0].strip()
     lo = c.lower(); hits = [(lo.find(w.lower()), w) for w in _INJ_WORDS if re.search(r"\b" + re.escape(w.lower()) + r"\b", lo)]
     return min(hits)[1] if hits else ""
 G_rem = (82 - played).clip(lower=0).astype(int)   # includes TBD Cup-week games
