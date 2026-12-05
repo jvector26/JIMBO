@@ -7,6 +7,11 @@ Design spec (Claude Doc): https://claude.ai/code/artifact/e5eebcf8-5649-4c33-b97
 To start a chat: say "continue JIMBO". Claude attaches jvector26/JIMBO, runs work/setup.sh, reads this file (repo CLAUDE.md says the same).
 The claude.ai project doc HANDOFF-3.md only points here; this file is the one source.
 
+## SESSION 65 (2026-12-05, scheduled refresh failed 3x; user: "Try again? What happened?" -> "Fix and rerun") -- BUG FIX, gh ba35090
+- nightly.py day_games() crashed KeyError: nan: NBA Cup semifinals 2026-12-08 sit in schedule.csv as kind=reg with home/away blank (TBD),
+  and 12-08 entered the 3-day upcoming window. Fix: skip rows with missing home/away in day_games(). Run 47547638397 + deploy OK, asof 2026-12-05.
+- Dec 8 shows 0 games in upcoming until the semifinal teams are set. Also 22601227 (12-10, PHI vs blank) is a TBD Cup consolation game.
+
 ## SESSION 64 (2026-12-02, user: Projection and Career tabs "all jumbled up"; approved plan "ship it") -- DISPLAY ONLY, SHIPPED
 Player page tabs This season | Projection | Career -> **This season | Rating** (pvTab 'season' | 'rating'; default season if gp>0).
 Header (all tabs): Overall (rank), Season rating (in season, ZP sr; sub = rank by points added), Adds to team (.cards.pvhc).
