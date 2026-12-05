@@ -451,8 +451,8 @@ def day_games(day):
     team strengths as tonight (today's expected rotations and injury report); only rest and the posted line differ."""
     OD = read_odds(day)
     out_ = []
-    for _, gg in sched[sched.date == day].iterrows():
-        mh = (netm[gg.home] - nm_mean) * pace / 100 + off[gg.home] + gap0.get(gg.home, 0) * decay[gg.home]
+    for _, gg in sched[(sched.date == day) & sched.home.notna() & sched.away.notna()].iterrows():   # skip TBD games (NBA Cup knockouts before teams are set)
+        mh =(netm[gg.home] - nm_mean) * pace / 100 + off[gg.home] + gap0.get(gg.home, 0) * decay[gg.home]
         ma = (netm[gg.away] - nm_mean) * pace / 100 + off[gg.away] + gap0.get(gg.away, 0) * decay[gg.away]
         rs_ = b2b_adj(gg.game)                  # back-to-back adjustment, home side
         sp_ = mh - ma + HCA + rs_
