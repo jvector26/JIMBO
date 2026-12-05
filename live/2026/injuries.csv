@@ -1,8 +1,8 @@
 team,abbr,name,status,date,type,detail,side,return_date,comment
-Atlanta Hawks,ATL,Luguentz Dort,Out,2026-12-05T01:32Z,out,Bruise,Left,2026-12-12,Dort (shoulder) won't return to Friday's game against the 76ers.
+Atlanta Hawks,ATL,Luguentz Dort,Day-To-Day,2026-12-05T07:00Z,day-to-day,Bruise,Left,2026-12-08,Dort (shoulder) won't return to Friday's game against the 76ers.
 Atlanta Hawks,ATL,Asa Newell,Out,2026-11-17T21:16Z,out,,Left,2027-03-17,"Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, Brad Rowland of the Locked On Podcast Network reports."
 Atlanta Hawks,ATL,CJ McCollum,Out,2026-11-17T21:08Z,out,Strain,Left,2026-12-19,"McCollum (calf) will miss at least four weeks, per Brad Rowland of the Locked On Podcast Network."
-Atlanta Hawks,ATL,Mouhamed Gueye,Out,2026-11-13T00:06Z,out,Fracture,Left,2026-12-12,"Gueye (foot) is ready to begin on-court activities and will be re-evaluated in four weeks, Brad Rowland of the Locked On Podcast Network reports."
+Atlanta Hawks,ATL,Mouhamed Gueye,Out,2026-11-13T00:06Z,out,Fracture,Left,2026-12-19,"Gueye (foot) is ready to begin on-court activities and will be re-evaluated in four weeks, Brad Rowland of the Locked On Podcast Network reports."
 Atlanta Hawks,ATL,Henri Veesaar,Out,2026-09-21T19:50Z,out,,Right,2027-07-01,"Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday."
 Brooklyn Nets,BKN,Moritz Wagner,Out,2026-11-30T23:18Z,out,Soreness,Left,2026-12-07,"Wagner (knee) has been ruled out for Wednesday's game against the Thunder, Erik Slater of ClutchPoints.com reports."
 Brooklyn Nets,BKN,Nolan Traore,Out,2026-11-23T15:22Z,out,Strain,Right,2027-01-27,"Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports."
@@ -30,7 +30,6 @@ Golden State Warriors,GS,Jimmy Butler III,Out,2026-10-16T16:11Z,out,Surgery,Righ
 Indiana Pacers,IND,Quenton Jackson,Out,2026-12-04T18:42Z,out,Fracture,,2027-02-26,"Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star."
 Indiana Pacers,IND,T.J. McConnell,Day-To-Day,2026-12-03T05:38Z,day-to-day,,,2026-12-07,"McConnell (hamstring) is out for Wednesday's game against Atlanta, Brad Rowland of the Locked On Podcast Network reports."
 Indiana Pacers,IND,Tyrese Haliburton,Out,2026-12-02T18:24Z,out,,Left,2026-12-07,Haliburton (hamstring injury management) has been ruled out for Wednesday's game against the Hawks.
-Indiana Pacers,IND,Johnny Furphy,Out,2026-12-02T15:24Z,out,Surgery,Right,2026-12-13,Indiana recalled Furphy (knee) from the G League's Noblesville Boom on Tuesday.
 Indiana Pacers,IND,Ben Sheppard,Out,2026-10-28T21:41Z,out,,Left,2027-01-02,"Head coach Rick Carlise confirmed Sheppard will miss ""months"" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports."
 LA Clippers,LAC,Yanic Konan Niederhauser,Out,2026-12-04T20:51Z,out,Soreness,Right,2026-12-10,"Niederhauser (toe, illness) won't travel with the Clippers for Sunday's game in Minnesota, per Ohm Youngmisuk of ESPN.com."
 LA Clippers,LAC,Darius Garland,Day-To-Day,2026-12-03T15:05Z,day-to-day,Soreness,Right,2026-12-06,"Garland did not return to Wednesday's 124-122 loss to Minnesota due to right groin soreness, finishing with eight points, three rebounds and eight assists in 20 minutes."
@@ -56,7 +55,8 @@ Minnesota Timberwolves,MIN,Anthony Edwards,Out,2026-10-29T18:33Z,out,Surgery,Rig
 New Orleans Pelicans,NO,Herbert Jones,Day-To-Day,2026-12-03T05:52Z,day-to-day,Tendinitis,Right,2026-12-07,Jones (knee) is out for Wednesday's game against the Lakers.
 New Orleans Pelicans,NO,Bennedict Mathurin,Day-To-Day,2026-12-03T05:51Z,day-to-day,,,2026-12-07,Mathurin (foot) is out for Wednesday's game against the Lakers.
 New Orleans Pelicans,NO,Jalen Green,Day-To-Day,2026-12-03T05:51Z,day-to-day,,,2026-12-07,"Phoenix traded Green (illness) to New Orleans on Wednesday in exchange for Dejounte Murray, a second-round pick and a second-round pick swap, Shams Charania of ESPN reports."
-New Orleans Pelicans,NO,Julian Reese,Day-To-Day,2026-11-25T16:11Z,day-to-day,,Right,2026-12-04,"The Pelicans transferred Reese from the G League's Laketown Squadron, and he will be available for New Orleans' game against the Warriors on Monday."
+New Orleans Pelicans,NO,Julian Reese,Day-To-Day,2026-11-25T16:11Z,day-to-day,,Right,2026-12-06,"The Pelicans transferred Reese from the G League's Laketown Squadron, and he will be available for New Orleans' game against the Warriors on Monday."
+New York Knicks,NY,Jaden Akins,Day-To-Day,2026-12-05T16:09Z,day-to-day,,Right,2026-12-06,
 New York Knicks,NY,Andre Drummond,Out,2026-12-04T15:10Z,out,Not Specified,,2026-12-06,Drummond (concussion) was assigned to the G League's Westchester Knicks and recalled Thursday.
 New York Knicks,NY,Karl-Anthony Towns,Day-To-Day,2026-12-03T05:52Z,day-to-day,Soreness,Right,2026-12-06,"Towns (Achilles) won't play in Wednesday's game against the Bucks, Fred Katz reports."
 New York Knicks,NY,Jordan Clarkson,Day-To-Day,2026-12-03T05:42Z,day-to-day,,Right,2026-12-06,Clarkson (foot) has been ruled out for Wednesday's game against Milwaukee.
@@ -66,12 +66,12 @@ Oklahoma City Thunder,OKC,Jalen Williams,Out,2026-11-23T18:43Z,out,Fracture,Left
 Oklahoma City Thunder,OKC,Thomas Sorber,Out,2026-11-18T00:01Z,out,,,2027-01-31,"Sorber underwent an arthroscopic knee procedure Tuesday to address inflammation at the patellofemoral joint in his right knee, and he's expected to return to on-court activities in 6-8 weeks, Steve McGehee of News 9 Oklahoma City reports."
 Oklahoma City Thunder,OKC,Cason Wallace,Out,2026-10-31T01:16Z,out,Surgery,Left,2027-03-02,"Wallace underwent surgery Friday to repair a torn labrum in his left shoulder and will be re-evaluated before the end of the regular season, Clemente Almanza of USA Today reports."
 Oklahoma City Thunder,OKC,Chet Holmgren,Out,2026-10-31T01:02Z,out,,Right,2027-01-02,"Holmgren underwent a biological treatment Friday to address a small patellar tendon tear and will miss at least 8-10 weeks, Nick Crain of Slam reports."
+Orlando Magic,ORL,Izaiyah Nelson,Out,2026-12-05T17:16Z,out,Surgery,Left,2026-12-14,Nelson (ankle) has been ruled out for Sunday's game against Cleveland.
+Orlando Magic,ORL,Noah Penda,Out,2026-12-05T17:15Z,out,Strain,Right,2026-12-14,Penda (hamstring) has been ruled out for Sunday's game at Cleveland.
+Orlando Magic,ORL,Jonathan Isaac,Out,2026-12-05T17:14Z,out,Not Specified,Left,2026-12-14,Isaac (knee) has been ruled out for Sunday's game against the Cavaliers.
 Orlando Magic,ORL,Paolo Banchero,Out,2026-12-04T17:10Z,out,Sprain,Right,2026-12-14,"Banchero (ankle) is ""progressing well"" in his recovery and has done some on-court work, though head coach Sean Sweeney said Friday that he's still without a timetable to return, Jason Beede of the Orlando Sentinel reports."
-Orlando Magic,ORL,Izaiyah Nelson,Out,2026-11-29T18:13Z,out,Surgery,Left,2026-12-06,Nelson (ankle) remains on the inactive list for Sunday's game against the Pistons.
-Orlando Magic,ORL,Jonathan Isaac,Out,2026-11-29T18:01Z,out,Not Specified,Left,2026-12-06,Isaac (knee) has been ruled out for Sunday's game against the Pistons.
-Orlando Magic,ORL,Noah Penda,Out,2026-11-29T18:00Z,out,Strain,Right,2026-12-06,Penda (hamstring) has been ruled out for Sunday's game against the Pistons.
-Philadelphia 76ers,PHI,Dean Wade,Out,2026-12-03T22:07Z,out,,Left,2026-12-08,Wade (hamstring) has been ruled out for Friday's game against Atlanta.
-Philadelphia 76ers,PHI,Jaylen Brown,Out,2026-12-03T22:04Z,out,,Left,2026-12-08,Brown (hamstring) is out for Friday's game against Atlanta.
+Philadelphia 76ers,PHI,Dean Wade,Out,2026-12-03T22:07Z,out,,Left,2026-12-12,Wade (hamstring) has been ruled out for Friday's game against Atlanta.
+Philadelphia 76ers,PHI,Jaylen Brown,Out,2026-12-03T22:04Z,out,,Left,2026-12-12,Brown (hamstring) is out for Friday's game against Atlanta.
 Philadelphia 76ers,PHI,Ariel Hukporti,Out,2026-10-06T19:17Z,out,Surgery,Right,2027-10-01,"Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN."
 Phoenix Suns,PHX,Dejounte Murray,Out,2026-12-03T05:32Z,out,,,2026-12-06,"The Pelicans traded Murray (ankle), a second-round pick and a second-round pick swap to Phoenix in exchange for Jalen Green (illness), Shams Charania of ESPN reports."
 Phoenix Suns,PHX,Mark Williams,Out,2026-09-11T16:03Z,out,Surgery,Left,2027-02-03,"Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports."
@@ -83,7 +83,7 @@ Portland Trail Blazers,POR,Vit Krejci,Out,2026-11-11T19:56Z,out,,Left,2027-01-12
 Portland Trail Blazers,POR,Shaedon Sharpe,Out,2026-08-24T20:23Z,out,Surgery,Right,2027-03-02,"Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN."
 Sacramento Kings,SAC,Zach LaVine,Out,2026-12-02T22:46Z,out,Soreness,Right,2026-12-16,"LaVine (knee) remains sidelined for at least two more weeks after an MRI revealed patellofemoral pain, James Ham of ESPN 1320 Sacramento reports."
 Sacramento Kings,SAC,Ben Simmons,Out,2026-10-21T04:22Z,out,Surgery,Right,2027-10-01,"Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports."
-San Antonio Spurs,SA,Tobias Harris,Out,2026-12-04T15:06Z,out,Strain,Left,2026-12-13,Harris was assigned to the G League's Austin Spurs and recalled Thursday.
+San Antonio Spurs,SA,Tobias Harris,Out,2026-12-04T15:06Z,out,Strain,Left,2026-12-08,Harris was assigned to the G League's Austin Spurs and recalled Thursday.
 San Antonio Spurs,SA,Jayden Quaintance,Out,2026-12-03T23:20Z,out,Surgery,Right,2026-12-13,Quaintance (knee) has been ruled out for Friday's game against the Mavericks.
 Toronto Raptors,TOR,Kawhi Leonard,Out,2026-12-04T20:43Z,out,Inflammation,Left,2026-12-13,"Leonard (knee) is expected to return in the coming weeks, per Shams Charania of ESPN."
 Toronto Raptors,TOR,Collin Murray-Boyles,Day-To-Day,2026-12-03T05:55Z,day-to-day,,,2026-12-07,"Murray-Boyles (shin) is out for Wednesday against the Spurs, Josh Lewenberg of TSN.ca reports."
