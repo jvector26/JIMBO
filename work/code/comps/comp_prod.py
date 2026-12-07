@@ -4,8 +4,8 @@ the profile used in comp_test.py, pool = seasons <= 2024 (next season known). Wr
   cp   comp 'type' term, rating units (post-slope): shrunk kernel mean of comps' residuals vs a per-age-group
        a + b*window fit (the part of what comps did next that age + regression to the mean don't explain);
        added on top of the age curve in project.py
-  top  5 closest distinct OTHER players [name, season, age next season, window rating then, measured next season, weight share]
-  all  all 50 comp seasons in profile-distance order [name, season, age next, window then, measured next, weight share, own season 0/1]
+  top  5 closest distinct OTHER players [name, season, age next season, window rating then, measured next season, weight share, closeness]
+  all  all 50 comp seasons in profile-distance order [name, season, age next, window then, measured next, weight share, own season 0/1, closeness 0-100]
        (weight share = kernel weight / sum: similarity x next-season minutes; 2026-12-07)
   fut  [[k, change vs year 1, share of comps still playing 250+ min, n comps with data]] for k = 2, 3, 4
        (2027-28 .. 2029-30): kernel-weighted mean of comps' measured change from their year 1 to year k, among those
@@ -46,9 +46,16 @@ for i, (z, a, pid) in enumerate(zip(Zt, T.age_next.to_numpy(), T.player.to_numpy
         if len(top) == 5: break
     wsh = kw / kw.sum()   # each comp season's share of the weighted average (2026-12-07, display)
     allc = [[str(pn[jj]), int(ps_[jj]), round(float(pa[jj]), 1), round(float(pwin[jj]), 2), round(float(pact[jj]), 2),
-             round(float(wsh[q]), 4), int(pp[jj] == pid)] for q, jj in enumerate(j)]   # all 50, profile-distance order; last = his own season
+             round(float(wsh[q]), 4), int(pp[jj] == pid), float(dj[q])] for q, jj in enumerate(j)]   # all 50, profile-distance order; [6] own season; [7] d2 -> closeness below
     for t_ in top: t_.append(next(c[5] for c in allc if c[0] == t_[0] and c[1] == t_[1]))
     out[str(int(pid))] = {"cp": round(cp, 3), "top": top, "all": allc, "fut": []}
+# closeness score (2026-12-07, display): 100 x 2^(-d / M), d = profile distance (sqrt d2), M = median d over every player's 50 comps -> 100 identical profile,
+# 50 = a typical comp distance league-wide, comparable across players (unlike the kernel, which uses each player's own median)
+MD = float(np.median([np.sqrt(c[7]) for v in out.values() for c in v["all"]]))
+for v in out.values():
+    for c in v["all"]: c[7] = int(round(100 * 2 ** (-np.sqrt(c[7]) / MD)))
+    for t_ in v["top"]: t_.append(next(c[7] for c in v["all"] if c[0] == t_[0] and c[1] == t_[1]))
+print("closeness M (median distance) %.2f" % MD)
 # 3-season outlook with outcome ranges (comp_fut.py, 2026-12-02; calibration in comp_fut_check.py): fut = [k, center, alive_raw, n,
 # q10, q25, q50, q75, q90 (change vs year 1, among comps still playing), p_out (chance <250 min that season, recalibrated)]
 import sys; sys.path.insert(0, "/home/claude/code/comps"); from comp_fut import load, outlook

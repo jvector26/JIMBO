@@ -148,11 +148,11 @@ meta["aging_bins"] = {str(k): round(float(v), 3) for k, v in aging.items()}
 # player comps (2026-12-01): top 5 other-player comps + 3-season outlook, keyed like players[].k
 _CJ = json.load(open(f"{D}/comps_2026.json")) if os.path.exists(f"{D}/comps_2026.json") else {}
 CMP = {f"p{k}": {"top": v["top"], "fut": v["fut"]} for k, v in _CJ.items() if f"p{k}" in {p["k"] for p in players}}
-# all 50 comps, compact (2026-12-07): names in CMPN; rows [name idx, season, age next, before (1 dp), that season (1 dp), weight per mille, own 0/1]
+# all 50 comps, compact (2026-12-07): names in CMPN; rows [name idx, season, age next, before (1 dp), that season (1 dp), weight per mille, own 0/1, closeness 0-100]
 CMPN = sorted({c[0] for k, v in _CJ.items() if f"p{k}" in CMP for c in v.get("all", [])}); _ni = {n: i for i, n in enumerate(CMPN)}
 for k, v in _CJ.items():
     if f"p{k}" in CMP and v.get("all"):
-        CMP[f"p{k}"]["all"] = [[_ni[c[0]], c[1], int(c[2]), round(c[3], 1), round(c[4], 1), round(c[5] * 1000), c[6]] for c in v["all"]]
+        CMP[f"p{k}"]["all"] = [[_ni[c[0]], c[1], int(c[2]), round(c[3], 1), round(c[4], 1), round(c[5] * 1000), c[6], c[7]] for c in v["all"]]
 data = {"meta": meta, "players": players, "teams": teams, "bt": BT, "sched": sched.ravel().tolist(), "hist": HIST, "rook": ROOK, "cmp": CMP, "cmpn": CMPN}
 js = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
 html = open("code/dash_v2.html").read().replace("__DATA__", js)

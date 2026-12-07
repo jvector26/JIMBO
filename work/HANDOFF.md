@@ -49,7 +49,13 @@ comp_prod.py writes top[...,weight] + all [name, s, age, before, then, weight, o
 build_dashboard.py packs cmp[k].all compact (name idx into top-level cmpn, weight per mille, 1 dp); payload 2.36 -> 2.93 MB (gzip 1.42 -> 1.59).
 Payload = live dash.json + new cmp/cmpn only (chain rerun pinned DEPTH_DATE=20261020 differed only in meta.py_sim jitter, so spliced).
 Tests: comps_view_test (now clicks the drill-down; AD added), player_page, skill_drill, test_dashboard.js, ui_edit_test_db clean.
-iPhone SE: comps table scrolls sideways ~40 px (same as before). season_breakdown_test is STALE (fails on the live site too: looks for
++ Closeness column (same session): 100 x 2^(-d / M), d = profile distance, M = median distance over every player's 50 comps (2.88)
+-> 100 identical, 50 typical comp, comparable across players (role players' best comps ~55-65; Wemby's 14-30, unique). Display only (the
+kernel weight still uses each player's own median d2). comp_prod all[7] / top[6]; payload row [.., own, closeness]. Phones: Change column
+hidden too (hide-s) and short names capped at 6.2em with ellipsis so the table fits an iPhone 13 (SE still scrolls sideways a little).
+Rank-number variant tried and dropped (user wanted a score, not a rank). Also fixed: the first push's work/dashboard.html carried the old
+template around the new payload; now rebuilt from the current template (site was always fine; it builds from code/dash_v2.html).
+iPhone SE: comps table scrolls sideways ~50 px (was ~40). season_breakdown_test is STALE (fails on the live site too: looks for
 the old 'season' tab removed in session 64) -- fix or retire. Artifact not republished.
 
 ## SESSION 62 (2026-12-01, user: comps question -> "start investigating" -> "executive call to ship this anyway" + comps in player view + 3-season outlook in Career) -- MODEL CHANGE SHIPPED (user call, fails the bar)
