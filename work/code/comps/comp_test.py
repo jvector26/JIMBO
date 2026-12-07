@@ -22,7 +22,7 @@ PROF = ["win", "win_box_o", "win_box_d", "lw"] + G + ["height_in", "usg_pct", "f
 FW = dict(win=3.0, win_box_o=1.5, win_box_d=1.5, lw=1.0, height_in=1.0, usg_pct=1.0, fg3a_rate=0.7, mpg=1.0, trend=1.0,
           nseasons=1.0, min_win=0.7, **{g: 0.5 for g in G})
 K = int(sys.argv[1]) if len(sys.argv) > 1 else 50
-SHR = 50.0   # M4: shrink comp residual mean by n_eff/(n_eff+SHR)
+SHR = float(sys.argv[2]) if len(sys.argv) > 2 else 50.0   # M4: shrink comp residual mean by n_eff/(n_eff+SHR)
 out = []
 for N in range(2003, 2026):
     P = A[A.season <= N - 1]; T = ALL[ALL.season == N].copy()
@@ -56,7 +56,7 @@ for N in range(2003, 2026):
     T["m0"] = T.win
     out.append(T)
 R = pd.concat(out)
-R.to_parquet(f"{D}/comps_results_K{K}.parquet")
+R.to_parquet(f"{D}/comps_results_K{K}.parquet" if SHR == 50 else f"{D}/comps_results_K{K}_S{int(SHR)}.parquet")
 R = R[R.act.notna() & (R.min_next >= 500)]
 M = ["m0", "m1", "m2", "m3", "m4", "m5"]
 NM = dict(m0="no aging", m1="current age bins", m2="bins+mean reversion (past refit)", m3="comps alone", m4="bins+MR + comps", m5="ridge on profile")

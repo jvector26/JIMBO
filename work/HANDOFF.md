@@ -37,6 +37,13 @@ footnote "Build 12-01". Tests: work/code/tests/season_collapse_test.py SITE_DIR 
 skill_drill_test.py now uses .sk:visible / .skd[data-skd] (the season pane's hidden .sk came first). Both clean. season_breakdown_test.py is
 obsolete (looks for the old .sbx table).
 
+## SESSION 65 (2026-12-07, user: how is AD's comp term +0.17 built; why 50 comps) -- RESEARCH ONLY, model unchanged
+AD trace: cp = shrunk weighted mean of 50 comps' residuals; weight = exp(-d2/median d2) x comp's NEXT-season minutes; simple mean +0.045,
+similarity-only +0.122, minutes-only +0.247, both +0.366, x n_eff/(n_eff+50) = 0.466 -> +0.171 (reproduced exactly). Flag (not acted on):
+next-season-minutes weighting is outcome-side (corr with residual .48 in AD's comps) -> favours comps who stayed healthy.
+K x SHR grid (RESEARCH_LOG "COMPS: K x SHRINK GRID"): nothing beats shipped 50/50 (best K50/S10 8.567 vs 8.581, t -0.9/-1.0). Kept.
+Pending user request: "weight" column in the Closest comps table (each shown comp's share of the 50 weights; Duncan '08 for AD = 4.1%).
+
 ## SESSION 62 (2026-12-01, user: comps question -> "start investigating" -> "executive call to ship this anyway" + comps in player view + 3-season outlook in Career) -- MODEL CHANGE SHIPPED (user call, fails the bar)
 PLAYER COMPS added to the 2026-27 projection on top of the age curve. Test (RESEARCH_LOG "PLAYER COMPS"): preseason backtest 8.614 -> 8.581,
 both halves, 7/11 seasons, t -1.5/-1.7 (< 2.5 bar); user shipped it anyway as a judgment call. Mean reversion / comps-alone / ridge variants all WORSE.

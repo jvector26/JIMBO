@@ -2169,6 +2169,17 @@ bins + comps type term (m4 - m2) 8.581 (halves -0.039/-0.025, 7/11 seasons, seas
 Comp spread predicts |error| (t 4.0 net of minutes/age/history) but weakly (RMS 1.29 tightest fifth vs 1.42 widest).
 Pattern: high-usage creators beat the age curve, role / 3-and-D wings fall short. Shipped full weight (see HANDOFF session 62).
 
+## COMPS: K x SHRINK GRID  [2026-12-07, session 65] -> NO CHANGE (nothing beats shipped K 50 / SHR 50)
+User: "why 50 comps? did we test 10?" K 20/100/200 had only been checked at player level; K 10 and SHR never tested.
+Code: code/comps/comp_test.py K SHR (SHR arg added) -> code/comps/comp_grid_apply.py file tag -> code/comps/age_eval_dump.py tag.
+Player level (next-season RMSE; shipped 1.3239): K10/S50 1.3361, K10/S10 1.3262, K20/S10 1.3210, K50/S25 1.3185 (best), K100 1.3228, K200 1.3266.
+Team level (preseason wins RMSE; none 8.614, shipped K50/S50 8.581 reproduced). t = season-paired | team-paired, vs shipped:
+  K10: S10 8.587 (+0.3|+0.2), S25 8.592, S50 8.599 (+1.1|+1.3)   K20: S10 8.571 (-0.4|-0.4), S25 8.579, S50 8.589 (+0.5|+0.6)
+  K50: S10 8.567 (-0.9|-1.0, 6/11 seasons), S25 8.573 (-1.0|-1.1), S100 8.591 (+1.3|+1.4)   K100/S50 8.580, K200/S50 8.577.
+  Vs no comps every combo t -0.8..-1.8 (none passes 2.5). Blend LOSO 8.115-8.125 for all (shipped 8.122).
+Read: K barely matters (kernel weights already fade far comps); smaller K slightly worse. Lighter shrink edges lower RMSE but within noise
+(best |t| 1.0 vs shipped, 12 combos tried). Kept as shipped.
+
 ## COMP OUTLOOK RANGES (calibration)  [2026-12-02, session 62b] -> DISPLAY ONLY
 code/comps/comp_fut.py + comp_fut_check.py. Survivor change percentiles from 50 comps are well calibrated at 2-4 seasons ahead (PIT at
 q10..q90 within .02 of ideal; 10-90 coverage 77-80% across ages; holds with a preseason year-1 estimate). Comps' share falling under 250 min
