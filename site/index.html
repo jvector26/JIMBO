@@ -123,6 +123,7 @@ body.pvopen .tabs, body.pvopen .panel{display:none}
 .cleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .ctab td,.ctab th{font-size:14px}
 .ctab tr.low td{color:var(--muted)}
+.ctab tr.own td{background:var(--soft);color:var(--muted)}
 .ctab tr.proj td{font-weight:700;background:var(--soft)}
 .ctab .sh{display:none}
 @media (max-width:640px){ .ctab .lg{display:none} .ctab .sh{display:inline} .ctab td,.ctab th{padding-left:4px;padding-right:4px} }
@@ -1863,12 +1864,12 @@ tabs.forEach((tb,i)=>{ tb.addEventListener('click',()=>selectTab(tb));
 
 // ---------- player view
 const NF=M.feats.length, EFFS=new Set(M.eff);
-let pvKey=null, pvScroll=0, pvPushed=false, pvMode='all';
+let pvKey=null, pvScroll=0, pvPushed=false, pvMode='all'; let pvCmpAll=false;
 let pvTab=null; const pvSea={split:'all',per:'g',open:null,all:false}, SEAS={st:'idle'};   // "This season" tab state
 function openPlayer(k){
   if(!byKey.has(k)) return;
   if(!pvKey){ pvScroll=window.scrollY; try{ history.pushState({pv:k},''); pvPushed=true; }catch(e){ pvPushed=false; } }
-  if(pvKey!==k){ pvSkOpen.clear(); pvFold.clear(); pvMode='all'; pvSeaSkOpen.clear(); pvTab=null; pvSea.split='all'; pvSea.open=null; pvSea.all=false; } pvKey=k; document.body.classList.add('pvopen'); $('pv').hidden=false; renderPV();
+  if(pvKey!==k){ pvCmpAll=false; pvSkOpen.clear(); pvFold.clear(); pvMode='all'; pvSeaSkOpen.clear(); pvTab=null; pvSea.split='all'; pvSea.open=null; pvSea.all=false; } pvKey=k; document.body.classList.add('pvopen'); $('pv').hidden=false; renderPV();
   const top=$('pv').getBoundingClientRect().top+window.scrollY-10; window.scrollTo(0,Math.max(0,top)); $('pvBack')&&$('pvBack').focus({preventScroll:true});
 }
 function closePlayer(){ pvKey=null; pvPushed=false; document.body.classList.remove('pvopen'); $('pv').hidden=true; $('pv').innerHTML=''; window.scrollTo(0,pvScroll); }
@@ -1890,10 +1891,14 @@ function outlookHTML(fut,base){ const F=fut.filter(Boolean); const pc=v=>Math.ro
   return `<div class="cmpblk"><h4>Next three seasons</h4><p class="note">How his 50 closest comps changed from their first season to their second, third and fourth, added to today's rating. In the Rating by season chart (Total or Offense vs defense), the light band holds 8 in 10 outcomes (Bad to Great) and the dark band the middle half; the hollow dot is the typical season. <b>Out</b> = chance he plays under 250 minutes that season. Checked on 2008-21 players: 80% of actual seasons landed in the light band and half above the typical value; the out-of-rotation odds were adjusted up because comps alone under-counted them by about 5 points. A rough outlook, not part of the model.</p>
   <div class="tbl"><table class="ctab"><thead><tr><th class="l">Season</th><th><span class="lg">Bad (1 in 10)</span><span class="sh">10%</span></th><th class="hide-s">Below</th><th>Typical</th><th class="hide-s">Above</th><th><span class="lg">Great (1 in 10)</span><span class="sh">90%</span></th><th>Out</th></tr></thead><tbody>${rows}</tbody></table></div></div>`; }
 function compsHTML(k,p){ const c=D.cmp&&D.cmp[k]; if(!c||p.fx!=null) return '';
-  const cpv=M.slope*(p.cp||0);
-  const rows=c.top.map(([n,s,a,w,x])=>`<tr><td class="l"><span class="lg">${esc(n)}</span><span class="sh">${esc(n.includes(' ')?n[0]+'. '+n.split(' ').slice(1).join(' '):n)}</span></td><td class="l"><span class="lg">${seasonLbl(s+1)}</span><span class="sh">'${String((s+2)%100).padStart(2,'0')}</span></td><td class="num">${Math.floor(a)}</td><td class="num ${cls(w)}">${fmt(w,1)}</td><td class="num ${cls(x)}">${fmt(x,1)}</td><td class="num ${cls(x-w)}">${fmt(x-w,1)}</td></tr>`).join('');
-  return `<div class="cmpblk"><h4>Closest comps</h4><p class="note">The past players most like him at the same age (within a year): rating level, skill mix, size, usage, minutes and recent trend. <b>Before</b> = their 3-season rating going into that season, <b>That season</b> (Then) = what they actually did. Most players slip from Before to That season (luck evens out); the model already expects that. The comps part of his projection is only the extra beyond age and that pull toward average, across his 50 closest comps: <b class="${cls(cpv)}">${fmt(cpv,2)}</b>.</p>
-  <div class="tbl"><table class="ctab"><thead><tr><th class="l">Player</th><th class="l"><span class="lg">Season</span><span class="sh">Yr</span></th><th>Age</th><th><span class="lg">Before</span><span class="sh">Bef.</span></th><th><span class="lg">That season</span><span class="sh">Then</span></th><th><span class="lg">Change</span><span class="sh">Chg</span></th></tr></thead><tbody>${rows}</tbody></table></div></div>`; }
+  const cpv=M.slope*(p.cp||0), N=D.cmpn||[], all=(c.all||[]).map(([ni,s,a,w,x,pm,own])=>[N[ni],s,a,w,x,pm/1000,own]);
+  const many=all.length>c.top.length, open=pvCmpAll&&many, rws=open?all:c.top, pc=v=>v==null?'':(v*100).toFixed(1)+'%';
+  const shown=c.top.reduce((a,t)=>a+(t[5]||0),0);
+  const rows=rws.map(([n,s,a,w,x,wt,own])=>`<tr${own?' class="own"':''}><td class="l"><span class="lg">${esc(n)}${own?' <small>(himself)</small>':''}</span><span class="sh">${esc(n.includes(' ')?n[0]+'. '+n.split(' ').slice(1).join(' '):n)}${own?'*':''}</span></td><td class="l"><span class="lg">${seasonLbl(s+1)}</span><span class="sh">'${String((s+2)%100).padStart(2,'0')}</span></td><td class="num hide-s">${Math.floor(a)}</td><td class="num ${cls(w)}">${fmt(w,1)}</td><td class="num ${cls(x)}">${fmt(x,1)}</td><td class="num ${cls(x-w)}">${fmt(x-w,1)}</td><td class="num">${pc(wt)}</td></tr>`).join('');
+  const wnote=all.length?` <b>Weight</b> = that season's share of the comps average: closer comps count more, and so do comps who played more minutes that season. ${open?`All ${all.length}, closest first${all.some(r=>r[6])?'; shaded rows (*) are his own earlier seasons, which count too':''}.`:`These ${c.top.length} carry ${pc(shown)} of the weight; the rest of his ${all.length} comps carry the other ${pc(1-shown)}.`}`:'';
+  return `<div class="cmpblk" id="pvCmp"><h4>Closest comps</h4><p class="note">The past players most like him at the same age (within a year): rating level, skill mix, size, usage, minutes and recent trend. <b>Before</b> = their 3-season rating going into that season, <b>That season</b> (Then) = what they actually did. Most players slip from Before to That season (luck evens out); the model already expects that. The comps part of his projection is only the extra beyond age and that pull toward average, across his ${all.length||50} closest comps: <b class="${cls(cpv)}">${fmt(cpv,2)}</b>.${wnote}</p>
+  <div class="tbl"><table class="ctab"><thead><tr><th class="l">Player</th><th class="l"><span class="lg">Season</span><span class="sh">Yr</span></th><th class="hide-s">Age</th><th><span class="lg">Before</span><span class="sh">Bef.</span></th><th><span class="lg">That season</span><span class="sh">Then</span></th><th><span class="lg">Change</span><span class="sh">Chg</span></th><th><span class="lg">Weight</span><span class="sh">Wt</span></th></tr></thead><tbody>${rows}</tbody></table></div>
+  ${many?`<div class="glmore"><button class="linkbtn" data-cmpall="1" aria-expanded="${open}" style="min-height:36px">${open?`Show top ${c.top.length}`:`All ${all.length} comps`}</button></div>`:''}</div>`; }
 function chartSVG(rows, proj, mode, fut){
   const OFFC=M.components.filter(c=>M.feats.some(f=>M.comp_of[f]===c&&f[0]==='o')), DEFC=M.components.filter(c=>!OFFC.includes(c));
   const segsOf=(parts,isProj)=>{
@@ -2280,6 +2285,8 @@ $('pv').addEventListener('click',e=>{
     if(pvTab==='rating'){ const cc=$('pv').querySelector('.cchart'); if(cc) cc.scrollLeft=cc.scrollWidth; } return; }
   const pm=e.target.closest('[data-pvmode]');
   if(pm){ pvMode=pm.dataset.pvmode; renderPV(); const ch=$('pvChart'); if(ch) ch.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  const ca=e.target.closest('[data-cmpall]');
+  if(ca){ pvCmpAll=!pvCmpAll; const blk=$('pvCmp'); if(blk){ blk.outerHTML=compsHTML(pvKey,byKey.get(pvKey)); const nb=$('pvCmp').querySelector('[data-cmpall]'); if(nb) nb.focus({preventScroll:true}); if(!pvCmpAll) $('pvCmp').scrollIntoView({block:'nearest'}); } return; }
   const sb=e.target.closest('[data-sea]');
   if(sb){ const a=sb.dataset.sea, v=sb.dataset.v;
     if(a==='open') pvSea.open=pvSea.open===v?null:v; else if(a==='all') pvSea.all=!pvSea.all; else pvSea[a]=v;
@@ -2403,7 +2410,7 @@ if(window.claude&&window.claude.use){
   const hdr=t=>({Authorization:`Bearer ${t}`, Accept:'application/vnd.github+json'});
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
   let D, SZ, hist=null, remote=null;
-  try{ say('Loading the model…'); [D,SZ]=await Promise.all([getJSON('data/dash.json?v=7ca3e2fe62',{}), getJSON('data/latest.json')]); }
+  try{ say('Loading the model…'); [D,SZ]=await Promise.all([getJSON('data/dash.json?v=533aec8b8f',{}), getJSON('data/latest.json')]); }
   catch(e){ say('Could not load data. Check your connection and reopen.'); return; }
   try{ hist=await getJSON('data/history.json'); }catch(e){}
   let vg=null; try{ vg=await getJSON('data/vegas.json'); }catch(e){}

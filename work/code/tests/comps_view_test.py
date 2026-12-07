@@ -10,7 +10,7 @@ async def main(url, out):
             ctx = await b.new_context(**ca); pg = await ctx.new_page(); errs = []
             pg.on("pageerror", lambda e: errs.append(str(e)))
             await pg.goto(url); await pg.wait_for_timeout(5000)
-            for name in ["Luka Doncic", "Tari Eason", "Victor Wembanyama", "LeBron James", "Cooper Flagg"]:
+            for name in ["Anthony Davis", "Luka Doncic", "Tari Eason", "Victor Wembanyama", "LeBron James", "Cooper Flagg"]:
                 k = await pg.evaluate(f"fetch('data/dash.json').then(r=>r.json()).then(d=>(d.players.find(x=>x.n==={name!r})||{{}}).k)")
                 if not k: print(dev, name, "not found"); continue
                 await pg.evaluate("document.getElementById('t-pl').click()"); await pg.wait_for_timeout(400)
@@ -25,6 +25,17 @@ async def main(url, out):
                 h3 = pg.locator("#pv h4", has_text="Closest comps")
                 if await h3.count():
                     sec = h3.locator("xpath=.."); await sec.scroll_into_view_if_needed(); await sec.screenshot(path=f"{out}/{dev}_{name.split()[-1]}_comps.png")
+                mb = pg.locator("#pvCmp [data-cmpall]")
+                if await mb.count():   # drill-down (2026-12-07): all comps, then back to top 5
+                    await mb.click(); await pg.wait_for_timeout(300)
+                    ex = await pg.evaluate("""()=>{ const b=document.getElementById('pvCmp'); const tr=[...b.querySelectorAll('tbody tr')];
+                      const w=tr.map(t=>parseFloat(t.lastElementChild.textContent)||0);
+                      return {n:tr.length, own:b.querySelectorAll('tr.own').length, wsum:Math.round(w.reduce((a,x)=>a+x,0)), btn:b.querySelector('[data-cmpall]').textContent,
+                              over:document.documentElement.scrollWidth>window.innerWidth+1}; }""")
+                    print(dev, name, "expanded:", ex)
+                    await pg.locator("#pvCmp").screenshot(path=f"{out}/{dev}_{name.split()[-1]}_comps_all.png")
+                    await pg.locator("#pvCmp [data-cmpall]").click(); await pg.wait_for_timeout(300)
+                    print(dev, name, "collapsed rows:", await pg.evaluate("document.querySelectorAll('#pvCmp tbody tr').length"))
                 if await pg.locator('[data-pvtab="rating"]').count(): await pg.locator('[data-pvtab="rating"]').click(); await pg.wait_for_timeout(400)
                 cc = pg.locator("#pvp-rating .cchart, #pv > .pvsec .cchart").first
                 if await cc.count():

@@ -42,7 +42,15 @@ AD trace: cp = shrunk weighted mean of 50 comps' residuals; weight = exp(-d2/med
 similarity-only +0.122, minutes-only +0.247, both +0.366, x n_eff/(n_eff+50) = 0.466 -> +0.171 (reproduced exactly). Flag (not acted on):
 next-season-minutes weighting is outcome-side (corr with residual .48 in AD's comps) -> favours comps who stayed healthy.
 K x SHR grid (RESEARCH_LOG "COMPS: K x SHRINK GRID"): nothing beats shipped 50/50 (best K50/S10 8.567 vs 8.581, t -0.9/-1.0). Kept.
-Pending user request: "weight" column in the Closest comps table (each shown comp's share of the 50 weights; Duncan '08 for AD = 4.1%).
+SHIPPED same session (display only, model unchanged): Closest comps table gets a Weight column (season's share of the kernel weights =
+similarity x next-season minutes) + note "These 5 carry X% of the weight" + "All 50 comps" drill-down (profile-distance order, his own
+earlier seasons shaded with *, "Show top 5" back; pvCmpAll resets per player; redraws #pvCmp only). Age column hidden on phones (hide-s) to fit.
+comp_prod.py writes top[...,weight] + all [name, s, age, before, then, weight, own] (cp/top/fut verified identical, 377 players);
+build_dashboard.py packs cmp[k].all compact (name idx into top-level cmpn, weight per mille, 1 dp); payload 2.36 -> 2.93 MB (gzip 1.42 -> 1.59).
+Payload = live dash.json + new cmp/cmpn only (chain rerun pinned DEPTH_DATE=20261020 differed only in meta.py_sim jitter, so spliced).
+Tests: comps_view_test (now clicks the drill-down; AD added), player_page, skill_drill, test_dashboard.js, ui_edit_test_db clean.
+iPhone SE: comps table scrolls sideways ~40 px (same as before). season_breakdown_test is STALE (fails on the live site too: looks for
+the old 'season' tab removed in session 64) -- fix or retire. Artifact not republished.
 
 ## SESSION 62 (2026-12-01, user: comps question -> "start investigating" -> "executive call to ship this anyway" + comps in player view + 3-season outlook in Career) -- MODEL CHANGE SHIPPED (user call, fails the bar)
 PLAYER COMPS added to the 2026-27 projection on top of the age curve. Test (RESEARCH_LOG "PLAYER COMPS"): preseason backtest 8.614 -> 8.581,
