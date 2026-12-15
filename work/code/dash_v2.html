@@ -529,6 +529,8 @@ body.pvopen #gv{display:none}
 .seg button{border:0;background:var(--surface);padding:6px 10px;min-height:36px;font-size:13px;font-weight:600}
 .seg button+button{border-left:1.5px solid var(--black)}
 .seg button[aria-pressed="true"]{background:var(--black);color:#fff}
+.rkf{font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border:1.5px solid var(--black);border-radius:4px;background:var(--surface);color:var(--ink);cursor:pointer}
+.rkf[aria-pressed="true"]{background:var(--black);color:#fff}
 .sea-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
 .sea-ctl .seg:last-child{margin-left:auto}
 .stiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:640px}
@@ -672,6 +674,7 @@ body.pvopen #gv{display:none}
           <option value="">All positions</option><option value="G">Guards</option><option value="W">Wings</option><option value="B">Bigs</option>
           <option value="PG">PG</option><option value="SG">SG</option><option value="SF">SF</option><option value="PF">PF</option><option value="C">C</option>
         </select>
+        <button class="rkf" id="rkf" type="button" aria-pressed="false" title="First NBA season only">Rookies</button>
         <span class="count" id="count"></span>
       </div>
       <div class="tbl">
@@ -783,8 +786,11 @@ body.pvopen #gv{display:none}
 <script id="engine">
 function seasonPrep(D, SZ){ // app: players in the nightly state but not in the preseason payload (in-season signings) join at their nightly rating
   const have=new Set(D.players.map(p=>p.k));
+  // every player with no NBA record gets the same flat unrated pre-rating: the most common r_pre (rookie filter)
+  const cnt=new Map(); SZ.players.forEach(z=>cnt.set(z.r_pre,(cnt.get(z.r_pre)||0)+1));
+  const unr=[...cnt].sort((a,b)=>b[1]-a[1])[0]; const UNR=unr&&unr[1]>=5?unr[0]:null;
   SZ.players.forEach(z=>{ if(have.has(z.k)) return;
-    D.players.push({k:z.k, n:z.n||z.k, t:z.t, r:'L', a:null, mm:0, note:'joined in season', ps:z.pos||3, fx:z.r_pre, g:0, mpg:z.me||0}); });
+    D.players.push({k:z.k, n:z.n||z.k, t:z.t, r:'L', a:null, mm:0, note:'joined in season', ps:z.pos||3, fx:z.r_pre, g:0, mpg:z.me||0, nr:UNR!=null&&z.r_pre===UNR}); });
 }
 function makeEngine(D){
   const M=D.meta, F=M.feats, NF=F.length, compOf=M.comp_of, EFF=new Set(M.eff), SL=M.slope, SIG=M.sig, HCA=M.hca;
@@ -975,6 +981,9 @@ const GROUPS=[['Offense',['three_pt','rim_finishing','pullup_mid','foul_drawing'
 const DEF={}; M.components.forEach(c=>DEF[c]=1); DEF.lineup_o=M.lw_o; DEF.lineup_d=M.lw_d; DEF.age=1; DEF.bm=M.blend.wm;
 let S={...DEF}, OV={};
 const byKey=new Map(D.players.map(p=>[p.k,p]));
+// rookie = no earlier NBA season and not a returner (same rule as nbaPast on the player page)
+const isRook=p=>!!p&&(p.note==='joined in season'?!!p.nr:!(D.hist&&D.hist[p.k]&&D.hist[p.k].s&&D.hist[p.k].s.length)&&!p.rt);  // in-season signings: rookie only if unrated (no NBA record)
+let rkOn=false, rkMin=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=(v,d=1)=>(v>0.00001?'+':v<-0.00001?'−':'')+Math.abs(v).toFixed(d);
@@ -1359,7 +1368,7 @@ function seasonRank(){ // league rank by points added, every player with a seaso
 function renderSeasonPlayers(){
   const q=$('q').value.trim().toLowerCase(), team=tf.value, pf=$('posf').value;
   const posOk=r=>!pf||('GWB'.includes(pf)?POS3(r.p.ps)===pf:POS5(r.p.ps)===pf);
-  let list=P.rows.filter(r=>r.z&&r.z.sr!=null&&(!team||r.t===team)&&posOk(r)&&(!q||r.p.n.toLowerCase().includes(q)))
+  let list=P.rows.filter(r=>r.z&&r.z.sr!=null&&(!team||r.t===team)&&posOk(r)&&(!rkOn||isRook(r.p))&&(!q||r.p.n.toLowerCase().includes(q)))
     .map(r=>({r, sr:r.z.sr, pa:PA(r.z), wa:PA(r.z)/PPW, wx:wxOf(r), q:srQual(r)}));
   if(sSort==='sr'||sSort==='wx') list=list.filter(x=>{ const z=x.r.z, tg=(ZT[x.r.t]||{}).gp||0; return (z.mpg||0)>=15&&(z.gp||0)>=Math.ceil(tg/2); });  // qualified, like NBA stat leaders
   list.sort((a,b)=>{ const x=a[sSort], y=b[sSort]; if(x==null||y==null) return (x==null)-(y==null); return sAsc?x-y:y-x; });
@@ -1391,7 +1400,7 @@ function renderTopGames(){
   if(!L){ seasLoad(); $('count').textContent=''; $('grows').innerHTML=`<tr><td colspan="5" class="l note">${SEAS.st==='err'?"Couldn't load this season's games. Check your connection.":'Loading this season’s games…'}</td></tr>`; $('more').hidden=true; return; }
   const q=$('q').value.trim().toLowerCase(), team=tf.value, pf=$('posf').value;
   const posOk=r=>!pf||('GWB'.includes(pf)?POS3(r.p.ps)===pf:POS5(r.p.ps)===pf);
-  const list=L.filter(e=>{ const r=byKey.get(e.k); return r&&(!team||e.tm===team)&&posOk({p:r})&&(!q||r.n.toLowerCase().includes(q)); })
+  const list=L.filter(e=>{ const r=byKey.get(e.k); return r&&(!team||e.tm===team)&&posOk({p:r})&&(!rkOn||isRook(r))&&(!q||r.n.toLowerCase().includes(q)); })
     .sort((a,b)=>gAsc?a[gSort]-b[gSort]:b[gSort]-a[gSort]);
   $('count').textContent=`${list.length.toLocaleString()} games`;
   $('grows').innerHTML=list.slice(0,shown).map((e,i)=>{ const p=byKey.get(e.k);
@@ -1415,8 +1424,8 @@ function renderPlayers(){
   const rostered=P.rows.filter(r=>r.t!=='FA'); const rank=new Map(); [...rostered].sort((a,b)=>b.tot-a.tot).forEach((r,i)=>rank.set(r.p.k,i+1));
   const q=$('q').value.trim().toLowerCase(), team=tf.value, minf=+$('minf').value, pf=$('posf').value;
   const posOk=r=>!pf||('GWB'.includes(pf)?POS3(r.p.ps)===pf:POS5(r.p.ps)===pf);
-  let list=P.rows.filter(r=>(team?r.t===team:r.t!=='FA') && r.min>=minf && posOk(r) && (!q||r.p.n.toLowerCase().includes(q)));
-  if(q&&!team) list=P.rows.filter(r=>r.p.n.toLowerCase().includes(q));  // a name search also finds free agents
+  let list=P.rows.filter(r=>(team?r.t===team:r.t!=='FA') && r.min>=minf && posOk(r) && (!rkOn||isRook(r.p)) && (!q||r.p.n.toLowerCase().includes(q)));
+  if(q&&!team) list=P.rows.filter(r=>r.p.n.toLowerCase().includes(q)&&(!rkOn||isRook(r.p)));  // a name search also finds free agents
   list.forEach(r=>{ const tw=topWorst(r); r.tw=tw; r.sq=srQual(r); });
   // sort value; null = no value (always last). Season rating: unqualified players sort after qualified ones either way
   const sv=r=>{ switch(sortKey){ case 'age': return r.p.a; case 'sr': return r.z&&r.z.sr!=null?r.z.sr:null;
@@ -1443,6 +1452,9 @@ $('q').addEventListener('input',()=>{ shown=50; renderPlayers(); });
 tf.addEventListener('change',()=>{ shown=50; renderPlayers(); });
 $('minf').addEventListener('change',()=>{ shown=50; renderPlayers(); });
 $('posf').addEventListener('change',()=>{ shown=50; renderPlayers(); });
+$('rkf').addEventListener('click',()=>{ rkOn=!rkOn; $('rkf').setAttribute('aria-pressed',rkOn); const mf=$('minf');
+  if(rkOn){ rkMin=mf.value; mf.value='0'; } else if(rkMin!=null&&mf.value==='0'){ mf.value=rkMin; }
+  if(!rkOn) rkMin=null; shown=50; renderPlayers(); });
 $('more').addEventListener('click',()=>{ shown+=50; renderPlayers(); });
 if(SEASON&&SZ.players.some(z=>z.sr!=null)){ $('plv').hidden=false;
   $('plv').addEventListener('click',e=>{ const b=e.target.closest('[data-plv]'); if(!b) return; plView=b.dataset.plv; shown=50;
@@ -1772,7 +1784,7 @@ function vgCalib(rows){
   return `<div class="vgtiles"><div class="vgt"><span class="vgk">Brier score</span><span class="vgv">${BJ.toFixed(3)} <small>vs ${BV.toFixed(3)}</small></span><span class="note">JIMBO vs the line; lower is better (a coin flip scores .250)</span></div></div>
     <div class="cleg"><span><i style="background:var(--magenta)"></i>JIMBO</span><span><i style="background:var(--surface);border:2px solid var(--ink);box-sizing:border-box"></i>Vegas line</span><span>dashed: perfect calibration</span></div>
     <div class="cchart" style="max-width:420px"><svg id="${id}" viewBox="0 0 ${W} ${Hh}" width="100%" style="touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer" role="img" aria-label="Calibration: predicted home win chance vs how often the home team won, JIMBO and the Vegas line">${g}</svg></div><p class="note vgread" style="user-select:none;-webkit-user-select:none">${esc(base)}</p>
-    <p class="note">Games are grouped by the home team's predicted chance in 10% steps; each dot sits at the average chance in its group, sized by games, with a 95% range. A well calibrated forecast stays on the diagonal. The line's chance comes from its spread the same way JIMBO's comes from its margin (σ ${M.sig} points). Expect wide ranges until a few hundred games. <span style="opacity:.6">Build 12-02.</span></p>`;
+    <p class="note">Games are grouped by the home team's predicted chance in 10% steps; each dot sits at the average chance in its group, sized by games, with a 95% range. A well calibrated forecast stays on the diagonal. The line's chance comes from its spread the same way JIMBO's comes from its margin (σ ${M.sig} points). Expect wide ranges until a few hundred games. <span style="opacity:.6">Build 12-15.</span></p>`;
 }
 function renderVegas(){
   const el=$('vegas'); if(!el) return;

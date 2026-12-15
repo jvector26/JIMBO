@@ -7,6 +7,15 @@ Design spec (Claude Doc): https://claude.ai/code/artifact/e5eebcf8-5649-4c33-b97
 To start a chat: say "continue JIMBO". Claude attaches jvector26/JIMBO, runs work/setup.sh, reads this file (repo CLAUDE.md says the same).
 The claude.ai project doc HANDOFF-3.md only points here; this file is the one source.
 
+## SESSION 66 (2026-12-15, user: filter the Players tab on rookies; approved plan "ship it") -- DISPLAY ONLY, SHIPPED
+Players tab filter row gets a **Rookies** toggle (#rkf, aria-pressed; black when on). Works in Projection, This season and Top games,
+stacks with team / position / search (name search included). Turning it on sets the minutes filter to Any (restored on turning it off
+if left at Any). Rookie = isRook(p): no seasons in D.hist and not a returner (p.rt), same rule as nbaPast on the player page;
+in-season signings (seasonPrep, note 'joined in season') count only if unrated: p.nr = r_pre equals the most common r_pre (the flat
+unrated value, -4.53 now). 12-15: 76 rookies (73 preseason + 3 nameless call-ups shown by key, e.g. p1643113 CLE); Omier/Broome/Lovering
+correctly excluded. Code: tools/rookie_filter_patch.py (applied to site/index.html AND work/code/dash_v2.html; do not reapply).
+sw.js jimbo-f6ad4d1df9, footnote "Build 12-15". Test: work/code/tests/rookie_filter_test.py SITE_DIR (phone + desktop, no errors/overflow).
+
 ## SESSION 65 (2026-12-05, scheduled refresh failed 3x; user: "Try again? What happened?" -> "Fix and rerun") -- BUG FIX, gh ba35090
 - nightly.py day_games() crashed KeyError: nan: NBA Cup semifinals 2026-12-08 sit in schedule.csv as kind=reg with home/away blank (TBD),
   and 12-08 entered the 3-day upcoming window. Fix: skip rows with missing home/away in day_games(). Run 47547638397 + deploy OK, asof 2026-12-05.
