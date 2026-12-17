@@ -2216,3 +2216,13 @@ guarded shooters (MPJ, Harden, Durant, Klay, D. Robinson); corr with 3PT volume 
 STEP 3 FAILS: preseason team backtest (code/track2/open3_preseason.py, per-season coef fit without that season, vets only,
 add sd ~0.2, range -1.4..+0.4): model 8.614 -> 8.669 wins RMSE, blend LOSO 8.129 -> 8.135. Not applied.
 Note: pre_P are written as data/o3_pre_P_{S} by that script; deleted after scoring.
+
+## HUSTLE LEFTOVERS: SCREEN ASSISTS, OFF LOOSE BALLS / BOX OUTS, DISTANCE / SPEED  [2026-12-17, session 67] -> ALL FAIL, NOTHING CHANGED
+Prereg code/track3/PREREG.md; code/track3/track3_test.py (arg: hustle.csv), results.csv. 9,516 games 2018-25, base LOSO 13.8458.
+PRIMARY screen assists: worse (k1000 +0.0034, t -0.4; 0.6 / -1.6; paired t +2.4, worse in 6/8). Screen assist pts same.
+Screen assists ~ OREB .82 (bigs). Offensive box outs: worse (t -0.1 / -0.2).
+Distance: miles/48 t 1.7-2.5, defensive miles t 0.9-1.4, offensive miles t 1.6-1.9: fail.
+Two secondaries pass the letter vs the plain base (16 looks): offensive loose balls k3000 -0.0062, t 3.0 (1.6 / 3.6),
+paired t -0.9; avg defensive speed k1500 -0.0039, t 2.9 (2.4 / 1.8), paired t -0.9. On top of today's hustle term
+(lbr + cont3, base+hustle 13.8330) both fall short: off loose balls t 2.1 (1.1 / 2.4), def speed t 2.3 (1.9 / 1.5). Fail; no
+preseason step. The NBA.com hustle + tracking list from this session is now fully tested.
