@@ -2196,3 +2196,23 @@ halves 2018-21 / 2022-25. Base (box + .6 res_o + .8 res_d) LOSO 13.8458; base + 
 | non-steal defl on top of hustle | 1000 | +0.0031 | 0.9 | 0.8 / 0.4 | +0.5 |
 (k 3000 same picture.) Deflections correlate .89 with d_stl and .48 with loose balls: what they carry is already in the
 steals feature and the loose-ball term. Verdict: fails the bar every way; on top of the current hustle term LOSO gets worse.
+
+## OFFENSIVE TRACKING: PASSING, DRIVES/TOUCHES, DEFENDER DISTANCE  [2026-12-17, session 67, user picked 1-3] -> ALL FAIL, NOTHING CHANGED
+Prereg code/track2/PREREG.md (written before results); code/track2/track2_test.py (arg: path to a gabriel1200/site_Data
+checkout with {Y}/player_tracking/{passing,drives,touches}.csv and {Y}/player_shooting/*.csv), results.csv.
+Full research bar: 13,206 games 2015-25, base LOSO 13.4553, halves 2015-19 / 2020-25. Per 100 off poss, season-centred,
+shrunk k 1000/3000, box window decay (.1,.4,1), added with a free coefficient. (k 3000 same picture.)
+PRIMARIES (all fail):
+| potential assists | +0.0021 (worse) | t -0.5 | halves -3.8 / +0.7 | swap with box assists free: worse, t -0.3 |
+| drives            | -0.0007 | t 1.7 | -0.9 / +3.7 (sign flips) |
+| 3PM over expectation given defender distance | +0.0033 (worse) | t -0.3 | +1.0 / -0.8 | swap with o_3eff free: worse |
+Secondary: assist pts created, secondary assists, time of possession worse; passes made t 1.7 (3.1 / 1.0); touches t 1.5.
+Potential assists ~ assist pts .99, ~ time of possession .87: nothing beyond box assists.
+ONE SECONDARY LEAD, open-3 share (open + wide-open 3PA / all 3PA vs league, shrunk k 100 attempts): game LOSO -0.0103,
+t 3.9 (2.3 / 3.4), paired t -1.7, 7/11 seasons. Passes the letter of step 2 (secondary, ~20 looks). Post hoc: survives
+free coefficients on 3PT vol/eff, creation, all defense, all 18 box (t 3.3-4.4, coef .039-.051). Player trait: year-to-year
+corr .87 (.85 team changers). High = players defenses leave open (Westbrook, Draymond, Dort, Bam, Camara); low = heavily
+guarded shooters (MPJ, Harden, Durant, Klay, D. Robinson); corr with 3PT volume -.51.
+STEP 3 FAILS: preseason team backtest (code/track2/open3_preseason.py, per-season coef fit without that season, vets only,
+add sd ~0.2, range -1.4..+0.4): model 8.614 -> 8.669 wins RMSE, blend LOSO 8.129 -> 8.135. Not applied.
+Note: pre_P are written as data/o3_pre_P_{S} by that script; deleted after scoring.

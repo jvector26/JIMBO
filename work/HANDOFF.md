@@ -10,6 +10,9 @@ The claude.ai project doc HANDOFF-3.md only points here; this file is the one so
 ## SESSION 67 (2026-12-17, user: do we use deflections? "let's check it") -- RESEARCH ONLY, NOTHING CHANGED
 Deflections retest fails (RESEARCH_LOG "DEFLECTIONS RETEST"; code/defl/). Mostly steals (corr .89); nothing left on top of
 the hustle term. Not in the model; no retest needed unless a new angle comes up.
+Then (user picked 1-3 of the untested NBA.com list): passing tracking, drives/touches, defender-distance shooting -> all fail
+(RESEARCH_LOG "OFFENSIVE TRACKING"; code/track2/). Still untested from that list: screen assists, offensive loose balls /
+box outs, distance/speed.
 
 ## SESSION 66 (2026-12-15, user: filter the Players tab on rookies; approved plan "ship it") -- DISPLAY ONLY, SHIPPED
 Players tab filter row gets a **Rookies** toggle (#rkf, aria-pressed; black when on). Works in Projection, This season and Top games,
@@ -604,6 +607,8 @@ direct test neff t 2.50, 2015-19 t 0.3 / 2020-25 t 4.1; preseason flat; 2026 eff
 defensive on/off-heavy ratings (2026-11-02, Clingan; tail res_d>1.5 t -1.7, lean group +, retest tail after 2026-27) | contested-3 for centers (2026-10-18, Clingan +0.44; centers' coef -0.03 vs non-centers +0.27, difference t -0.7, fails halves;
 user: leave it; retest after 2026-27) | home court recency/level (2026-11-01; level set to 2.0 by user judgment; recency variants = constant; 2.1 vs 2.54 t -2.24, 2.0 t -1.94, all from
 2020-25; JIMBO home +0.94 vs DK line on 88 games; retest level after 2026-27).
+Offensive tracking (2026-12-17, session 67): potential assists / assist pts / secondary assists, drives, touches, time of possession, 3PM over
+defender-distance expectation all fail; open-3 share passes game level (t 3.9, secondary) but preseason worse (8.614 -> 8.669) |
 Deflections (2026-12-17, session 67: alone t 1.9, non-steal t 1.9, on top of lbr+cont3 t 0.5 and LOSO worse) |
 Session 50 (2026-11-11): garbage time out of box stats (wrong sign) | transition own volume / on-court offense / on-court defense (offense wrong sign; opp transition
 frequency allowed t -3.4 but paired LOSO t -1.5) | hole-in-lineup coverage of lead handlers / rim protectors (handler fails halves; rim nothing) |
