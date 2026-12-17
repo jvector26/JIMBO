@@ -84,3 +84,4 @@ for c in ["olb_3000", "spdd_1500", "mi_1500"]:
     print(f"{c:10s} dLOSO {np.sqrt(e1.mean()) - np.sqrt(eH.mean()):+.4f} coef {b[3]:.3f} t {t[3]:.2f} ({t1[3]:.2f} / {t2[3]:.2f}) paired t {ds.mean() / (ds.std(ddof=1) / np.sqrt(len(ds))):.2f}")
 x.to_parquet("/tmp/track3_x.parquet")
 pd.DataFrame({"season": seas, "margin": y, "base": base, **{c: B[c].values for c in ["olb_3000", "spdd_1500"]}}).to_parquet("/tmp/track3_games.parquet")
+B[["game", "hus"] + cols].to_parquet("/tmp/G_track3.parquet")

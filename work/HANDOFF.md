@@ -13,6 +13,9 @@ the hustle term. Not in the model; no retest needed unless a new angle comes up.
 Then (user picked 1-3 of the untested NBA.com list): passing tracking, drives/touches, defender-distance shooting -> all fail
 (RESEARCH_LOG "OFFENSIVE TRACKING"; code/track2/). Then the rest (screen assists, off loose balls / box outs, distance/speed) -> all fail (RESEARCH_LOG "HUSTLE LEFTOVERS"; code/track3/).
 The whole NBA.com hustle + tracking list is now tested (only rim DFGA passed, still blocked: no 2025-26 data in the mirror).
+Follow-ups (user: too black and white?): open-3 preseason veto not beyond chance (t +1.0); joint ridge bundle of all
+candidates fails (full era -0.0128 LOSO, paired t -1.5; hustle era worse). Open-3 share = retest after 2026-27. Next idea:
+fetch rim DFGA ourselves from NBA.com in the nightly (RESEARCH_LOG "TWO FOLLOW-UP CHECKS"; code/joint/).
 
 ## SESSION 66 (2026-12-15, user: filter the Players tab on rookies; approved plan "ship it") -- DISPLAY ONLY, SHIPPED
 Players tab filter row gets a **Rookies** toggle (#rkf, aria-pressed; black when on). Works in Projection, This season and Top games,
@@ -607,7 +610,7 @@ direct test neff t 2.50, 2015-19 t 0.3 / 2020-25 t 4.1; preseason flat; 2026 eff
 defensive on/off-heavy ratings (2026-11-02, Clingan; tail res_d>1.5 t -1.7, lean group +, retest tail after 2026-27) | contested-3 for centers (2026-10-18, Clingan +0.44; centers' coef -0.03 vs non-centers +0.27, difference t -0.7, fails halves;
 user: leave it; retest after 2026-27) | home court recency/level (2026-11-01; level set to 2.0 by user judgment; recency variants = constant; 2.1 vs 2.54 t -2.24, 2.0 t -1.94, all from
 2020-25; JIMBO home +0.94 vs DK line on 88 games; retest level after 2026-27).
-Hustle leftovers (2026-12-17, session 67): screen assists, off box outs worse; off loose balls / def speed pass vs plain base but t 2.1 / 2.3 on top of hustle |
+Hustle leftovers (2026-12-17, session 67; joint ridge bundle of all of these fails too, open-3 share retest after 2026-27): screen assists, off box outs worse; off loose balls / def speed pass vs plain base but t 2.1 / 2.3 on top of hustle |
 Offensive tracking (2026-12-17, session 67): potential assists / assist pts / secondary assists, drives, touches, time of possession, 3PM over
 defender-distance expectation all fail; open-3 share passes game level (t 3.9, secondary) but preseason worse (8.614 -> 8.669) |
 Deflections (2026-12-17, session 67: alone t 1.9, non-steal t 1.9, on top of lbr+cont3 t 0.5 and LOSO worse) |

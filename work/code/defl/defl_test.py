@@ -72,3 +72,4 @@ w = x[x.season.between(2023, 2025)]
 print("player-season corr (2017-25, poss_def>=1000):")
 print(x[have & (x.poss_def >= 1000)][["defl_1000", "dns_1000", "lbr_1000", "cont3_3000", "d_stl"]].corr().round(2))
 R.to_csv("/home/claude/code/defl/results.csv", index=False)
+B[["game"] + cols].to_parquet("/tmp/G_defl.parquet")

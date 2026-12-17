@@ -2226,3 +2226,19 @@ Two secondaries pass the letter vs the plain base (16 looks): offensive loose ba
 paired t -0.9; avg defensive speed k1500 -0.0039, t 2.9 (2.4 / 1.8), paired t -0.9. On top of today's hustle term
 (lbr + cont3, base+hustle 13.8330) both fall short: off loose balls t 2.1 (1.1 / 2.4), def speed t 2.3 (1.9 / 1.5). Fail; no
 preseason step. The NBA.com hustle + tracking list from this session is now fully tested.
+
+## TWO FOLLOW-UP CHECKS (user: "are we too black and white?")  [2026-12-17, session 67] -> NEITHER PASSES, NOTHING CHANGED
+Prereg code/joint/PREREG.md. Code: code/joint/veto_check.py, code/joint/joint_ridge.py (inputs: /tmp parquet dumps from the last
+line of code/defl/defl_test.py, code/track2/track2_test.py, code/track3/track3_test.py; veto check needs age_eval.py run with a line
+saving A.assign(blend=p) to /tmp/pre_A_{TAG}.parquet).
+1 OPEN-3 PRESEASON VETO IS NOT BEYOND CHANCE: model 8.614 -> 8.669, season-paired t +0.97 (worse 8/11); blend 8.129 -> 8.135,
+  t +0.25 (worse 4/11). 2018-25 only: t +0.73 / +0.51. Biggest moves: MIA 2021/2022 -2.6/-2.9 (wrong), BOS 2025 -2.6 (wrong),
+  BKN 2021 -2.6 (right). So: game level t 3.9 in-sample but paired out-of-sample t -1.7; preseason worse but t ~1 -> unproven
+  both ways.
+2 JOINT RIDGE BUNDLE (nested LOSO penalty, base unpenalized):
+  full era 2015-25, 9 tracking candidates on top of base: LOSO 13.4553 -> 13.4426 (-0.0128), paired t -1.51, 6/11 seasons;
+  penalty 3000 every fold; weight mostly open-3 share (+0.48 per sd), drives (+0.39), passing measures netting out.
+  hustle era 2018-25, all 19 on top of base + hustle: worse (+0.0033, paired t +0.92); heavy shrink picked.
+  Neither passes (prereg: paired t < -2).
+READ: the strict bar is not hiding anything big. Best remaining: open-3 share (+ drives), maybe ~0.01 RMSE; retest after
+2026-27 adds a season. Next step if pursued: rim DFGA via our own NBA.com fetch (blocked by data, passed in session 10).

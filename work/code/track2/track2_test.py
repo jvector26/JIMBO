@@ -101,3 +101,4 @@ for ctl in (["f:o_3vol"], ["f:o_3vol", "f:o_3eff"], ["f:o_3vol", "f:o_3eff", "f:
     R2.append(test("ctl " + "+".join(c[2:] for c in ctl), X0, "open3sh_100", eS))
 X0 = np.c_[base - B[F].sum(axis=1).values, B[F].values]; R2.append(test("ctl all 18 box free", X0, "open3sh_100", sqerr(X0)))
 print(pd.DataFrame(R2, columns=R.columns).round(4).to_string(index=False))
+B[["game"] + cols].to_parquet("/tmp/G_track2.parquet")
