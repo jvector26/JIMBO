@@ -23,12 +23,14 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Fetch rim-defense tables 2013-14 .. 2026-27
-        run: python pipeline/track_fetch.py 2013 2026
+        run: |
+          mkdir -p work/data/tracking
+          python pipeline/track_fetch.py 2013 2026 || echo "fetch script crashed (exit $?)" >> work/data/tracking/fetch_log.txt
       - name: Commit
         if: always()
         run: |
           git config user.name "jimbo-bot"
           git config user.email "jimbo-bot@users.noreply.github.com"
-          git add work/data/tracking
+          git add -f work/data/tracking   # work/data/* is gitignored (whitelist), so -f is needed
           git commit -m "track-fetch $(date -u +%F_%H%M)" || { echo "nothing to commit"; exit 0; }
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
