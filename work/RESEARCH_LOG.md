@@ -2242,3 +2242,18 @@ saving A.assign(blend=p) to /tmp/pre_A_{TAG}.parquet).
   Neither passes (prereg: paired t < -2).
 READ: the strict bar is not hiding anything big. Best remaining: open-3 share (+ drives), maybe ~0.01 RMSE; retest after
 2026-27 adds a season. Next step if pursued: rim DFGA via our own NBA.com fetch (blocked by data, passed in session 10).
+
+## RIM DATA FETCH + RIM DETERRENCE (on/off)  [2026-12-17, session 67, user "yeah lets try"] -> FETCH BLOCKED; DETERRENCE FAILS; NOTHING CHANGED
+1 OWN FETCH: pipeline/track_fetch.py (leaguedashptdefend 'Less Than 6Ft' + leaguedashptstats Defense) run by a push-triggered
+  workflow: stats.nba.com READ-TIMES-OUT from GitHub runners (chrome impersonation and plain; work/data/tracking/fetch_log.txt).
+  Workflow removed afterwards (script kept). Gotcha found: work/data/* is gitignored, a bot commit there needs `git add -f`.
+  Sandbox cannot reach stats.nba.com either. Actions API is blocked from the sandbox; check-runs + annotations API work.
+2 MIRROR ROOT FILES (gabriel1200/site_Data, updated daily): dfg.csv (all shots defended) and rimfreq.csv (opponent rim-attempt
+  share ON vs OFF court) run through 2026-27; root rimdfg.csv still stops at 2024-25 (IDs only from 2024-25; name-matched).
+  Prereg code/rimdet/PREREG.md; code/rimdet/rimdet_test.py (arg: site_Data checkout), results.csv. Full bar 2015-25, base 13.4553:
+  | rim deterrence -(On-Off), k300 min (PRIMARY) | +0.0019 worse | coef ~0, t -0.1 | paired t +2.7 (worse, 1/11 better) |
+  | all shots defended (DFGA/100)                | +0.0038 worse | t 0.9 |
+  | rim DFGA/100 (replication, can't run live)   | -0.0050 | t 2.55 (4.1 / 1.7) | paired t -0.7 | still a narrow pass, still blocked |
+  Deterrence also nothing on top of rim DFGA or hustle. Year-to-year corr .31 (noisy); corr with d_oppxq -.20 (some already in).
+READ: the on/off rim-attempt idea does not predict; rim DFGA remains the only tracking stat with a (narrow) pass and there is no
+current source we can reach. Options left: the mirror owner refreshes rimdfg, or a manual export from nba.com in a browser.

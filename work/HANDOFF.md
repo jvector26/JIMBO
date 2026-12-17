@@ -14,8 +14,10 @@ Then (user picked 1-3 of the untested NBA.com list): passing tracking, drives/to
 (RESEARCH_LOG "OFFENSIVE TRACKING"; code/track2/). Then the rest (screen assists, off loose balls / box outs, distance/speed) -> all fail (RESEARCH_LOG "HUSTLE LEFTOVERS"; code/track3/).
 The whole NBA.com hustle + tracking list is now tested (only rim DFGA passed, still blocked: no 2025-26 data in the mirror).
 Follow-ups (user: too black and white?): open-3 preseason veto not beyond chance (t +1.0); joint ridge bundle of all
-candidates fails (full era -0.0128 LOSO, paired t -1.5; hustle era worse). Open-3 share = retest after 2026-27. Next idea:
-fetch rim DFGA ourselves from NBA.com in the nightly (RESEARCH_LOG "TWO FOLLOW-UP CHECKS"; code/joint/).
+candidates fails (full era -0.0128 LOSO, paired t -1.5; hustle era worse). Open-3 share = retest after 2026-27. Fetching rim DFGA
+ourselves FAILS: stats.nba.com times out from GitHub runners (pipeline/track_fetch.py kept, workflow removed). Rim deterrence
+(mirror rimfreq.csv on/off, current) tested instead: fails (RESEARCH_LOG "RIM DATA FETCH"; code/rimdet/). Rim DFGA replication
+still a narrow pass (t 2.55), still no current source.
 
 ## SESSION 66 (2026-12-15, user: filter the Players tab on rookies; approved plan "ship it") -- DISPLAY ONLY, SHIPPED
 Players tab filter row gets a **Rookies** toggle (#rkf, aria-pressed; black when on). Works in Projection, This season and Top games,
