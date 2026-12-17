@@ -1,0 +1,3 @@
+== run 2026-12-17 14:37 UTC seasons 2013-2026
+rim6 2026-27: FAILED (plain ReadTimeout HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=45))
+first call failed -> stopping
