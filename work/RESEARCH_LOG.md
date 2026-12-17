@@ -2184,3 +2184,15 @@ Read: K barely matters (kernel weights already fade far comps); smaller K slight
 code/comps/comp_fut.py + comp_fut_check.py. Survivor change percentiles from 50 comps are well calibrated at 2-4 seasons ahead (PIT at
 q10..q90 within .02 of ideal; 10-90 coverage 77-80% across ages; holds with a preseason year-1 estimate). Comps' share falling under 250 min
 under-predicts actual dropouts (pred .08/.16/.23 vs actual .12/.23/.31 at k = 2/3/4); logit recalibration validated across 2008-14/2015-21 halves.
+
+## DEFLECTIONS RETEST  [2026-12-17, session 67, user: "do we use deflections? let's check it"] -> FAILS, NOTHING CHANGED
+Prereg + code: code/defl/PREREG.md, code/defl/defl_test.py (arg: path to gabriel1200/site_Data hustle.csv, fresh pull),
+results code/defl/results.csv. Same construction as track_bt.py; game diffs from game_minutes.parquet; 9,516 games 2018-25,
+halves 2018-21 / 2022-25. Base (box + .6 res_o + .8 res_d) LOSO 13.8458; base + today's hustle (lbr + cont3) 13.8352.
+| test | k | dLOSO | t | halves | paired t |
+| defl alone (replication; s10 had t 2.1) | 1000 | -0.0030 | 1.9 | 1.8 / 1.1 | -0.3 |
+| non-steal defl (defl - steals) alone | 1000 | -0.0036 | 1.9 | 1.9 / 1.2 | -0.3 |
+| defl on top of hustle | 1000 | +0.0036 | 0.5 | 0.5 / 0.0 | +1.0 |
+| non-steal defl on top of hustle | 1000 | +0.0031 | 0.9 | 0.8 / 0.4 | +0.5 |
+(k 3000 same picture.) Deflections correlate .89 with d_stl and .48 with loose balls: what they carry is already in the
+steals feature and the loose-ball term. Verdict: fails the bar every way; on top of the current hustle term LOSO gets worse.
