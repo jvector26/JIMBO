@@ -7,6 +7,15 @@ Design spec (Claude Doc): https://claude.ai/code/artifact/e5eebcf8-5649-4c33-b97
 To start a chat: say "continue JIMBO". Claude attaches jvector26/JIMBO, runs work/setup.sh, reads this file (repo CLAUDE.md says the same).
 The claude.ai project doc HANDOFF-3.md only points here; this file is the one source.
 
+## SESSION 69 (2026-12-22) -- PROJ WINS ADDED COLUMN SHIPPED (display only) + 3PT CALIBRATION RESEARCH (nothing changed)
+Players tab > Projection: **Proj wins added** replaces the Season column and is the DEFAULT SORT (was Overall). User: "projected player rating
+adjusted for workload, shown as wins". = r.tot x r.min / 48 x pace / 100 / 36.7 (projWins; r.min = minutes left in season, vs an AVERAGE player,
+same points per win as Wins added). Recomputes with sliders / edits. Chosen by Claude, not confirmed by user: rest-of-season minutes, so injured stars
+drop (Kawhi 89 min left = #120). User rejected a replacement baseline and a points-per-game version.
+USER RULE: keep a PURE season rating and a PURE forecast rating; no blended / "steadied" rating (offered, declined). No season stats in Projection.
+Code: tools/proj_wins_patch.py (applied to site AND template; do not reapply). Test: work/code/tests/proj_wins_test.py SITE_DIR OUTDIR. "Build 12-22".
+3PT research (Bones Hyland): RESEARCH_LOG "3PT CALIBRATION"; code/three/ (steady.py + lib3.py = the declined steadied rating, illustration only).
+
 ## SESSION 67 (2026-12-17, user: do we use deflections? "let's check it") -- RESEARCH ONLY, NOTHING CHANGED
 Deflections retest fails (RESEARCH_LOG "DEFLECTIONS RETEST"; code/defl/). Mostly steals (corr .89); nothing left on top of
 the hustle term. Not in the model; no retest needed unless a new angle comes up.

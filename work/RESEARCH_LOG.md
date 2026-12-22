@@ -2257,3 +2257,12 @@ READ: the strict bar is not hiding anything big. Best remaining: open-3 share (+
   Deterrence also nothing on top of rim DFGA or hustle. Year-to-year corr .31 (noisy); corr with d_oppxq -.20 (some already in).
 READ: the on/off rim-attempt idea does not predict; rim DFGA remains the only tracking stat with a (narrow) pass and there is no
 current source we can reach. Options left: the mirror owner refreshes rimdfg, or a manual export from nba.com in a browser.
+
+## 3PT CALIBRATION (Bones Hyland question)  [2026-12-22, session 69] -> NOTHING CHANGED
+Code: code/three/ (PREREG.md written before results; shape.py, season.py, score.py, steady.py; needs rebuild_git.sh 2012 2025).
+A. Game backtest (base 13.4553), one added term: hinge above 80th pct 3PA volume -0.29 (se .43, t -0.7, halves flip) LOSO +0.0026; hinge on total
+ 3PT part -0.16 (.24) +0.0014; accuracy x volume 0.01 (.22) +0.0012; 3PT part of <20 mpg players -0.28 (.35). No bend found.
+ Hint only: free volume multiplier -0.33 (t -2.4, halves -.57/-.13), LOSO -0.0016 (paired t -0.3); prod weight already 19% under the backtest one.
+B. Raw season rating, first 28 games -> rest (n 3,719): keeps 3PT volume .95, accuracy .22, rim .71, assists .93, total .66 (12-20 mpg .48, 28+ .76).
+C. Raw point's worth in rest-of-season margins: volume .85 (.13), accuracy 1.51 (.24), everything else .86 (.05); no bend (weak test, se .75).
+Read: 3PT not over-weighted; hot accuracy fades; low-minute season ratings are noisy across skills. Only 22 past cases with a 3PT part >= 2.5.
