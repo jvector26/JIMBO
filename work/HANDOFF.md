@@ -632,6 +632,12 @@ APPLIED over time: always-five-starters role rule (user call, 2026-10-09), thin-
 college rookie prior, returner -0.35, hustle term, minutes recal, depth-chart tiers, game-level tonight minutes.
 
 ## Backlog
+**vs Vegas scoring rounded to X.5** (user idea 2026-12-23: "I might want to come back to this"; NOT approved to build yet).
+Vegas lines are always X.5, so a 0.2-point gap is not a real disagreement. Idea: on the vs Vegas tab, round JIMBO's margin to the nearest
+X.5 before scoring closer / ATS, and show ties. Scoring display only; forecasts would not change. Tested on 437 games (through 12-22):
+closer 192-239-6 -> 163-191-83, ATS 212-221-4 -> 186-176-75. Whole-number margins were rounded toward the line (rule open).
+Rerun from the repo root: python3 work/code/lines/round_half.py. Detail: project doc claude/round_to_half_vs_vegas_2026-12-23.md.
+
 Done at opener: camp-invitee cleanup is handled by the daily RealGM chart (87 players dropped on the
 10-18 chart); LAL (19 on chart) and MEM (20) still list more than 15 + 3 two-way, so cuts there are pending. Watch depth fetch
 (live/2026/depth/fetch_log.txt; manual fallback: web_fetch the RealGM page, save as realgm_YYYYMMDD.html.gz).
