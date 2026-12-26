@@ -191,6 +191,31 @@ def fetch_injuries(season):
 ESPN_ABBR = {"SA": "SAS", "GS": "GSW", "NY": "NYK", "NO": "NOP", "UTAH": "UTA", "WSH": "WAS"}
 
 
+def fetch_rosters(season):
+    """Current rosters of all 30 teams -> live/{S}/rosters.csv (+ rosters_hist). All or nothing: a partial fetch keeps the old file."""
+    rows, bad = [], []
+    for tid in range(1, 31):   # ESPN team ids are 1..30
+        try:
+            js = get_json(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{tid}/roster")
+            ab = js["team"]["abbreviation"]; ab = ESPN_ABBR.get(ab, ab)
+            ath = js.get("athletes") or []
+            if ath and "items" in ath[0]: ath = [x for g in ath for x in g["items"]]   # some sports group by position
+            rows += [dict(team=ab, espn_id=x.get("id"), name=x.get("displayName") or x.get("fullName"),
+                          status=(x.get("status") or {}).get("name")) for x in ath]
+            if len(ath) < 12: bad.append((ab, len(ath)))
+        except Exception as e:  # noqa
+            bad.append((tid, repr(e)[:80]))
+        time.sleep(0.2)
+    df = pd.DataFrame(rows)
+    print(f"rosters: {len(df)} players, {df.team.nunique() if len(df) else 0} teams, problems {bad}")
+    if bad or df.team.nunique() != 30 or df.name.isna().any():
+        print("rosters incomplete: keeping the previous file"); return
+    stamp = (dt.datetime.utcnow() - dt.timedelta(hours=5)).strftime("%Y%m%d")
+    df["fetched"] = int(stamp)
+    df.to_csv(os.path.join(live_dir(season), "rosters.csv"), index=False)
+    df.to_csv(os.path.join(live_dir(season, "rosters_hist"), f"{stamp}.csv.gz"), index=False, compression="gzip")
+
+
 def fetch_odds(season, date=None):
     url = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
     if date:
@@ -227,7 +252,7 @@ def fetch_odds(season, date=None):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["schedule", "games", "injuries", "odds"])
+    ap.add_argument("what", choices=["schedule", "games", "injuries", "odds", "rosters"])
     ap.add_argument("--season", type=int, default=2026)
     ap.add_argument("--since"); ap.add_argument("--until"); ap.add_argument("--date")
     ap.add_argument("--limit", type=int)
@@ -239,5 +264,7 @@ if __name__ == "__main__":
         fetch_games(a.season, a.since, a.until, a.limit, idrange=a.idrange)
     elif a.what == "injuries":
         fetch_injuries(a.season)
+    elif a.what == "rosters":
+        fetch_rosters(a.season)
     else:
         fetch_odds(a.season, a.date)

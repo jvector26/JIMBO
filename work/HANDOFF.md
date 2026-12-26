@@ -7,6 +7,18 @@ Design spec (Claude Doc): https://claude.ai/code/artifact/e5eebcf8-5649-4c33-b97
 To start a chat: say "continue JIMBO". Claude attaches jvector26/JIMBO, runs work/setup.sh, reads this file (repo CLAUDE.md says the same).
 The claude.ai project doc HANDOFF-3.md only points here; this file is the one source.
 
+## SESSION 70 (2026-12-26, user: "How are we picking up roster changes? Gary Trent Jr ... still showing a buck" -> "let's do this fix") -- SHIPPED
+In season a player's team used to be the team he last PLAYED for (games before today): moves a day late, non-playing movers never moved,
+released players kept minutes. Now pipeline/rosters.py, every run: ESPN rosters (nba_fetch.py rosters -> live/2026/rosters.csv + rosters_hist/)
+> latest box score listing him, played or not, today's finals included > old rule. Safeguards: ESPN file must have all 30 teams (else the old
+file is kept, usable for 3 days); a team's list needs 12-24 names and 60% overlap; box beats ESPN when ESPN shows his previous team or nothing within
+3 days of joining; a possible spelling match is never released. Unrostered-at-opener players with 0 games are NOT added until they play (their
+preseason minutes are inflated camp/two-way numbers). Released = FA, kept in latest.json (the app falls back to the preseason team for anyone missing).
+Movers keep their old-team usage until a game for the new team counts; then the old rule applies (n restarts, preseason role prior): backlog item
+"traded players' minutes prior" is still open and now visible (Trent: ~12 -> ~22 min/game prior). Ratings untouched. Log: latest.json "rosters".
+First run: moved Trent MIL>POR, Nnaji DEN>LAC, McCullar NYK>TOR; released 10 (Plumlee, Oweh, Terry, Bradley, ...). Biggest win changes POR -1.2, OKC +0.8, MIL +0.6.
+Test: python3 work/code/tests/rosters_test.py.
+
 ## SESSION 69 (2026-12-22) -- PROJ WINS ADDED COLUMN SHIPPED (display only) + 3PT CALIBRATION RESEARCH (nothing changed)
 Players tab > Projection: **Proj wins added** replaces the Season column and is the DEFAULT SORT (was Overall). User: "projected player rating
 adjusted for workload, shown as wins". = r.tot x r.min / 48 x pace / 100 / 36.7 (projWins; r.min = minutes left in season, vs an AVERAGE player,

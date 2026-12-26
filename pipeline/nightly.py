@@ -181,7 +181,25 @@ if pg is not None and len(pg):
                                         "team": last_team[newp].values, "rating": r.reindex(newp).fillna(SL * cfg["unrated"]).values,
                                         "rating_pre": SL * cfg["unrated"], "mpg_pre": 10.0, "avail_pre": .6,
                                         "pos_est": 3.0, "hustle": 0.0})], ignore_index=True)
-P["gp"] = P.pid.map(gp).fillna(0); P["mpg_season"] = (P.pid.map(smin) / P.gp).fillna(0)
+P["gp"] = P.pid.map(gp).fillna(0)
+# current team (session 70, pipeline/rosters.py): ESPN roster > latest box listing (played or not, today's finals too) > last game
+# played. A failure keeps the last-played team, so it can never stop the nightly.
+JOINED, ROSTER_LOG = {}, {"source": "last game played"}
+if pg is not None and len(pg) and not a.schedule_from_parsed:
+    try:
+        import rosters as RO
+        _upto = asof_i - 1 if a.asof else asof_i     # replays never see that day's games
+        _rf = os.path.join(live, "rosters_hist", f"{asof_i}.csv.gz") if a.asof else os.path.join(live, "rosters.csv")
+        _es, _why = RO.load_espn(_rf, asof_i)
+        _opening = set(PL.key[PL.team != "FA"])
+        _tm, JOINED, ROSTER_LOG = RO.assign(P.assign(rostered=P.key.isin(_opening))[["pid", "name", "team", "rostered", "gp"]],
+                                            RO.box_listings(live, dict(zip(sched.game, sched.date)), _upto), _es, _upto)
+        P["team"] = _tm; ROSTER_LOG["source"] = "espn" if _es is not None else f"box scores (espn: {_why})"
+        print("rosters:", ROSTER_LOG)
+    except Exception as e:
+        import traceback; traceback.print_exc()
+        print(f"WARNING roster update skipped: {e!r}"); JOINED = {}
+P["mpg_season"] = (P.pid.map(smin) / P.gp).fillna(0)
 k = cfg.get("mpg_k", 10); P["mpg_est"] = (k * P.mpg_pre.fillna(10) + P.gp * P.mpg_season) / (k + P.gp)
 # expected minutes per team game (backtested rule, code/inseason_minutes.py -> data/inseason.json, session 5):
 #   m = w*(RW*last10 + (1-RW)*season_to_date) + (1-w)*preseason, w = n/(n+K), n = team games since joining, DNPs count 0;
@@ -202,6 +220,7 @@ if pg is not None and len(pg) and games is not None and len(games):
                      len(pl_), pl_.mean() if len(pl_) else 0.0, pl_.iloc[:5].mean() if len(pl_) else 0.0)
     R_ = pd.DataFrame.from_dict(rows_, orient="index", columns=["n", "std", "l10", "streak", "np", "std_p", "l5_p"])
     hit = P.pid.isin(R_.index)
+    moved = hit & (P.team != P.pid.map(last_team))   # on a new team, no game counted there yet: keep his usage on the old team till then
     for c_, cc in (("n_tm", "n"), ("std_tg", "std"), ("l10_tg", "l10"), ("streak", "streak"), ("np_c", "np"), ("std_p", "std_p"), ("l5_p", "l5_p")):
         P.loc[hit, c_] = P.loc[hit, "pid"].map(R_[cc]).values
     ngm = tgm.groupby("t").size()
@@ -219,12 +238,15 @@ if pg is not None and len(pg) and games is not None and len(games):
         _dnd |= set(zip(_b.game[_b.not_playing.fillna("").str.contains("INJ")], _b.player[_b.not_playing.fillna("").str.contains("INJ")]))
     _played = set(zip(xq.player[xq["min"] > 0], xq.game[xq["min"] > 0]))
     _tg = {t_: g_ for t_, g_ in tgm.groupby("t")}
-    P["hdnp"] = 0.0
+    P["hdnp"] = 0.0; _open_t = dict(zip(PL.key, PL.team))
     for i_ in P.index:
         t_ = P.at[i_, "team"]
         if t_ == "FA" or t_ not in _tg: continue
+        if moved[i_]: t_ = last_team[P.at[i_, "pid"]]
         n_ = int(P.at[i_, "n_tm"]) if hit[i_] else int(ngm.get(t_, 0)); pid_ = int(P.at[i_, "pid"]); nm_ = norm_name(str(P.at[i_, "name"]))
         g_ = _tg[t_]; g_ = g_[g_.k < n_]
+        if not hit[i_] and t_ != _open_t.get(P.at[i_, "key"]):   # joined in season: only games since he was first listed there
+            g_ = g_[g_.date >= JOINED.get(pid_, 99999999)]
         c_ = 0
         for gid_, d_ in zip(g_.game, g_.date):
             if (pid_, gid_) in _played or (gid_, pid_) in _dnd: continue
@@ -582,7 +604,9 @@ except Exception as e:
 UD = {}
 for _p, _d in det.reindex(columns=["box_delta_o", "box_delta_d", "rapm_delta"]).fillna(0.0).iterrows():
     if abs(_d).sum() > 1e-9: UD[int(_p)] = {"u": [round(float(_d.box_delta_o), 2), round(float(_d.box_delta_d), 2), round(float(_d.rapm_delta), 2)]}
-pl = P[(P.team != "FA") | (P.gp > 0)].copy()
+# released players stay in the file as FA even with 0 games: the app falls back to the preseason team for anyone missing (session 70)
+_keep = set(PL.key[PL.team != "FA"])
+pl = P[(P.team != "FA") | (P.gp > 0) | P.key.isin(_keep)].copy()
 pl["rating_delta"] = pl.rating - pl.rating_pre
 players = [{"k": row.key, "n": row["name"], "t": row.team, "pos": round(float(row.pos_est), 2) if pd.notna(row.pos_est) else 3.0,
             "r": round(float(row.rating), 2), "r_pre": round(float(row.rating_pre), 2), "gp": int(row.gp),
@@ -595,12 +619,13 @@ players = [{"k": row.key, "n": row["name"], "t": row.team, "pos": round(float(ro
             "miss": round(float(row.miss), 1), **({"inj": row.inj, "ret": row.ret, "ib": row.ib, "is": row.side_, "iu": row.iu} if row.status else {}),
             **({"dt": row.tier} if isinstance(row.get("tier"), str) else {}),              # role tier used (chart or user)
             **({"dc": row.tier_chart} if isinstance(row.get("tier_chart"), str) else {})}   # chart tier
-           for _, row in pl.sort_values("rating", ascending=False).iterrows() if row.team != "FA" or row.gp > 0]   # every rostered player (injured ones carry their status to the app)
+           for _, row in pl.sort_values("rating", ascending=False).iterrows()]   # every rostered player (injured ones carry their status to the app)
 latest = {"asof": asof, "season": S, "games_final": n_done, "games_parsed": n_parsed, "pace": round(pace, 1), "tau": round(float(tau), 2),
           "teams": teams, "players": players, "tonight": tonight, "upcoming": upcoming, "sims": a.sims,
           **({"sxl": SXL} if SXL else {}), "game_day": f"{str(game_day)[:4]}-{str(game_day)[4:6]}-{str(game_day)[6:]}", "depth": DEPTH,
           "cfg": {"gap_k": cfg["gap_k"], "sig": SIG, "hca": HCA, "hca_po": SIM.PO["hca_po"], "b2b": SIM.B2B["beta"]},
           "rem": [f"{h}-{w}" for h, w in zip(rem.home, rem.away)],   # remaining schedule (TBD Cup slots not included)
+          "rosters": ROSTER_LOG,
           "rem_rs": [round(float(x), 2) for x in remB],                # back-to-back adjustment per remaining game (home side)
           "generated_utc": dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%MZ")}
 def _finite(o):   # browsers reject NaN/Infinity in JSON (2026-10-06 outage): write them as null

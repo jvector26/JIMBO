@@ -33,6 +33,7 @@ jobs:
           python pipeline/nba_fetch.py schedule --season 2026
           python pipeline/nba_fetch.py games --season 2026
           python pipeline/nba_fetch.py injuries --season 2026
+          python pipeline/nba_fetch.py rosters --season 2026 || true   # on failure nightly.py falls back to box-score listings
           python pipeline/nba_fetch.py odds --season 2026 --date $(TZ=America/New_York date +%Y%m%d) || true
           for k in 1 2 3; do python pipeline/nba_fetch.py odds --season 2026 --date $(TZ=America/New_York date -d "+$k day" +%Y%m%d) || true; done   # lines for the Tonight tab's next days (ESPN posts them ~1 day ahead)
       - name: Depth chart (RealGM, preseason only; failures don't stop the run)
