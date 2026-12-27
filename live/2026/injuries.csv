@@ -1,5 +1,5 @@
 team,abbr,name,status,date,type,detail,side,return_date,comment
-Atlanta Hawks,ATL,Corey Kispert,Out,2026-12-27T19:02Z,out,,,2026-12-29,"Kispert ended Wednesday's 129-102 win over the Pistons with 16 points (5-8 FG, 4-7 3Pt, 2-2 FT) and five rebounds over 29 minutes."
+Atlanta Hawks,ATL,Corey Kispert,Out,2026-12-27T19:05Z,out,,,2026-12-29,Kispert (personal) has been ruled out for Sunday's game against the Spurs.
 Atlanta Hawks,ATL,Aaron Wiggins,Out,2026-12-19T21:43Z,out,Tendinitis,Left,2027-01-10,"Wiggins has been diagnosed with left Achilles tendinitis and will be re-evaluated in 10-14 days, Brad Rowland of the Locked On Podcast Network reports."
 Atlanta Hawks,ATL,Mouhamed Gueye,Out,2026-12-16T15:46Z,out,Fracture,Left,2027-01-07,Atlanta recalled Gueye (foot) from the G League's College Park Skyhawks on Tuesday.
 Atlanta Hawks,ATL,CJ McCollum,Out,2026-12-15T18:49Z,out,Strain,Left,2026-12-29,The Hawks announced Tuesday that McCollum (calf) has progressed to basketball activities and will be re-evaluated in approximately 10-to-14 days.
@@ -35,6 +35,10 @@ Golden State Warriors,GS,Stephen Curry,Day-To-Day,2026-12-27T00:52Z,day-to-day,,
 Golden State Warriors,GS,Moses Moody,Out,2026-12-11T01:09Z,out,Surgery,Left,2027-01-15,Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming weeks.
 Golden State Warriors,GS,Jimmy Butler III,Out,2026-12-11T01:02Z,out,Surgery,Right,2027-01-15,Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice within the next few weeks.
 Golden State Warriors,GS,Kristaps Porzingis,Out,2026-11-06T21:26Z,out,,,2027-01-02,Porzingis announced on his social media that he's stepping away from basketball.
+Indiana Pacers,IND,T.J. McConnell,Day-To-Day,2026-12-27T20:24Z,day-to-day,,Left,2026-12-27,McConnell (hamstring) is listed as questionable for Sunday's game against the Nuggets.
+Indiana Pacers,IND,Johnny Furphy,Day-To-Day,2026-12-27T20:21Z,day-to-day,,Right,2026-12-27,Furphy (knee) is listed as questionable for Sunday's game against the Nuggets.
+Indiana Pacers,IND,Aaron Nesmith,Out,2026-12-27T20:17Z,out,Soreness,Right,2026-12-29,Nesmith (ankle) has been ruled out for Sunday's game against the Nuggets.
+Indiana Pacers,IND,Pascal Siakam,Out,2026-12-27T20:09Z,out,,,2026-12-29,Siakam (personal) has been ruled out for Sunday's game at Denver.
 Indiana Pacers,IND,Tyrese Haliburton,Out,2026-12-19T00:26Z,out,Strain,Left,2027-01-09,"Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
 Indiana Pacers,IND,Quenton Jackson,Out,2026-12-04T18:42Z,out,Fracture,,2027-03-02,"Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star."
 Indiana Pacers,IND,Ben Sheppard,Out,2026-10-28T21:41Z,out,,Left,2027-01-02,"Head coach Rick Carlise confirmed Sheppard will miss ""months"" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports."
@@ -81,7 +85,7 @@ Orlando Magic,ORL,Goga Bitadze,Out,2026-12-20T20:01Z,out,Ruptured,Left,2027-10-0
 Orlando Magic,ORL,Noah Penda,Out,2026-12-15T22:37Z,out,Strain,Right,2027-01-06,Penda (hamstring) has been ruled out for Wednesday's game against Cleveland.
 Orlando Magic,ORL,Jonathan Isaac,Out,2026-12-15T22:34Z,out,Not Specified,Left,2026-12-29,Isaac (knee) won't play Wednesday versus the Cavs.
 Orlando Magic,ORL,Izaiyah Nelson,Out,2026-12-11T04:48Z,out,Surgery,Left,2027-01-01,"Nelson recently underwent a second surgery on his left ankle and is without a timetable for a return, Jason Beede of the Orlando Sentinel reports."
-Philadelphia 76ers,PHI,Joel Embiid,Out,2026-12-27T01:16Z,out,Sprain,Left,2026-12-29,Embiid (ankle) is listed as questionable for Sunday's game versus the Clippers.
+Philadelphia 76ers,PHI,Joel Embiid,Out,2026-12-27T01:16Z,out,Sprain,Left,2026-12-27,Embiid (ankle) is listed as questionable for Sunday's game versus the Clippers.
 Philadelphia 76ers,PHI,Ariel Hukporti,Out,2026-10-06T19:17Z,out,Surgery,Right,2027-10-01,"Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN."
 Phoenix Suns,PHX,Dillon Brooks,Out,2026-12-24T00:34Z,out,Strain,Left,2026-12-30,"Brooks remains week-to-week in his recovery from a left knee strain, Hayden Cilley of ClutchPoints.com reports."
 Phoenix Suns,PHX,Koa Peat,Out,2026-12-24T00:29Z,out,,Left,2026-12-30,"Peat (ankle) remains week-to-week in his recover from a left ankle boney edema, Hayden Cilley of ClutchPoints.com reports."
@@ -93,6 +97,7 @@ Portland Trail Blazers,POR,Shaedon Sharpe,Out,2026-08-24T20:23Z,out,Surgery,Righ
 Sacramento Kings,SAC,Leaky Black,Out,2026-12-26T22:02Z,out,Soreness,Left,2026-12-29,Black (ankle) won't play in Sunday's game against the Jazz.
 Sacramento Kings,SAC,Keegan Murray,Out,2026-12-24T01:01Z,out,,Left,2026-12-31,"Murray will miss at least one more week as he continues to recover from a left ankle injury, Sean Cunningham of Fox 40 Sacramento reports."
 Sacramento Kings,SAC,Ben Simmons,Out,2026-10-21T04:22Z,out,Surgery,Right,2027-10-01,"Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports."
+San Antonio Spurs,SA,Stephon Castle,Day-To-Day,2026-12-27T20:48Z,day-to-day,Bruise,Right,2026-12-27,"Castle ended Wednesday's 94-90 victory over the Nets with 14 points (4-10 FG, 3-6 3Pt, 3-6 FT), one rebound, seven assists and two steals across 33 minutes."
 San Antonio Spurs,SA,Jordan McLaughlin,Day-To-Day,2026-12-27T18:23Z,day-to-day,,,2026-12-27,"McLaughlin (illness) has been downgraded to doubtful for Sunday's game against the Hawks, Matt Guzman of SI.com reports."
 San Antonio Spurs,SA,Victor Wembanyama,Out,2026-12-27T18:21Z,out,Sprain,Left,2026-12-29,"Wembanyama (ankle) has been ruled out for Sunday's game against the Hawks, Matt Guzman of SI.com reports."
 San Antonio Spurs,SA,Maliq Brown,Day-To-Day,2026-12-22T16:11Z,day-to-day,,Left,2026-12-27,"Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound across 10 minutes off the bench in Saturday's 102-98 preseason loss to the Suns."
