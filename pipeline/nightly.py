@@ -4,7 +4,7 @@ usage, user overrides) -> team strengths -> simulate the rest of the season on t
   python pipeline/nightly.py --season 2026 [--asof 2026-11-15] [--sims 10000]
 Replay/testing: --state state/2025_replay --parsed DIR --schedule-from-parsed (uses DIR/games_{S}.parquet as schedule)
 """
-import argparse, datetime as dt, json, os, re, sys, unicodedata, numpy as np, pandas as pd
+import argparse, datetime as dt, glob, json, os, re, sys, unicodedata, numpy as np, pandas as pd
 from scipy.stats import norm
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "model")); sys.path.insert(0, os.path.join(ROOT, "pipeline"))
@@ -90,7 +90,7 @@ _DC = cfg.get("depth")
 _PL_pre_depth = PL.copy()
 try:
     if _DC and "m0" in PL and os.path.isdir(os.path.join(live, "depth")):
-        import glob, depth_chart as DCH
+        import depth_chart as DCH
         _first = int(sched.date.min()) if len(sched) else 99999999
         _cut = min(asof_i, _first)   # the opening-day chart counts (2026-10-20: the 10-19 evening chart still had Kevin Porter Jr., waived that night)
         _fs = [f for f in sorted(glob.glob(os.path.join(live, "depth", "realgm_*.html.gz"))) if int(os.path.basename(f)[7:15]) <= _cut]
@@ -177,7 +177,12 @@ if pg is not None and len(pg):
     P["team"] = P.pid.map(last_team).fillna(P.team)
     newp = last_team.index.difference(P.pid)            # played this season but not in the state
     if len(newp):
-        P = pd.concat([P, pd.DataFrame({"key": ["p%d" % p for p in newp], "player": newp, "pid": newp, "name": "",
+        try:                                            # names from the box scores (session 71); also used to match injuries
+            _bn = pd.concat([pd.read_csv(f, usecols=["game", "player", "name"]) for f in sorted(glob.glob(os.path.join(live, "box", "*.csv.gz")))])
+            _bn = _bn.dropna(subset=["name"]).sort_values("game").drop_duplicates("player", keep="last").set_index("player").name
+        except Exception as e:
+            print(f"WARNING signing names skipped: {e!r}"); _bn = pd.Series(dtype=object)
+        P = pd.concat([P, pd.DataFrame({"key": ["p%d" % p for p in newp], "player": newp, "pid": newp, "name": _bn.reindex(newp).fillna("").values,
                                         "team": last_team[newp].values, "rating": r.reindex(newp).fillna(SL * cfg["unrated"]).values,
                                         "rating_pre": SL * cfg["unrated"], "mpg_pre": 10.0, "avail_pre": .6,
                                         "pos_est": 3.0, "hustle": 0.0})], ignore_index=True)

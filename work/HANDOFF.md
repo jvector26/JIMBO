@@ -7,6 +7,11 @@ Design spec (Claude Doc): https://claude.ai/code/artifact/e5eebcf8-5649-4c33-b97
 To start a chat: say "continue JIMBO". Claude attaches jvector26/JIMBO, runs work/setup.sh, reads this file (repo CLAUDE.md says the same).
 The claude.ai project doc HANDOFF-3.md only points here; this file is the one source.
 
+## SESSION 71 (2026-12-27, user: players shown as "p1642578") -- BUG FIX
+Players who first play after the opener are added by nightly.py with key p<id>; their name was hardcoded blank, so the app showed the key and
+injury-report matching (by name) could never hit them. Now the name comes from the latest box score. Fixed: John Ukomadu WAS, Zack Austin CLE,
+Tyreke Key TOR, Jonas Aidoo UTA. No rating or minutes changes. Their position is still the 3.0 (SF) placeholder.
+
 ## SESSION 70 (2026-12-26, user: "How are we picking up roster changes? Gary Trent Jr ... still showing a buck" -> "let's do this fix") -- SHIPPED
 In season a player's team used to be the team he last PLAYED for (games before today): moves a day late, non-playing movers never moved,
 released players kept minutes. Now pipeline/rosters.py, every run: ESPN rosters (nba_fetch.py rosters -> live/2026/rosters.csv + rosters_hist/)
