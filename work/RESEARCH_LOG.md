@@ -2266,3 +2266,16 @@ A. Game backtest (base 13.4553), one added term: hinge above 80th pct 3PA volume
 B. Raw season rating, first 28 games -> rest (n 3,719): keeps 3PT volume .95, accuracy .22, rim .71, assists .93, total .66 (12-20 mpg .48, 28+ .76).
 C. Raw point's worth in rest-of-season margins: volume .85 (.13), accuracy 1.51 (.24), everything else .86 (.05); no bend (weak test, se .75).
 Read: 3PT not over-weighted; hot accuracy fades; low-minute season ratings are noisy across skills. Only 22 past cases with a 3PT part >= 2.5.
+
+## TURNOVERS VS TOUCHES (ball security)  [2026-12-29, session 72] -> FAILS THE BAR, MODEL UNCHANGED
+User: ball security penalizes high-usage players and helps players who never touch the ball; adjust for usage or touches? Prereg
+code/tovtouch/PREREG.md (committed before results); tovtouch_test.py (arg: site_Data checkout), results.txt. 13,206 games, base 13.4553.
+Touches explain 37-55% of turnover rate among regulars. rel = extra price on the EXPECTED part (0 = priced right, -1 = forgive).
+| test | dLOSO | rel (se) | t | halves t | paired t | seasons better |
+| MAIN expected from touches | -0.0013 | -0.45 (.24) | -1.9 | -1.5 / -1.5 | -0.3 | 5/11 |
+| expected from touches + assists | +0.0020 | -0.25 (.26) | -1.0 | +0.7 / -1.3 | +0.9 | 5/11 |
+| expected from usage (repeat of Sept) | +0.0048 | +0.10 (.30) | 0.3 | +1.7 / -0.3 | +1.7 | 4/11 |
+| low-touch players' credit | +0.0013 | -0.22 (.33) | -0.7 | -0.7 / -0.4 | +1.0 | 5/11 |
+Full swaps (forgive all expected TOV): touches +0.0010 (paired t 0.0), touches+ast +0.0083, usage +0.0260 (t +2.0). Turnovers per touch instead of
+per 100: +0.0046 (league level 2.7 per 100 approximated). Dropping ball security: +0.0620.
+READ: usage adjustment is out. Touches lean the user's way in both halves but do not improve prediction. Retest MAIN after 2026-27.

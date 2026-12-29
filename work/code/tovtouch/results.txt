@@ -1,0 +1,25 @@
+season-rows with 500+ poss and no touches: 0
+window for 2015: slope tov/touch 0.0273, R2 touches 0.37, touches+ast 0.44, usage 0.38
+window for 2016: slope tov/touch 0.0299, R2 touches 0.43, touches+ast 0.51, usage 0.38
+window for 2017: slope tov/touch 0.0320, R2 touches 0.48, touches+ast 0.52, usage 0.41
+window for 2018: slope tov/touch 0.0316, R2 touches 0.48, touches+ast 0.54, usage 0.43
+window for 2019: slope tov/touch 0.0339, R2 touches 0.51, touches+ast 0.56, usage 0.49
+window for 2020: slope tov/touch 0.0363, R2 touches 0.54, touches+ast 0.58, usage 0.54
+window for 2021: slope tov/touch 0.0369, R2 touches 0.53, touches+ast 0.56, usage 0.51
+window for 2022: slope tov/touch 0.0384, R2 touches 0.55, touches+ast 0.57, usage 0.50
+window for 2023: slope tov/touch 0.0381, R2 touches 0.54, touches+ast 0.54, usage 0.51
+window for 2024: slope tov/touch 0.0360, R2 touches 0.50, touches+ast 0.51, usage 0.51
+window for 2025: slope tov/touch 0.0381, R2 touches 0.52, touches+ast 0.53, usage 0.52
+rebuild check: corr with stored f:o_tov 0.99962, scale 0.4424
+games 13206 of 13206
+base LOSO 13.4553
+S2 turnovers per touch instead of turnovers per 100 (both free): dLOSO +0.0046, paired t +0.4, better in 5/11 (own t 11.3)
+                            test   dLOSO     rel     se       t  t_15-19  t_20-25  paired_t  seas_better/11
+      MAIN expected from touches -0.0013 -0.4530 0.2405 -1.8835  -1.5075  -1.4892   -0.3343               5
+S4 expected from touches+assists  0.0020 -0.2489 0.2585 -0.9628   0.6995  -1.3327    0.8775               5
+          S5 expected from usage  0.0048  0.1029 0.3028  0.3399   1.6610  -0.3254    1.7265               4
+    S3 low-touch x ball security  0.0013 -0.2177 0.3254 -0.6689  -0.6768  -0.4005    1.0443               5
+S1 full swap, forgive all turnovers expected from touches: dLOSO +0.0010, paired t +0.0, better in 5/11
+S1 full swap, forgive all turnovers expected from touches+ast: dLOSO +0.0083, paired t +0.7, better in 4/11
+S1 full swap, forgive all turnovers expected from usage: dLOSO +0.0260, paired t +2.0, better in 4/11
+(for scale: drop ball security completely: +0.0620)

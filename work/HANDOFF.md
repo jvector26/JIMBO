@@ -7,6 +7,14 @@ Design spec (Claude Doc): https://claude.ai/code/artifact/e5eebcf8-5649-4c33-b97
 To start a chat: say "continue JIMBO". Claude attaches jvector26/JIMBO, runs work/setup.sh, reads this file (repo CLAUDE.md says the same).
 The claude.ai project doc HANDOFF-3.md only points here; this file is the one source.
 
+## SESSION 72 (2026-12-29, user: ball security punishes high usage / flatters non-handlers; "Both!") -- TEST FAILS, DISPLAY SHIPPED
+Touches split fails the bar (t -1.9, right sign in both halves, paired t -0.3; RESEARCH_LOG "TURNOVERS VS TOUCHES"; retest after 2026-27). Model unchanged.
+Display: bar renamed **Turnover cost** (key still ball_security); new line **Ball security for his role** = expected - actual TOV per 100, expected =
+league + .080 x (FGA+.44FTA vs lg) + .190 x (AST vs lg) (code/tovtouch/role_fit.py: 2021-25, 1500+ poss, R2 .62, y2y r .74). Not in the rating.
+Shown under the bars on This season (rank among 500+ poss) and in the Turnover cost drill-down on Rating (last season, 1500+ poss).
+Known lean: top offensive rebounders (mostly bigs) run ~0.35 worse than expected (offensive fouls, screens).
+Code: tools/turnover_role_patch.py (applied to site AND template; do not reapply). Test: work/code/tests/turnover_role_test.py SITE_DIR. "Build 12-29".
+
 ## SESSION 71 (2026-12-27, user: players shown as "p1642578") -- BUG FIX
 Players who first play after the opener are added by nightly.py with key p<id>; their name was hardcoded blank, so the app showed the key and
 injury-report matching (by name) could never hit them. Now the name comes from the latest box score. Fixed: John Ukomadu WAS, Zack Austin CLE,
@@ -639,6 +647,7 @@ defensive on/off-heavy ratings (2026-11-02, Clingan; tail res_d>1.5 t -1.7, lean
 user: leave it; retest after 2026-27) | home court recency/level (2026-11-01; level set to 2.0 by user judgment; recency variants = constant; 2.1 vs 2.54 t -2.24, 2.0 t -1.94, all from
 2020-25; JIMBO home +0.94 vs DK line on 88 games; retest level after 2026-27).
 Hustle leftovers (2026-12-17, session 67; joint ridge bundle of all of these fails too, open-3 share retest after 2026-27): screen assists, off box outs worse; off loose balls / def speed pass vs plain base but t 2.1 / 2.3 on top of hustle |
+Turnovers adjusted for touches or usage (2026-12-29, session 72: touches t -1.9, paired -0.3; retest touches after 2026-27) |
 Offensive tracking (2026-12-17, session 67): potential assists / assist pts / secondary assists, drives, touches, time of possession, 3PM over
 defender-distance expectation all fail; open-3 share passes game level (t 3.9, secondary) but preseason worse (8.614 -> 8.669) |
 Deflections (2026-12-17, session 67: alone t 1.9, non-steal t 1.9, on top of lbr+cont3 t 0.5 and LOSO worse) |

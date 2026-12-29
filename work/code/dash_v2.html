@@ -531,6 +531,9 @@ body.pvopen #gv{display:none}
 .seg button[aria-pressed="true"]{background:var(--black);color:#fff}
 .rkf{font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border:1.5px solid var(--black);border-radius:4px;background:var(--surface);color:var(--ink);cursor:pointer}
 .rkf[aria-pressed="true"]{background:var(--black);color:#fff}
+.rolel{margin-top:12px;padding-top:10px;border-top:1.5px solid var(--black)}
+.rolel>div{display:flex;justify-content:space-between;gap:12px}
+.rolel .note{margin:4px 0 0}
 .sea-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
 .sea-ctl .seg:last-child{margin-left:auto}
 .stiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:640px}
@@ -973,7 +976,7 @@ const E=makeEngine(D), M=D.meta, TEAMS=E.TEAMS, NSIM=APP&&APP.nsim||10000;
 const PURE=M.blend.wm>=0.999&&!M.blend.wa;
 const COMPS=M.components.concat(['lineup_o','lineup_d']);
 const LABEL={three_pt:'Three-point shooting', rim_finishing:'Rim finishing', pullup_mid:'Pull-ups and midrange', foul_drawing:'Foul drawing',
-  self_creation:'Self-creation', playmaking:'Playmaking', ball_security:'Ball security', off_rebounding:'Offensive rebounding',
+  self_creation:'Self-creation', playmaking:'Playmaking', ball_security:'Turnover cost', off_rebounding:'Offensive rebounding',
   def_rebounding:'Defensive rebounding', rim_protection:'Rim protection', perimeter_def:'Perimeter defense', hustle:'Loose balls recovered', lineup:'Lineup impact', lineup_o:'Lineup impact, offense', lineup_d:'Lineup impact, defense',
   aging:'Age curve', returner:'Return from missed season', base:'Rookie or newcomer baseline', season:"This season's games"};
 const PARTS=COMPS.concat(['hustle','aging','returner','base','season']);
@@ -1330,7 +1333,7 @@ let sortKey='wa', sortAsc=false, shown=50;
 // players table (session 46 rebuild): top / worst skill from the box-score skills + loose balls + lineup impact
 const SKPOOL=M.components.concat(['hustle','lineup_o','lineup_d']);
 const SKS={three_pt:'3PT shooting', rim_finishing:'Rim finishing', pullup_mid:'Pull-up / mid', foul_drawing:'Foul drawing', self_creation:'Self-creation',
-  playmaking:'Playmaking', ball_security:'Ball security', off_rebounding:'Off rebounding', def_rebounding:'Def rebounding', rim_protection:'Rim protection',
+  playmaking:'Playmaking', ball_security:'Turnover cost', off_rebounding:'Off rebounding', def_rebounding:'Def rebounding', rim_protection:'Rim protection',
   perimeter_def:'Perimeter D', hustle:'Loose balls', lineup_o:'Lineup O', lineup_d:'Lineup D'};
 function topWorst(r){ if(r.p.fx!=null) return [null,null]; let t=null,w=null;
   SKPOOL.forEach(c=>{ const v=r.parts[c]; if(v==null) return; if(!t||v>t[1]) t=[c,v]; if(!w||v<w[1]) w=[c,v]; }); return [t,w]; }
@@ -1787,7 +1790,7 @@ function vgCalib(rows){
   return `<div class="vgtiles"><div class="vgt"><span class="vgk">Brier score</span><span class="vgv">${BJ.toFixed(3)} <small>vs ${BV.toFixed(3)}</small></span><span class="note">JIMBO vs the line; lower is better (a coin flip scores .250)</span></div></div>
     <div class="cleg"><span><i style="background:var(--magenta)"></i>JIMBO</span><span><i style="background:var(--surface);border:2px solid var(--ink);box-sizing:border-box"></i>Vegas line</span><span>dashed: perfect calibration</span></div>
     <div class="cchart" style="max-width:420px"><svg id="${id}" viewBox="0 0 ${W} ${Hh}" width="100%" style="touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer" role="img" aria-label="Calibration: predicted home win chance vs how often the home team won, JIMBO and the Vegas line">${g}</svg></div><p class="note vgread" style="user-select:none;-webkit-user-select:none">${esc(base)}</p>
-    <p class="note">Games are grouped by the home team's predicted chance in 10% steps; each dot sits at the average chance in its group, sized by games, with a 95% range. A well calibrated forecast stays on the diagonal. The line's chance comes from its spread the same way JIMBO's comes from its margin (σ ${M.sig} points). Expect wide ranges until a few hundred games. <span style="opacity:.6">Build 12-22.</span></p>`;
+    <p class="note">Games are grouped by the home team's predicted chance in 10% steps; each dot sits at the average chance in its group, sized by games, with a 95% range. A well calibrated forecast stays on the diagonal. The line's chance comes from its spread the same way JIMBO's comes from its margin (σ ${M.sig} points). Expect wide ranges until a few hundred games. <span style="opacity:.6">Build 12-29.</span></p>`;
 }
 function renderVegas(){
   const el=$('vegas'); if(!el) return;
@@ -1975,6 +1978,19 @@ function skRaw(f,h){ // actual last-season stat for one feature: [text, league t
     case 'd_opprim': return [`${fmt(x.d_opprim,1)} rim points allowed per 100 vs average`,'opponents finishing at the rim while he plays (lower is better)'];
     case 'd_oppxq': return [`${fmt(x.d_oppxq,1)} expected points allowed per 100 vs average`,'from where opponents shoot while he plays (lower is better)'];
   } return null; }
+// ball security for his role (2026-12-29): turnovers vs what his shots and assists predict; display only, not in the rating
+const ROLEB={load:0.080, ast:0.190}, rolePools={};
+function roleTov(cols,row,L){ const x={}; cols.forEach((c,i)=>x[c]=row[i]); const po=x.poss_off/100; if(!(po>0)) return null;
+  const load=(x.fg3a+x.rim_fga+x.mid_fga+0.44*x.fta)/po, ll=L.fg3a+L.rim_fga+L.mid_fga+0.44*L.fta;
+  const act=x.tov/po, exp=Math.max(0,L.tov+ROLEB.load*(load-ll)+ROLEB.ast*(x.ast/po-L.ast)); return {act,exp,d:exp-act,poss:x.poss_off}; }
+function rolePool(kind){ if(rolePools[kind]) return rolePools[kind]; const min=kind==='sea'?500:1500;
+  const all=kind==='sea'?SZ.players.filter(q=>q.sx).map(q=>roleTov(SZ.sxl.cols,q.sx,SZ.sxl.lg)):Object.values(D.hist).filter(h=>h.raw).map(h=>roleTov(M.raw.cols,h.raw,M.raw.lg));
+  return rolePools[kind]=all.filter(q=>q&&q.poss>=min).map(q=>q.d); }
+function roleHTML(kind,o,when){ if(!o) return ''; const pool=rolePool(kind), min=kind==='sea'?500:1500, small=o.poss<min;
+  const pc=pool.length?Math.round(pool.filter(v=>v<o.d).length/pool.length*100):null, a=Math.abs(o.d).toFixed(1);
+  const say=a==='0.0'?'About what you would expect':`${a} ${o.d>0?'fewer':'more'} than expected`;
+  return `<div class="rolel" data-role="${kind}"><div><b>Ball security for his role</b><b class="num ${a==='0.0'?'':cls(o.d)}">${a==='0.0'?'0.0':fmt(o.d)}</b></div>
+    <p class="note">${say}: ${o.act.toFixed(1)} turnovers per 100 ${when}, ${o.exp.toFixed(1)} expected from his shots and assists. ${small?'Small sample, so no ranking yet.':pc!=null?`Better than ${pc}% of players.`:''} Doesn't count toward his rating.</p></div>`; }
 function skDetail(c,p){
   const pa=(P.rows.find(x=>x.p.k===p.k)||{}).parts||{}, h=D.hist[p.k], R=M.raw;
   const li=h?h.s.indexOf(R?R.y:-1):-1, yl=R?seasonLbl(R.y):'last season';
@@ -1999,7 +2015,7 @@ function skDetail(c,p){
   const acc=['three_pt','rim_finishing','pullup_mid','foul_drawing'].includes(c)?' Accuracy counts makes above average on his attempts, so few attempts add little either way.':'';
   const byS=h&&h.s&&h.s.length?`<p class="skby"><button class="linkbtn" data-pvmode="${c}">See ${LABEL[c].toLowerCase()} by season ↓</button></p>`:'';
   return byS+`<table><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup><thead><tr><th>Stat</th><th>Projection</th><th>${yl}</th><th class="skst">${yl} actual</th></tr></thead><tbody>${rows}</tbody></table>
-    <p class="note">Points per 100 each stat adds. Projection: last three seasons, newest counts most. ${yl}: that season alone.${acc}${n3}${nl}</p>`;
+    <p class="note">Points per 100 each stat adds. Projection: last three seasons, newest counts most. ${yl}: that season alone.${acc}${n3}${nl}</p>${c==='ball_security'&&li>=0&&h.raw&&R?roleHTML('last',roleTov(R.cols,h.raw,R.lg),`in ${yl}`):''}`;
 }
 function skillBars(pa,p){
   const cs=PARTS.filter(c=>pa[c]!=null&&Math.abs(pa[c])>=0.005).sort((a,b)=>pa[b]-pa[a]); if(!cs.length) return '';
@@ -2244,7 +2260,7 @@ function seasHTML(k){
       return `<li class="skr tap${brk}${op?' open':''}" data-ssk="${c}" role="button" tabindex="0" aria-expanded="${op}"><span class="skl">${LABEL[c]}<span class="chev" aria-hidden="true">▸</span></span><span class="skb"><span class="skz" style="left:${zz}%"></span><span class="skf" style="${pos?`left:${zz}%`:`left:${zz-w}%`};width:${Math.max(w,0.6)}%;background:var(--c-${c})"></span></span><b class="skv ${cls(v)}">${fmt(v,2)}</b></li>${det}`; }).join('');
     const gl=Object.entries(gsum).map(([g,v])=>`<span>${g} <b class="num ${cls(v)}">${fmt(v,2)}</b></span>`).join('')
       +(Math.abs(XL.k)>=0.005?`<span>League re-centering <b class="num ${cls(XL.k)}">${fmt(XL.k,2)}</b></span>`:'');
-    out+=sec("What's in his season rating",`<div class="sbsum">${gl}</div><ol class="sk">${bars}</ol>
+    out+=sec("What's in his season rating",`<div class="sbsum">${gl}</div><ol class="sk">${bars}</ol>${roleHTML('sea',roleTov(XL.cols,z.sx,L),'this season')}
       <p class="note" style="margin:8px 0 0">Points per 100 each skill adds this season vs an average player, best to worst; tap a skill for the box stats behind it (Pts = points per 100). Whole season box score (${Math.round(x.poss_off)} off / ${Math.round(x.poss_def)} def possessions), not the game filter above; same weights as his projection.</p>`,
       `<span class="num ${cls(z.sr)}" style="font-size:18px;font-weight:700">${fmt(z.sr,2)}</span>`);
     // season totals: the counting stats behind it
