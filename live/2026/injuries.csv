@@ -1,9 +1,9 @@
 team,abbr,name,status,date,type,detail,side,return_date,comment
-Atlanta Hawks,ATL,Jalen Johnson,Out,2026-12-28T22:30Z,out,Sprain,Left,2026-12-31,Johnson (ankle) has been ruled out for Tuesday's game against the Bulls.
+Atlanta Hawks,ATL,Mouhamed Gueye,Out,2026-12-28T23:11Z,out,Fracture,Left,2027-01-11,"Gueye (foot) will be re-evaluated in approximately two weeks, Brad Rowland of the Locked On Podcast Network reports."
+Atlanta Hawks,ATL,Aaron Wiggins,Out,2026-12-28T23:11Z,out,Tendinitis,Left,2027-01-07,"Wiggins (left Achilles tendinitis) is progressing in his rehabilitation and will be re-evaluated in approximately seven to 10 days, per Brad Rowland of the Locked On Podcast Network."
+Atlanta Hawks,ATL,Jalen Johnson,Out,2026-12-28T23:10Z,out,Sprain,Left,2027-01-07,"Johnson (ankle) has progressed to on-court activities and he'll be re-evaluated in 7-10 days, Brad Rowland of the Locked On Podcast Network reports."
 Atlanta Hawks,ATL,Corey Kispert,Day-To-Day,2026-12-28T22:20Z,day-to-day,,,2026-12-29,Kispert (personal) is listed as questionable for Tuesday's game against Chicago.
 Atlanta Hawks,ATL,CJ McCollum,Out,2026-12-28T22:17Z,out,Strain,Left,2026-12-29,McCollum (calf) is listed as questionable for Tuesday's game against the Bulls.
-Atlanta Hawks,ATL,Mouhamed Gueye,Out,2026-12-28T15:24Z,out,Fracture,Left,2027-01-11,Atlanta recalled Gueye (foot) from the G League's College Park Skyhawks on Sunday.
-Atlanta Hawks,ATL,Aaron Wiggins,Out,2026-12-19T21:43Z,out,Tendinitis,Left,2027-01-10,"Wiggins has been diagnosed with left Achilles tendinitis and will be re-evaluated in 10-14 days, Brad Rowland of the Locked On Podcast Network reports."
 Atlanta Hawks,ATL,Asa Newell,Out,2026-11-17T21:16Z,out,,Left,2027-03-17,"Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, Brad Rowland of the Locked On Podcast Network reports."
 Atlanta Hawks,ATL,Henri Veesaar,Out,2026-09-21T19:50Z,out,,Right,2027-07-01,"Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday."
 Brooklyn Nets,BKN,Nolan Traore,Out,2026-11-23T15:22Z,out,Strain,Right,2027-01-27,"Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports."
@@ -47,8 +47,8 @@ LA Clippers,LAC,Bradley Beal,Out,2026-10-15T01:03Z,out,Inflammation,Right,2026-1
 LA Clippers,LAC,Jordan Miller,Out,2026-08-26T20:04Z,out,Surgery,Left,2027-03-02,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
 Los Angeles Lakers,LAL,Cameron Carr,Day-To-Day,2026-12-28T15:55Z,day-to-day,Bruise,Right,2026-12-29,"Carr (hip) is out for Sunday's game against the Grizzlies, Thuc Nhi Nguyen of the Los Angeles Times reports."
 Los Angeles Lakers,LAL,Luka Doncic,Day-To-Day,2026-12-28T15:27Z,day-to-day,Bruise,Right,2026-12-29,"Doncic (quadriceps) has been ruled out for Sunday's game against the Grizzlies, Thuc Nhi Nguyen of the Los Angeles Times reports."
-Memphis Grizzlies,MEM,Kris Murray,Day-To-Day,2026-12-28T15:48Z,day-to-day,Soreness,,2026-12-29,Murray (back) is out for Sunday's game against the Lakers.
-Memphis Grizzlies,MEM,Quinten Post,Out,2026-12-27T21:08Z,out,Sprain,Left,2026-12-29,Post (ankle) has been ruled out for Sunday's game against the Lakers.
+Memphis Grizzlies,MEM,Quinten Post,Out,2026-12-28T23:28Z,out,Sprain,Left,2027-01-03,Post (ankle) has been ruled out for Tuesday's game against the Spurs.
+Memphis Grizzlies,MEM,Kris Murray,Day-To-Day,2026-12-28T23:21Z,day-to-day,Soreness,,2026-12-29,Murray (back) is questionable for Tuesday's game versus the Spurs.
 Memphis Grizzlies,MEM,Karim Lopez,Out,2026-12-21T19:11Z,out,Strain,Right,2027-01-02,Lopez (hamstring) has been ruled out for Monday's game at New Orleans.
 Memphis Grizzlies,MEM,Lawson Lovering,Day-To-Day,2026-12-15T15:22Z,day-to-day,Sprain,Right,2026-12-28,Lovering will come off the bench in Tuesday's tilt with the 76ers.
 Memphis Grizzlies,MEM,Ty Jerome,Out,2026-12-10T19:22Z,out,Strain,Right,2027-01-05,"Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports."
@@ -66,10 +66,7 @@ Minnesota Timberwolves,MIN,Anthony Edwards,Out,2026-12-24T19:06Z,out,Surgery,Rig
 New York Knicks,NY,Tyler Nickel,Day-To-Day,2026-12-28T16:36Z,day-to-day,,Left,2026-12-29,"Nickel recorded 11 points (3-11 FG, 1-9 3Pt, 4-5 FT), two rebounds and two steals in 21 minutes during Tuesday's 148-98 preseason loss to the Raptors."
 New York Knicks,NY,Mohamed Diawara,Out,2026-12-26T21:39Z,out,Strain,Left,2026-12-30,Diawara (calf) has been ruled out for Sunday's game against the Nets.
 New York Knicks,NY,Miles McBride,Out,2026-12-26T21:36Z,out,,Left,2026-12-30,McBride (groin) has been ruled out for Sunday's game against Brooklyn.
-Oklahoma City Thunder,OKC,Isaiah Hartenstein,Day-To-Day,2026-12-27T23:21Z,day-to-day,Soreness,,2026-12-29,Hartenstein (back) has been ruled out for Sunday's game against the Rockets.
-Oklahoma City Thunder,OKC,Shai Gilgeous-Alexander,Day-To-Day,2026-12-27T23:21Z,day-to-day,Sprain,Right,2026-12-29,Gilgeous-Alexander (ankle) has been ruled out for Sunday's game against the Rockets.
-Oklahoma City Thunder,OKC,Alex Caruso,Day-To-Day,2026-12-27T23:21Z,day-to-day,Soreness,Left,2026-12-29,Caruso is out for Sunday's game against the Rockets due to left ankle soreness.
-Oklahoma City Thunder,OKC,Jaylin Williams,Out,2026-12-26T23:28Z,out,,,2026-12-29,Williams (illness) won't play in Sunday's game against the Rockets.
+Oklahoma City Thunder,OKC,Jaylin Williams,Out,2026-12-28T23:19Z,out,,,2027-01-06,Williams (illness) is out for Tuesday's game against the Bucks.
 Oklahoma City Thunder,OKC,Ajay Mitchell,Out,2026-12-19T19:23Z,out,,Left,2027-10-01,"The Thunder announced that Mitchell suffered a torn ACL and MCL in his left knee and will miss the remainder of the season, Shams Charania of ESPN reports."
 Oklahoma City Thunder,OKC,Jalen Williams,Out,2026-11-23T18:43Z,out,Fracture,Left,2027-03-02,"Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report."
 Oklahoma City Thunder,OKC,Thomas Sorber,Out,2026-11-18T00:01Z,out,,,2027-01-31,"Sorber underwent an arthroscopic knee procedure Tuesday to address inflammation at the patellofemoral joint in his right knee, and he's expected to return to on-court activities in 6-8 weeks, Steve McGehee of News 9 Oklahoma City reports."
@@ -102,8 +99,6 @@ San Antonio Spurs,SA,Jayden Quaintance,Out,2026-12-14T22:27Z,out,Surgery,Right,2
 San Antonio Spurs,SA,De'Aaron Fox,Out,2026-12-14T17:28Z,out,Strain,Right,2027-01-06,"Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports."
 San Antonio Spurs,SA,Keldon Johnson,Out,2026-12-10T16:22Z,out,Strain,Right,2027-01-01,"Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports."
 Toronto Raptors,TOR,Scottie Barnes,Out,2026-12-28T19:09Z,out,,Right,2027-01-05,"Barnes (right knee strain) has resumed on-court activities as part of his return-to-play progression and will be re-evaluated in one week, per Marc J. Spears of ESPN.com."
-Toronto Raptors,TOR,Nate Bittle,Day-To-Day,2026-12-28T17:03Z,day-to-day,Inflammation,Right,2026-12-28,Bittle (shin) has been downgraded to probable for Monday's game against New Orleans.
-Toronto Raptors,TOR,Jamison Battle,Day-To-Day,2026-12-27T21:21Z,day-to-day,,Left,2026-12-28,"Battle (ankle) is listed as questionable for Monday's game against the Pelicans, Vivek Jacob of the Raptors' official site reports."
 Toronto Raptors,TOR,Trayce Jackson-Davis,Out,2026-12-27T21:19Z,out,Sprain,Left,2026-12-30,"Jackson-Davis (ankle) has been ruled out for Monday's game against New Orleans, Vivek Jacob of the Raptors' official site reports."
 Toronto Raptors,TOR,Kawhi Leonard,Out,2026-12-17T19:26Z,out,Surgery,Left,2027-02-26,"Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swelling, NBA reporter Marc Stein reports."
 Utah Jazz,UTAH,Jusuf Nurkic,Day-To-Day,2026-12-28T15:24Z,day-to-day,,Right,2026-12-30,Nurkic (foot) has been ruled out for Sunday's game against the Kings.
