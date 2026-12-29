@@ -1,9 +1,9 @@
 team,abbr,name,status,date,type,detail,side,return_date,comment
+Atlanta Hawks,ATL,CJ McCollum,Out,2026-12-29T17:06Z,out,Strain,Left,2026-12-29,"McCollum (calf) has been upgraded to probable for Tuesday's game against the Bulls, Kevin Chouinard of the Hawks' official site reports."
 Atlanta Hawks,ATL,Mouhamed Gueye,Out,2026-12-28T23:11Z,out,Fracture,Left,2027-01-11,"Gueye (foot) will be re-evaluated in approximately two weeks, Brad Rowland of the Locked On Podcast Network reports."
 Atlanta Hawks,ATL,Aaron Wiggins,Out,2026-12-28T23:11Z,out,Tendinitis,Left,2027-01-07,"Wiggins (left Achilles tendinitis) is progressing in his rehabilitation and will be re-evaluated in approximately seven to 10 days, per Brad Rowland of the Locked On Podcast Network."
 Atlanta Hawks,ATL,Jalen Johnson,Out,2026-12-28T23:10Z,out,Sprain,Left,2027-01-07,"Johnson (ankle) has progressed to on-court activities and he'll be re-evaluated in 7-10 days, Brad Rowland of the Locked On Podcast Network reports."
 Atlanta Hawks,ATL,Corey Kispert,Day-To-Day,2026-12-28T22:20Z,day-to-day,,,2026-12-29,Kispert (personal) is listed as questionable for Tuesday's game against Chicago.
-Atlanta Hawks,ATL,CJ McCollum,Out,2026-12-28T22:17Z,out,Strain,Left,2026-12-29,McCollum (calf) is listed as questionable for Tuesday's game against the Bulls.
 Atlanta Hawks,ATL,Asa Newell,Out,2026-11-17T21:16Z,out,,Left,2027-03-17,"Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, Brad Rowland of the Locked On Podcast Network reports."
 Atlanta Hawks,ATL,Henri Veesaar,Out,2026-09-21T19:50Z,out,,Right,2027-07-01,"Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday."
 Brooklyn Nets,BKN,Nolan Traore,Out,2026-11-23T15:22Z,out,Strain,Right,2027-01-27,"Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports."
@@ -11,7 +11,8 @@ Charlotte Hornets,CHA,Moussa Diabate,Out,2026-12-28T22:34Z,out,,,2026-12-29,Diab
 Charlotte Hornets,CHA,Coby White,Out,2026-12-28T22:18Z,out,Strain,Left,2026-12-31,White (groin) won't play Tuesday against the Magic.
 Charlotte Hornets,CHA,Naz Reid,Day-To-Day,2026-12-28T22:15Z,day-to-day,Tendinitis,Right,2026-12-29,Reid (right patellar tendinopathy) is probable for Tuesday's game against Orlando.
 Charlotte Hornets,CHA,Kon Knueppel,Out,2026-12-20T22:08Z,out,Strain,Left,2026-12-31,Knueppel (hamstring) is listed as out for Monday's game against the 76ers.
-Chicago Bulls,CHI,Nic Claxton,Day-To-Day,2026-12-28T20:13Z,day-to-day,,,2026-12-29,Claxton (left midfoot sprain) is questionable for Tuesday's game against the Hawks.
+Chicago Bulls,CHI,Zach Collins,Day-To-Day,2026-12-29T16:21Z,day-to-day,,,2026-12-29,Collins (illness) has been downgraded to questionable for Tuesday's game at Atlanta.
+Chicago Bulls,CHI,Nic Claxton,Day-To-Day,2026-12-29T16:19Z,day-to-day,,,2026-12-29,Claxton (foot) has been upgraded to probable for Tuesday's game at Atlanta.
 Chicago Bulls,CHI,Jalen Smith,Out,2026-12-27T00:30Z,out,Strain,Left,2027-01-04,"Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports."
 Cleveland Cavaliers,CLE,Jaylon Tyson,Out,2026-12-23T17:26Z,out,,Right,2026-12-31,Tyson is expected to miss at least the next 7-10 days while continuing treatment and rehabilitation of his right ankle.
 Cleveland Cavaliers,CLE,Nae'Qwan Tomlin,Out,2026-12-14T22:05Z,out,,,2027-01-06,Tomlin (back) has been ruled out for Tuesday's game against the Spurs.
@@ -42,16 +43,16 @@ Indiana Pacers,IND,Pascal Siakam,Day-To-Day,2026-12-28T22:19Z,day-to-day,,,2026-
 Indiana Pacers,IND,Tyrese Haliburton,Out,2026-12-19T00:26Z,out,Strain,Left,2027-01-09,"Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
 Indiana Pacers,IND,Quenton Jackson,Out,2026-12-04T18:42Z,out,Fracture,,2027-03-02,"Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star."
 Indiana Pacers,IND,Ben Sheppard,Out,2026-10-28T21:41Z,out,,Left,2027-01-04,"Head coach Rick Carlise confirmed Sheppard will miss ""months"" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports."
-LA Clippers,LAC,Isaiah Jackson,Out,2026-12-28T22:09Z,out,,,2026-12-29,"Jackson (illness) is listed as questionable for Tuesday's game against the Pacers, per Tomer Azarly of ClutchPoints.com."
-LA Clippers,LAC,Baba Miller,Day-To-Day,2026-12-28T22:07Z,day-to-day,Soreness,Right,2026-12-29,"Miller (foot) is questionable for Tuesday's game against Indiana, per Tomer Azarly of ClutchPoints.com."
-LA Clippers,LAC,Darius Garland,Day-To-Day,2026-12-28T22:06Z,day-to-day,Sprain,Left,2026-12-29,"Garland (ankle) is questionable for Tuesday's game against Indiana, per Tomer Azarly of ClutchPoints.com."
+LA Clippers,LAC,Baba Miller,Day-To-Day,2026-12-29T17:51Z,day-to-day,Soreness,Right,2026-12-29,Miller (foot) has been upgraded to probable for Tuesday's game at Indiana.
+LA Clippers,LAC,Isaiah Jackson,Out,2026-12-29T17:47Z,out,,,2026-12-29,"Jackson (illness) has been upgraded to probable for Tuesday's game against Indiana, per the Clippers' official injury report."
+LA Clippers,LAC,Darius Garland,Day-To-Day,2026-12-29T17:43Z,day-to-day,Sprain,Left,2026-12-31,"Garland (ankle) has been downgraded to doubtful for Tuesday's game against Indiana, per the Clippers' official injury report."
 LA Clippers,LAC,Bradley Beal,Out,2026-10-15T01:03Z,out,Inflammation,Right,2026-12-31,"Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
 LA Clippers,LAC,Jordan Miller,Out,2026-08-26T20:04Z,out,Surgery,Left,2027-03-02,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
 Los Angeles Lakers,LAL,Luka Doncic,Day-To-Day,2026-12-29T01:19Z,day-to-day,Bruise,Right,2026-12-29,Doncic (quadriceps) is listed as questionable for Tuesday's game against the Rockets.
 Los Angeles Lakers,LAL,Cameron Carr,Out,2026-12-29T01:14Z,out,Bruise,Right,2026-12-31,Carr (hip) is out for Tuesday's game against the Rockets.
-Memphis Grizzlies,MEM,Quinten Post,Out,2026-12-28T23:28Z,out,Sprain,Left,2027-01-03,Post (ankle) has been ruled out for Tuesday's game against the Spurs.
+Memphis Grizzlies,MEM,Quinten Post,Out,2026-12-28T23:28Z,out,Sprain,Left,2027-01-05,Post (ankle) has been ruled out for Tuesday's game against the Spurs.
 Memphis Grizzlies,MEM,Kris Murray,Day-To-Day,2026-12-28T23:21Z,day-to-day,Soreness,,2026-12-29,Murray (back) is questionable for Tuesday's game versus the Spurs.
-Memphis Grizzlies,MEM,Karim Lopez,Out,2026-12-21T19:11Z,out,Strain,Right,2027-01-02,Lopez (hamstring) has been ruled out for Monday's game at New Orleans.
+Memphis Grizzlies,MEM,Karim Lopez,Out,2026-12-21T19:11Z,out,Strain,Right,2027-01-05,Lopez (hamstring) has been ruled out for Monday's game at New Orleans.
 Memphis Grizzlies,MEM,Lawson Lovering,Day-To-Day,2026-12-15T15:22Z,day-to-day,Sprain,Right,2026-12-30,Lovering will come off the bench in Tuesday's tilt with the 76ers.
 Memphis Grizzlies,MEM,Ty Jerome,Out,2026-12-10T19:22Z,out,Strain,Right,2027-01-05,"Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports."
 Memphis Grizzlies,MEM,GG Jackson,Out,2026-11-17T23:18Z,out,Surgery,Left,2027-01-18,Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re-evaluated in approximately three months.
@@ -87,8 +88,8 @@ Philadelphia 76ers,PHI,Ariel Hukporti,Out,2026-10-06T19:17Z,out,Surgery,Right,20
 Phoenix Suns,PHX,Dillon Brooks,Out,2026-12-24T00:34Z,out,Strain,Left,2026-12-30,"Brooks remains week-to-week in his recovery from a left knee strain, Hayden Cilley of ClutchPoints.com reports."
 Phoenix Suns,PHX,Koa Peat,Out,2026-12-24T00:29Z,out,,Left,2026-12-30,"Peat (ankle) remains week-to-week in his recover from a left ankle boney edema, Hayden Cilley of ClutchPoints.com reports."
 Phoenix Suns,PHX,Mark Williams,Out,2026-09-11T16:03Z,out,Surgery,Left,2027-02-03,"Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports."
+Portland Trail Blazers,POR,Damian Lillard,Out,2026-12-29T17:46Z,out,Soreness,Right,2026-12-29,"Lillard (calf), who remains listed as questionable, has been cleared to return to game action by the NBA's Fitness-to-Play Panel and is aiming to return Tuesday against the Nets, Chris Haynes of NBA TV reports."
 Portland Trail Blazers,POR,Donovan Clingan,Day-To-Day,2026-12-29T01:29Z,day-to-day,Sprain,Right,2026-12-29,Clingan (ankle) is listed as questionable for Tuesday's game against the Nets.
-Portland Trail Blazers,POR,Damian Lillard,Out,2026-12-29T01:24Z,out,Soreness,Right,2026-12-29,Lillard (calf) is questionable to play in Tuesday's game against the Nets.
 Portland Trail Blazers,POR,Vit Krejci,Out,2026-11-11T19:56Z,out,,Left,2027-01-12,"Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports."
 Portland Trail Blazers,POR,Shaedon Sharpe,Out,2026-08-24T20:23Z,out,Surgery,Right,2027-03-02,"Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN."
 Sacramento Kings,SAC,Leaky Black,Out,2026-12-29T00:58Z,out,Soreness,Left,2026-12-31,Black (ankle) won't play in Tuesday's game against the 76ers.
