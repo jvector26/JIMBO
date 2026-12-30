@@ -11,7 +11,7 @@ Charlotte Hornets,CHA,Coby White,Out,2026-12-29T19:29Z,out,Strain,Left,2027-01-0
 Chicago Bulls,CHI,Jalen Smith,Out,2026-12-27T00:30Z,out,Strain,Left,2027-01-04,"Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports."
 Cleveland Cavaliers,CLE,Jaylon Tyson,Out,2026-12-23T17:26Z,out,,Right,2027-01-02,Tyson is expected to miss at least the next 7-10 days while continuing treatment and rehabilitation of his right ankle.
 Cleveland Cavaliers,CLE,Nae'Qwan Tomlin,Out,2026-12-14T22:05Z,out,,,2027-01-06,Tomlin (back) has been ruled out for Tuesday's game against the Spurs.
-Dallas Mavericks,DAL,Cooper Flagg,Day-To-Day,2026-12-30T15:16Z,day-to-day,,Right,2027-01-01,"Flagg racked up 39 points (13-29 FG, 5-8 3Pt, 8-8 FT), 11 rebounds, 10 assists, three steals and three blocks across 37 minutes during Tuesday's 115-99 win over Miami."
+Dallas Mavericks,DAL,Cooper Flagg,Day-To-Day,2026-12-30T15:16Z,day-to-day,Not Specified,Right,2027-01-01,"Flagg racked up 39 points (13-29 FG, 5-8 3Pt, 8-8 FT), 11 rebounds, 10 assists, three steals and three blocks across 37 minutes during Tuesday's 115-99 win over Miami."
 Dallas Mavericks,DAL,Tobi Lawal,Out,2026-12-28T22:58Z,out,Pinched Nerve,Right,2027-01-01,Lawal (ankle) has been ruled out for Tuesday's game against the Heat.
 Dallas Mavericks,DAL,P.J. Washington,Out,2026-12-28T22:51Z,out,Sprain,Left,2027-01-04,Washington (finger) will remain on the inactive list for Tuesday's game against the Heat.
 Dallas Mavericks,DAL,Kyrie Irving,Out,2026-12-28T22:51Z,out,Not Specified,Left,2027-01-01,Irving (left knee injury management) is out for Tuesday's game against the Heat.
@@ -32,6 +32,7 @@ Golden State Warriors,GS,De'Anthony Melton,Out,2026-12-30T00:37Z,out,Soreness,Le
 Golden State Warriors,GS,Stephen Curry,Out,2026-12-30T00:36Z,out,Bruise,Right,2027-01-02,Curry (knee) has been ruled out for Wednesday's game against Houston.
 Golden State Warriors,GS,Anthony Davis,Out,2026-12-29T23:25Z,out,,,2027-01-02,"Davis (trade pending) will not play in Wednesday's game against the Rockets, Anthony Slater of ESPN.com reports."
 Golden State Warriors,GS,Jimmy Butler III,Out,2026-12-11T01:02Z,out,Surgery,Right,2027-01-15,Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice within the next few weeks.
+Houston Rockets,HOU,Julian Phillips,Day-To-Day,2026-12-30T16:59Z,day-to-day,Strain,,2027-01-02,"Phillips was recalled from the G League's Rio Grande Valley Vipers on Wednesday, Varun Shankar of the Houston Chronicle reports."
 Houston Rockets,HOU,Tari Eason,Day-To-Day,2026-12-30T06:24Z,day-to-day,,Left,2026-12-30,"Eason (thigh) has been ruled out for Tuesday's game against the Lakers, Benjamin Royer of The Orange County Register reports."
 Indiana Pacers,IND,Tyrese Haliburton,Out,2026-12-19T00:26Z,out,Strain,Left,2027-01-09,"Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
 Indiana Pacers,IND,Quenton Jackson,Out,2026-12-04T18:42Z,out,Fracture,,2027-03-02,"Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star."
@@ -57,8 +58,8 @@ Minnesota Timberwolves,MIN,Joan Beringer,Out,2026-12-28T20:14Z,out,Sprain,Left,2
 Minnesota Timberwolves,MIN,Terrence Shannon Jr.,Out,2026-12-28T20:11Z,out,Bruise,Left,2027-01-05,"Shannon (wrist) remains out for Monday's game against Minnesota, per Vinny Benedetto of The Denver Gazette."
 Minnesota Timberwolves,MIN,Bones Hyland,Out,2026-12-28T20:04Z,out,Sprain,Right,2026-12-31,Hyland (right ankle sprain) is out for Monday's game against the Nuggets.
 Minnesota Timberwolves,MIN,Anthony Edwards,Out,2026-12-24T19:06Z,out,Surgery,Right,2027-01-18,"Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports."
-New Orleans Pelicans,NO,Saddiq Bey,Day-To-Day,2026-12-29T21:34Z,day-to-day,,,2026-12-30,Bey (illness) is questionable for Wednesday's game against the Pistons.
-New York Knicks,NY,Landry Shamet,Day-To-Day,2026-12-29T22:38Z,day-to-day,Strain,Right,2026-12-30,Shamet (calf) is listed as probable for Wednesday's game against the Jazz.
+New Orleans Pelicans,NO,Saddiq Bey,Out,2026-12-30T17:12Z,out,,,2026-12-31,Bey (illness) has been ruled out for Wednesday's game against Detroit.
+New Orleans Pelicans,NO,Michael Porter Jr.,Day-To-Day,2026-12-30T17:06Z,day-to-day,,,2026-12-30,Porter (illness) has been downgraded to questionable for Wednesday's game against Detroit.
 New York Knicks,NY,Miles McBride,Out,2026-12-29T22:34Z,out,,Left,2027-01-06,McBride (groin) is out for Wednesday's game against the Jazz.
 New York Knicks,NY,Tyler Nickel,Day-To-Day,2026-12-28T16:36Z,day-to-day,,Left,2027-01-01,"Nickel recorded 11 points (3-11 FG, 1-9 3Pt, 4-5 FT), two rebounds and two steals in 21 minutes during Tuesday's 148-98 preseason loss to the Raptors."
 New York Knicks,NY,Mohamed Diawara,Out,2026-12-26T21:39Z,out,Strain,Left,2027-01-02,Diawara (calf) has been ruled out for Sunday's game against the Nets.
@@ -79,6 +80,7 @@ Philadelphia 76ers,PHI,Ariel Hukporti,Out,2026-10-06T19:17Z,out,Surgery,Right,20
 Phoenix Suns,PHX,Dillon Brooks,Out,2026-12-24T00:34Z,out,Strain,Left,2027-01-02,"Brooks remains week-to-week in his recovery from a left knee strain, Hayden Cilley of ClutchPoints.com reports."
 Phoenix Suns,PHX,Koa Peat,Out,2026-12-24T00:29Z,out,,Left,2027-01-02,"Peat (ankle) remains week-to-week in his recover from a left ankle boney edema, Hayden Cilley of ClutchPoints.com reports."
 Phoenix Suns,PHX,Mark Williams,Out,2026-09-11T16:03Z,out,Surgery,Left,2027-02-03,"Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports."
+Portland Trail Blazers,POR,Chris Youngblood,Day-To-Day,2026-12-30T16:26Z,day-to-day,,Right,2026-12-31,"Youngblood (heel) contributed zero points (0-2 FG, 0-2 3Pt) and two rebounds over eight minutes during Thursday's 118-109 victory over the Jazz."
 Portland Trail Blazers,POR,Vit Krejci,Out,2026-11-11T19:56Z,out,,Left,2027-01-12,"Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports."
 Portland Trail Blazers,POR,Shaedon Sharpe,Out,2026-08-24T20:23Z,out,Surgery,Right,2027-03-02,"Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN."
 Sacramento Kings,SAC,Gabe Vincent,Day-To-Day,2026-12-30T05:19Z,day-to-day,,Right,2026-12-31,"Vincent (knee) won't return to Tuesday's game against the Sixers after injuring his right knee, Sean Cunningham of Fox 40 Sacramento reports."
